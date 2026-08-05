@@ -1,0 +1,19 @@
+PASTA DESCONTINUADA
+===================
+
+O recurso de "template PNG de borda" (URL configurável por tipo) foi REMOVIDO.
+A moldura da carta agora é 100% desenhada em CSS (moldura dourada, cantos em
+filigrana, placa de nome, etc.) — não precisa mais de PNG de borda.
+
+A ARTE de fundo de cada carta agora fica em:  assets/cartas/
+Veja as instruções em  assets/cartas/LEIA-ME.txt
+
+Esta pasta (assets/templates/) pode ser ignorada ou removida.
+
+
+AVATARES (opcional — continua válido)
+=====================================
+Para exibir uma arte de personagem na Ficha em vez do emoji, crie a pasta
+    assets/avatars/
+e coloque PNGs com o id do personagem, ex.: barbaro.png, mago.png, cleriga.png.
+Se o PNG não existir, o emoji temático é usado como fallback automaticamente.

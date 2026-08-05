@@ -1,0 +1,359 @@
+{
+  "_doc": "Grifos e Gárgulas — motor de cartas (formato: níveis + templates com ${variáveis}).",
+
+  "_comment_nomes": "NOMES DAS CARTAS (coerência nome↔efeito): cada cor tem `nomes` (lista de reserva) e/ou `nomes_tema` (mapa TEMA → lista de nomes). O TEMA usado é o `tema` do efeito OU, quando não declarado, a própria CHAVE do efeito. Assim o nome sempre combina com o que a carta faz (ex.: efeito `cura` sorteia de nomes_tema.cura; um item de arma nunca recebe nome de cura). PARA ADICIONAR NOMES: encontre a cor em `cores`, o bloco `nomes_tema`, e inclua mais strings na lista do tema desejado. Equipamentos (amarelo) e Espólios (dourado) agrupam por `tema` (arma, armadura, vida, sorte...); as demais cores agrupam pela chave do efeito (dano, cura, teleporte...). Missão (laranja) e Eldervair (centro) usam a lista simples `nomes`.",
+
+  "niveis": {
+    "leve":     { "dado":"1d4", "perda":"2",   "gold":50,  "fichas":1, "defesa":1, "niveis_dado":1, "casas":1, "cartas":1, "maldicoes":"1 maldição",                 "vida_equip":10, "mov_equip":1, "recompensa":200 },
+    "moderado": { "dado":"1d6", "perda":"1d4", "gold":100, "fichas":2, "defesa":2, "niveis_dado":1, "casas":2, "cartas":1, "maldicoes":"2 maldições",                "vida_equip":20, "mov_equip":1, "recompensa":400 },
+    "forte":    { "dado":"2d6", "perda":"1d6", "gold":200, "fichas":3, "defesa":3, "niveis_dado":2, "casas":3, "cartas":2, "maldicoes":"3 maldições",                "vida_equip":30, "mov_equip":2, "recompensa":700 },
+    "extremo":  { "dado":"3d6", "perda":"2d6", "gold":300, "fichas":5, "defesa":4, "niveis_dado":2, "casas":5, "cartas":3, "maldicoes":"todas as suas maldições",     "vida_equip":40, "mov_equip":2, "recompensa":1000 }
+  },
+
+  "niveis_amplificados": {
+    "leve":     { "dado":"1d6", "perda":"1d4", "gold":100, "fichas":2, "casas":2, "defesa":2, "cartas":1, "maldicoes":"1 maldição" },
+    "moderado": { "dado":"2d6", "perda":"1d6", "gold":200, "fichas":3, "casas":3, "defesa":3, "cartas":2, "maldicoes":"2 maldições" },
+    "forte":    { "dado":"3d6", "perda":"2d6", "gold":400, "fichas":5, "casas":4, "defesa":4, "cartas":2, "maldicoes":"3 maldições" },
+    "extremo":  { "dado":"4d6", "perda":"3d6", "gold":600, "fichas":8, "casas":6, "defesa":5, "cartas":3, "maldicoes":"todas" }
+  },
+
+  "_comment_pools": "Equipamentos (Amarelo) e Espólios (Dourado) têm LISTAS SEPARADAS. Equipamento foca em atributos base do personagem; Espólio explora habilidades além dos atributos. Os gatilhos vão DENTRO do texto (sem badges).",
+  "equipamentos": {
+    "efeitos": {
+      "arma":        { "label": "Arma",           "tema": "arma",      "grupo_preco": "comum",  "template": "Aumenta seu DANO em ${niveis_dado} nível(is) de dado." },
+      "armadura":    { "label": "Armadura",       "tema": "armadura",  "grupo_preco": "comum",  "template": "Aumenta sua DEFESA em ${defesa}." },
+      "amuleto":     { "label": "Amuleto",        "tema": "amuleto",   "grupo_preco": "comum",  "template": "Aumenta a sua VIDA máxima em ${vida_equip}." },
+      "botas":       { "label": "Botas",          "tema": "botas",     "grupo_preco": "comum",  "template": "Aumenta seu MOVIMENTO em ${mov_equip} casa(s)." },
+      "alcance":     { "label": "Arma de Alcance","tema": "arma_dist", "grupo_preco": "magico", "template": "Você pode atacar alvos a até ${alcance} casa(s) de distância.", "vars": { "alcance": { "leve": "2", "moderado": "3", "forte": "4", "extremo": "6" } } },
+      "perfuracao":  { "label": "Arma Perfurante","tema": "arma",      "grupo_preco": "magico", "template": "Seus ataques ignoram ${defesa} de DEFESA do alvo." },
+      "escudo":      { "label": "Escudo",         "tema": "armadura",  "grupo_preco": "magico", "severidade": "forte", "template": "Uma vez por combate, anule totalmente o primeiro dano que você receber." },
+      "botas_aladas":{ "label": "Botas Aladas",   "tema": "botas",     "grupo_preco": "magico", "severidade": "moderado", "template": "Ao se mover, role o dado de MOVIMENTO 2 vezes e use o maior resultado." },
+      "foco_especial":{ "label": "Insígnia de Guerra", "tema": "insignia", "grupo_preco": "magico", "template": "Suas habilidades ESPECIAIS causam +${dado_esp} de dano.", "vars": { "dado_esp": { "leve": "1d4", "moderado": "1d6", "forte": "2d6", "extremo": "3d6" } } }
+    }
+  },
+  "espolios": {
+    "efeitos": {
+      "renda":          { "label": "Bolsa Mágica",   "tema": "tesouro",  "template": "No início do seu turno, ganhe ${gm} gold.", "vars": { "gm": { "leve": "25", "moderado": "50", "forte": "100", "extremo": "150" } } },
+      "saque":          { "label": "Saque",          "tema": "saque",    "template": "Ao entrar em combate, roube ${gold} gold do oponente." },
+      "dizimo":         { "label": "Sorte",          "tema": "sorte",    "template": "Ao completar uma volta no tabuleiro, ganhe ${fichas} Ficha(s) de Passagem." },
+      "roubo_de_vida":  { "label": "Vampirismo",     "tema": "vampirico","template": "Ao causar dano em combate, recupere ${frac} do dano como PV.", "vars": { "frac": { "leve": "¼", "moderado": "⅓", "forte": "metade", "extremo": "a totalidade" } } },
+      "regeneracao":    { "label": "Regeneração",    "tema": "vida",     "template": "No início do seu turno, recupere ${dado} PV." },
+      "cura_aprimorada":{ "label": "Bênção Curativa","tema": "vida",     "template": "Toda cura que você recebe é aumentada em ${extra}.", "vars": { "extra": { "leve": "+1d4", "moderado": "+1d6", "forte": "+2d6", "extremo": "o dobro" } } },
+      "talisma":        { "label": "Purificação",    "tema": "purifica", "severidade": "forte", "template": "Você não pode receber novas maldições enquanto usar este artefato." },
+      "ultimo_folego":  { "label": "Renascer",       "tema": "renascer", "severidade": "extremo", "template": "A primeira vez que você chegaria a 0 PV, fique com 1 PV." },
+      "chave_mestra":   { "label": "Chave Mestra",   "tema": "chave",    "severidade": "forte", "template": "Você entra em Casas Especiais pagando metade das Fichas de Passagem." },
+      "maos_habeis":    { "label": "Mãos Hábeis",    "tema": "maos",     "template": "Sua mão máxima aumenta em ${cartas} carta(s)." },
+      "execucao":       { "label": "Execução",       "tema": "execucao", "template": "Ao rolar o valor máximo no seu dado de dano, cause +${extra} de dano.", "vars": { "extra": { "leve": "1d4", "moderado": "1d6", "forte": "2d6", "extremo": "3d6" } } },
+      "impacto":        { "label": "Impacto",        "tema": "impacto",  "severidade": "forte", "template": "Ao atacar, você também atinge os jogadores nas casas adjacentes ao alvo." },
+      "alcance_extra":  { "label": "Olho de Falcão",  "tema": "mira",       "template": "Some +${alc_b} casa(s) ao ALCANCE de todos os seus ataques (soma ao seu alcance atual).", "vars": { "alc_b": { "leve": "1", "moderado": "1", "forte": "2", "extremo": "3" } } },
+      "arte_da_guerra": { "label": "Arte da Guerra",  "tema": "arte_guerra","template": "Seus ataques básicos causam +${extra_bas} de dano.", "vars": { "extra_bas": { "leve": "1", "moderado": "1d4", "forte": "1d6", "extremo": "2d6" } } },
+      "fonte_de_poder": { "label": "Fonte de Poder",  "tema": "dom_arcano", "template": "Suas habilidades ESPECIAIS causam +${dado_esp} de dano.", "vars": { "dado_esp": { "leve": "1d4", "moderado": "1d6", "forte": "2d6", "extremo": "3d6" } } }
+    }
+  },
+
+  "cores": {
+    "verde": {
+      "rotulo": "Verde — Estalagem",
+      "cor_tema": "#1a4a1a",
+      "tipo_carta_fixo": "Resolução · Verde",
+      "descricao": "Apenas benefícios gratuitos: curar, aumentar a VIDA máxima, remover maldições e ganhar Fichas de Passagem.",
+      "nomes_tema": {
+        "cura":             "cura",
+        "aumentar_maximo":  "aumentar_maximo",
+        "remover_maldicao": "remover_maldicao",
+        "ganhar_fichas":    "ganhar_fichas"
+      },
+      "efeitos": {
+        "cura":             { "label": "Recuperar Vida",       "template": "Recupere ${dado} PV (até o seu máximo)." },
+        "aumentar_maximo":  { "label": "Aumentar VIDA máximo",  "template": "Aumente a sua VIDA máxima em ${dado} permanentemente e recupere esse valor." },
+        "remover_maldicao": { "label": "Remover Maldições",     "template": "Remova ${maldicoes}." },
+        "ganhar_fichas":    { "label": "Ganhar Fichas",         "template": "Receba ${fichas} Ficha(s) de Passagem." }
+      }
+    },
+
+    "vermelho": {
+      "rotulo": "Vermelho — Perigo",
+      "cor_tema": "#4a1a1a",
+      "tipo_carta_fixo": "Resolução · Vermelho",
+      "descricao": "Apenas dano e perda de vida. Nada mais.",
+      "nomes_tema": {
+        "dano":         "dano",
+        "perda_vida":   "perda_vida",
+        "dano_e_perda": "dano_e_perda",
+        "dano_area":    "dano_area"
+      },
+      "efeitos": {
+        "dano":         { "label": "Dano (reduz pela Defesa)",     "template": "Sofra ${dado} de dano." },
+        "perda_vida":   { "label": "Perda de Vida (ignora Defesa)","template": "Perca ${perda} de vida (ignora a Defesa)." },
+        "dano_e_perda": { "label": "Dano + Perda",                 "template": "Sofra ${dado} de dano e perca ${perda} de vida." },
+        "dano_area":    { "label": "Dano em Área",                 "template": "Todos na sua casa sofrem ${dado} de dano." }
+      }
+    },
+
+    "cinza": {
+      "rotulo": "Cinza — Contratempo",
+      "cor_tema": "#3f3f47",
+      "tipo_carta_fixo": "Resolução · Cinza",
+      "descricao": "Apenas prejuízo financeiro: perder gold ou descartar cartas.",
+      "nomes_tema": {
+        "pagar_gold": "pagar_gold",
+        "descarte":   "descarte",
+        "multa":      "multa"
+      },
+      "efeitos": {
+        "pagar_gold": { "label": "Perder Gold",         "template": "Pague ${gold} gold." },
+        "descarte":   { "label": "Descartar Cartas",    "template": "Descarte ${cartas} carta(s) da sua mão, à sua escolha." },
+        "multa":      { "label": "Multa (gold ou carta)","template": "Pague ${gold} gold ou descarte ${cartas} carta(s) — você escolhe." }
+      }
+    },
+
+    "roxo": {
+      "rotulo": "Roxo — Maldição",
+      "cor_tema": "#2d1a4a",
+      "tipo_carta_fixo": "Maldição · Permanente (até ser removida)",
+      "descricao": "Penalidade contínua que atrapalha o jogador a cada jogada, até uma carta Verde removê-la. Dá para acumular várias.",
+      "molde": "Enquanto esta maldição estiver com você: ${efeito}",
+      "nomes_tema": {
+        "fraqueza_defesa":     "fraqueza_defesa",
+        "fraqueza_dano":       "fraqueza_dano",
+        "fraqueza_movimento":  "fraqueza_movimento",
+        "bloqueio_habilidade": "bloqueio_habilidade",
+        "sangramento":         "sangramento",
+        "casa_morta":          "casa_morta",
+        "vulnerabilidade":     "vulnerabilidade",
+        "bolso_furado":        "bolso_furado",
+        "cura_amaldicoada":    "cura_amaldicoada",
+        "recompensa_minguada": "recompensa_minguada",
+        "exilio":              "exilio",
+        "movimento_reverso":   "movimento_reverso",
+        "sela_elevacao":       "sela_elevacao",
+        "custo_ficha":         "custo_ficha"
+      },
+      "efeitos": {
+        "fraqueza_defesa":     { "label": "Fraqueza: Defesa",     "gatilho": "Passiva",            "template": "−${defesa} de DEFESA." },
+        "fraqueza_dano":       { "label": "Fraqueza: Dano",       "gatilho": "Passiva",            "template": "seu dado de DANO desce ${niveis_dado} nível(is)." },
+        "fraqueza_movimento":  { "label": "Fraqueza: Movimento",  "gatilho": "Passiva",            "template": "−${mov_pen} ao seu MOVIMENTO (mín. 1).", "vars": { "mov_pen": { "leve": "1", "moderado": "1", "forte": "2", "extremo": "3" } } },
+        "bloqueio_habilidade": { "label": "Bloqueio de Habilidade","gatilho": "Passiva",           "template": "você não pode usar ${escopo}.", "vars": { "escopo": { "leve": "a habilidade Especial", "moderado": "a habilidade Especial", "forte": "as habilidades Especial e Passiva", "extremo": "nenhuma habilidade" } } },
+        "sangramento":         { "label": "Sangramento",          "gatilho": "Ao mover",           "template": "ao terminar o movimento, perca ${perda} de vida." },
+        "casa_morta":          { "label": "Casa Morta",           "gatilho": "Ao parar em cor",    "template": "ao parar em ${cores}, o efeito da casa é ignorado.", "vars": { "cores": { "leve": "casas de 1 cor (sorteada ao receber a carta)", "moderado": "casas de 1 cor (sorteada)", "forte": "casas de 2 cores (sorteadas)", "extremo": "casas de Espólio e de 2 cores" } } },
+        "vulnerabilidade":     { "label": "Vulnerabilidade",      "gatilho": "Ao sofrer dano",     "template": "sempre que sofrer dano ou perda de vida, sofra ${extra} a mais.", "vars": { "extra": { "leve": "+1", "moderado": "+1d4", "forte": "+1d6", "extremo": "+2d6" } } },
+        "bolso_furado":        { "label": "Bolso Furado",         "gatilho": "Ao perder ouro",     "template": "sempre que perder gold, perca ${gold_extra} a mais.", "vars": { "gold_extra": { "leve": "25 gold", "moderado": "50 gold", "forte": "100 gold", "extremo": "o dobro" } } },
+        "cura_amaldicoada":    { "label": "Cura Amaldiçoada",     "gatilho": "Ao se curar",        "template": "toda cura que você receber vale ${frac}.", "vars": { "frac": { "leve": "3/4 do valor", "moderado": "metade", "forte": "1/3", "extremo": "nada (você não se cura)" } } },
+        "recompensa_minguada": { "label": "Recompensa Minguada",  "gatilho": "Ao completar missão","template": "ao completar uma Missão, receba só ${frac} do ouro.", "vars": { "frac": { "leve": "3/4", "moderado": "metade", "forte": "1/3", "extremo": "nada" } } },
+        "exilio":              { "label": "Exílio de Cor",        "gatilho": "Ao mover", "severidade": "moderado", "eixo": "cor_exilio",
+          "variantes": ["Verdes", "Vermelhas", "Azuis", "Amarelas", "Douradas (Espólio)", "Laranjas (Missão)", "Cinzas (Contratempo)", "Especiais", "do Centro (Eldervair)"],
+          "template": "você é exilado das casas ${cor_exilio}: não pode parar nem entrar nelas (se o movimento terminaria numa, recue até a casa anterior de outra cor)." },
+        "movimento_reverso":   { "label": "Movimento Reverso",    "gatilho": "Ao mover", "severidade": "forte", "template": "você recua as casas em vez de avançar." },
+        "sela_elevacao":       { "label": "Estagnação",          "gatilho": "Passiva", "severidade": "forte", "template": "você não pode receber pontos de Elevação (não sobe de nível ao completar voltas)." },
+        "custo_ficha":         { "label": "Preço do Talento",    "gatilho": "Ao usar habilidade", "template": "suas habilidades custam +${ficha_extra} Ficha(s) de Passagem para usar.", "vars": { "ficha_extra": { "leve": "1", "moderado": "1", "forte": "2", "extremo": "2" } } }
+      }
+    },
+
+    "amarelo": {
+      "rotulo": "Amarelo — Ferreiro",
+      "cor_tema": "#4a3a0a",
+      "tipo_carta_fixo": "Equipamento · Permanente",
+      "descricao": "Equipamento comprado com gold. Melhora atributos base ou concede habilidade especial. Sempre tem preço.",
+      "aquisicao": "Revele 3 cartas do Ferreiro; compre 1 pagando o preço; as outras voltam ao baralho.",
+      "usa_pool": "equipamentos",
+      "custo": "Custo: ${preco} gold.",
+      "preco": {
+        "comum":  { "leve": 100, "moderado": 200, "forte": 350, "extremo": 500 },
+        "magico": { "leve": 150, "moderado": 300, "forte": 500, "extremo": 700 }
+      },
+      "nomes_tema": {
+        "arma":      "arma",
+        "arma_dist": "arma_dist",
+        "armadura":  "armadura",
+        "amuleto":   "amuleto",
+        "botas":     "botas",
+        "insignia":  "insignia"
+      }
+    },
+
+    "dourado": {
+      "rotulo": "Dourado — Espólio",
+      "cor_tema": "#7a5c12",
+      "borda_ouro": true,
+      "tipo_carta_fixo": "Artefato · Permanente",
+      "descricao": "Artefato ganho de graça (sorteado). Explora habilidades e efeitos além de simples ajustes de atributo. Sem custo.",
+      "aquisicao": "Pegue 1 carta sorteada do Espólio, de graça.",
+      "usa_pool": "espolios",
+      "nomes_tema": {
+        "tesouro":  "tesouro",
+        "saque":    "saque",
+        "sorte":    "sorte",
+        "vampirico":"vampirico",
+        "vida":     "vida",
+        "purifica": "purifica",
+        "renascer": "renascer",
+        "chave":    "chave",
+        "maos":     "maos",
+        "execucao": "execucao",
+        "impacto":  "impacto",
+        "mira":       "mira",
+        "arte_guerra":"arte_guerra",
+        "dom_arcano": "dom_arcano"
+      }
+    },
+
+    "azul": {
+      "rotulo": "Azul — Magia",
+      "cor_tema": "#1a2a4a",
+      "tipo_carta_fixo": "${timing} · Azul",
+      "descricao": "Feitiço de uso único: resolve e termina, não é persistente. Buff em você ou praga num oponente; ações táticas de manipular cartas, posição e combate.",
+      "aquisicao": "Ao parar numa casa Azul, compre 1 Magia para a sua mão.",
+      "nomes_tema": {
+        "reforco_dano":      "reforco_dano",
+        "reforco_defesa":    "reforco_defesa",
+        "reforco_movimento": "reforco_movimento",
+        "escudo_arcano":     "escudo_arcano",
+        "praga_dano":        "praga_dano",
+        "praga_defesa":      "praga_defesa",
+        "praga_movimento":   "praga_movimento",
+        "exposicao":         "exposicao",
+        "dissipar":          "dissipar",
+        "sobrecarga":        "sobrecarga",
+        "desarmar":          "desarmar",
+        "anular_missao":     "anular_missao",
+        "golpe_arcano":      "golpe_arcano",
+        "bloquio_arcano":    "bloquio_arcano",
+        "barreira":          "barreira",
+        "troca_lugar":       "troca_lugar",
+        "roubo_arcano":      "roubo_arcano",
+        "teleporte":         "teleporte",
+        "espelho":           "espelho",
+        "ampliacaoMagica":   "ampliacaoMagica",
+        "contra_cor":        "contra_cor",
+        "contra_universal":  "contra_universal"
+      },
+      "efeitos": {
+        "reforco_dano":      { "label": "Reforço: Dano",      "gatilho": "Buff (você)",     "template": "Some +${dado} ao seu próximo ataque neste turno." },
+        "reforco_defesa":    { "label": "Reforço: Defesa",    "gatilho": "Buff (você)",     "template": "Ganhe +${defesa} de DEFESA até o seu próximo turno." },
+        "reforco_movimento": { "label": "Reforço: Movimento", "gatilho": "Buff (você)",     "template": "Ganhe +${casas} casa(s) de movimento neste turno." },
+        "escudo_arcano":     { "label": "Escudo Arcano",      "gatilho": "Buff (você)",     "template": "Crie uma barreira que absorve ${dado} de dano até o seu próximo turno." },
+        "praga_dano":        { "label": "Praga: Dano",        "gatilho": "Praga (oponente)","template": "um oponente sofre −${dado} no próximo ataque." },
+        "praga_defesa":      { "label": "Praga: Defesa",      "gatilho": "Praga (oponente)","template": "um oponente perde −${defesa} de DEFESA até o próximo turno dele." },
+        "praga_movimento":   { "label": "Praga: Movimento",   "gatilho": "Praga (oponente)","template": "um oponente perde −${casas} casa(s) no próximo movimento (mín. 1)." },
+        "exposicao":         { "label": "Exposição",          "gatilho": "Praga (oponente)","severidade": "forte", "template": "o próximo dano que um oponente sofrer neste turno é dobrado." },
+        "dissipar":          { "label": "Dissipar",           "gatilho": "Especial",        "template": "um oponente descarta ${qtd} carta(s) de ${cor} da mão.", "vars": { "cor": "(tipo à sua escolha)", "qtd": { "leve": "1", "moderado": "2", "forte": "3", "extremo": "todas as" } } },
+        "sobrecarga":        { "label": "Sobrecarga",         "gatilho": "Especial",        "template": "um oponente compra ${qtd} carta(s) do baralho ${cor} (se estourar a mão, descarta).", "vars": { "cor": "(tipo à sua escolha)", "qtd": { "leve": "1", "moderado": "1", "forte": "2", "extremo": "3" } } },
+        "desarmar":          { "label": "Desarmar",           "gatilho": "Especial", "severidade": "forte",    "template": "destrua uma carta de equipamento ou espólio em campo de um oponente, à sua escolha." },
+        "anular_missao":     { "label": "Anular Missão",      "gatilho": "Especial", "severidade": "moderado", "template": "destrua uma carta de missão no campo de um oponente, à sua escolha." },
+        "golpe_arcano":      { "label": "Golpe Arcano",       "gatilho": "Especial", "severidade": "forte",    "template": "dobre o dano de um ataque neste turno." },
+        "bloquio_arcano":    { "label": "Bloqueio Arcano",    "gatilho": "Especial", "severidade": "forte",    "timing_fixo": "Instantânea", "template": "anule um ataque especial neste turno." },
+        "barreira":          { "label": "Barreira",           "gatilho": "Especial", "severidade": "moderado", "template": "reduza à metade o próximo dano ou perda de vida que você sofrer neste turno." },
+        "troca_lugar":       { "label": "Troca de Lugar",     "gatilho": "Especial", "severidade": "moderado", "template": "troque de casa no tabuleiro com um jogador à sua escolha." },
+        "roubo_arcano":      { "label": "Roubo Arcano",       "gatilho": "Especial", "severidade": "moderado", "template": "roube 1 carta aleatória da mão de um oponente." },
+        "teleporte":         { "label": "Teleporte",          "gatilho": "Especial",        "template": "mova-se ${alc}.", "vars": { "alc": { "leve": "2 casas à frente", "moderado": "4 casas à frente", "forte": "até 6 casas em qualquer direção", "extremo": "para qualquer casa do tabuleiro" } } },
+        "espelho":           { "label": "Espelho",            "gatilho": "Especial", "severidade": "forte", "timing_fixo": "Instantânea", "template": "Anule e reflita o próximo efeito de uma carta jogada contra você de volta a quem o jogou." },
+        "ampliacaoMagica":   { "label": "Ampliação Mágica",   "gatilho": "Especial", "severidade": "forte", "timing_fixo": "Instantânea", "template": "Aumente o alcance de uma habilidade especial (que tenha descrição alcance) em ${casas}", "qtd": {"uma": "2", "duas":"2", "três":"3"} },
+        "contra_cor":        { "label": "Contra-Feitiço (por cor)", "gatilho": "Especial", "severidade": "forte", "timing_fixo": "Instantânea", "eixo": "cor_anulada",
+          "variantes": ["Verde", "Vermelha", "Azul", "Amarela", "Dourada", "Laranja", "Cinza", "Roxa", "do Centro"],
+          "template": "Anule o efeito de uma carta ${cor_anulada} que está sendo jogada ou resolvida." },
+        "contra_universal":  { "label": "Anulação Total",     "gatilho": "Especial", "severidade": "extremo", "timing_fixo": "Instantânea", "template": "Anule o efeito de qualquer carta que está sendo jogada ou resolvida, de qualquer cor." }
+      }
+    },
+
+    "laranja": {
+      "rotulo": "Laranja — Missão",
+      "cor_tema": "#a85a1a",
+      "tipo_carta_fixo": "Missão · Permanente (até completar)",
+      "descricao": "Um gatilho único e memorável; quando o evento acontece, a missão é cumprida na hora e paga a recompensa.",
+      "modo": "objetivo_recompensa",
+      "molde": "OBJETIVO: ${objetivo}\nRECOMPENSA: ${recompensa}",
+      "nomes": "nomes_missao",
+      "objetivos": {
+        "parar_cor":        { "tier": "leve",     "label": "Parar numa cor",      "template": "Pare numa casa ${cor}.", "eixo": "cor", "variantes": ["Verde", "Vermelha", "Azul", "Amarela", "Dourada", "Cinza", "Roxa"] },
+        "comprar_carta":    { "tier": "leve",     "label": "Comprar carta",       "template": "Compre uma carta de qualquer baralho." },
+        "passar_jogador":   { "tier": "leve",     "label": "Passar por jogador",  "template": "Passe por outro jogador no tabuleiro." },
+        "jogar_magia":      { "tier": "moderado", "label": "Jogar Magia",         "template": "Jogue uma carta de Magia (Azul)." },
+        "ganhar_espolio":   { "tier": "moderado", "label": "Ganhar Espólio",      "template": "Pegue um item de Espólio (casa Dourada)." },
+        "gastar_ficha":     { "tier": "moderado", "label": "Gastar Ficha",        "template": "Gaste uma Ficha de Passagem." },
+        "entrar_combate":   { "tier": "forte",    "label": "Entrar em combate",   "template": "Entre em combate." },
+        "comprar_ferreiro": { "tier": "forte",    "label": "Comprar equipamento", "template": "Compre um equipamento no Ferreiro." },
+        "dar_volta":        { "tier": "forte",    "label": "Dar uma volta",       "template": "Complete uma volta no tabuleiro (passe pela casa inicial)." },
+        "casa_especial":    { "tier": "extremo",  "label": "Entrar em Especial",  "template": "Entre numa Casa Especial." },
+        "receber_maldicao": { "tier": "extremo",  "label": "Receber maldição",    "template": "Receba uma maldição (casa Roxa)." },
+        "tocar_centro":     { "tier": "extremo",  "label": "Tocar o Centro",      "template": "Receba uma carta do Centro (Eldervair)." }
+      },
+      "recompensas": {
+        "gold":      { "label": "Ouro",         "template": "receba ${recompensa} gold." },
+        "fichas":    { "label": "Fichas",       "template": "receba ${fichas_rec} Ficha(s) de Passagem.", "vars": { "fichas_rec": { "leve": "2", "moderado": "3", "forte": "5", "extremo": "8" } } },
+        "carta_cor": { "label": "Carta de cor", "template": "compre ${cartas_rec} carta(s) do baralho ${cor_rec} de graça.", "vars": { "cor_rec": "(cor sorteada)", "cartas_rec": { "leve": "1", "moderado": "1", "forte": "1", "extremo": "2" } } }
+      }
+    },
+
+    "centro": {
+      "rotulo": "Centro — Eldervair",
+      "cor_tema": "#1a1a0a",
+      "borda_ouro": true,
+      "tipo_carta_fixo": "Eldervair · Resolução imediata",
+      "descricao": "Casa especial e poderosa. Efeito rápido que resolve na hora, nunca permanente. Nunca dá maldição nem equipamento. É nocivo OU positivo e atinge um ALCANCE.",
+      "modo": "alcance",
+      "escala": "amplificada",
+      "molde": "${alcance} ${efeito}",
+      "nomes": "nomes_eldervair",
+      "alcances": {
+        "todos":     "Todos os jogadores",
+        "cor":       "Todos os jogadores em casas de uma cor sorteada",
+        "pares":     "Todos os jogadores em casas pares",
+        "impares":   "Todos os jogadores em casas ímpares",
+        "espolios":  "Todos os jogadores em casas de Espólio",
+        "casa_alvo": "Os jogadores numa casa-alvo (1–28) e nas casas adjacentes"
+      },
+      "efeitos": {
+        "nocivos": {
+          "dano":        { "label": "Dano global",       "template": "sofrem ${dado} de dano." },
+          "perda_vida":  { "label": "Perda de vida",     "template": "perdem ${perda} de vida (ignora a Defesa)." },
+          "perda_gold":  { "label": "Perda de gold",     "template": "perdem ${gold} gold." },
+          "descarte":    { "label": "Descarte",          "template": "descartam ${cartas} carta(s), à sua escolha." },
+          "recuo":       { "label": "Recuo",             "template": "recuam ${casas} casa(s)." },
+          "enfraquecer": { "label": "Enfraquecer",       "template": "ficam com −${defesa} de DEFESA neste turno." },
+          "destruir_permanente": { "label": "Destruir Permanentes", "template": "destroem ${cartas} permanente(s) de um tipo à sua escolha (equipamento, espólio, maldição ou missão)." },
+          "devolver_permanente": { "label": "Devolver Permanentes", "template": "devolvem ${cartas} permanente(s) às mãos dos donos." },
+          "remover_elevacao":    { "label": "Remover Elevação",     "template": "perdem ${elev} ponto(s) de Elevação.", "vars": { "elev": { "leve": "1", "moderado": "1", "forte": "2", "extremo": "3" } } }
+        },
+        "positivos": {
+          "cura":        { "label": "Cura global",       "template": "recuperam ${dado} PV." },
+          "ganho_gold":  { "label": "Ganho de gold",     "template": "recebem ${gold} gold." },
+          "ganho_fichas":{ "label": "Ganho de fichas",   "template": "recebem ${fichas} Ficha(s) de Passagem." },
+          "compra":      { "label": "Compra",            "template": "compram ${cartas} carta(s) de um baralho à escolha." },
+          "avanco":      { "label": "Avanço",            "template": "avançam ${casas} casa(s)." },
+          "reforcar":    { "label": "Reforçar",          "template": "ganham +${defesa} de DEFESA neste turno." },
+          "purificar":   { "label": "Purificar",         "template": "removem ${maldicoes}." }
+        }
+      }
+    },
+
+    "objetivo": {
+      "rotulo": "Objetivos de Vitória",
+      "cor_tema": "#0a0a0a",
+      "borda_ouro": true,
+      "tipo_carta_fixo": "Objetivo Secreto",
+      "descricao": "Condição de vitória secreta. Válida a partir do turno 4. Revele ao cumprir e vença. Cada jogador recebe 1 no início.",
+      "modo": "objetivo_vitoria",
+      "rodape_fixo": "Válido do turno 4 em diante. Revele ao cumprir e vença.",
+      "efeitos": {
+        "resistente":  { "grupo": "Feito de dado", "nivel": "moderado", "nome": "Resistente",  "template": "Você sofreu 6 ou mais de dano de uma única fonte neste turno." },
+        "martir":      { "grupo": "Feito de dado", "nivel": "forte",    "nome": "Mártir",      "template": "Você sofreu 10 ou mais de dano de uma única fonte neste turno." },
+        "sangrado":    { "grupo": "Feito de dado", "nivel": "moderado", "nome": "Sangrado",    "template": "Você perdeu 4 ou mais de vida de uma única fonte neste turno (ignora Defesa)." },
+        "dessangrado": { "grupo": "Feito de dado", "nivel": "forte",    "nome": "Dessangrado", "template": "Você perdeu 6 ou mais de vida de uma única fonte neste turno (ignora Defesa)." },
+        "abencoado":   { "grupo": "Feito de dado", "nivel": "moderado", "nome": "Abençoado",   "template": "Você curou 6 ou mais PV de uma só vez neste turno." },
+        "milagre":     { "grupo": "Feito de dado", "nivel": "forte",    "nome": "Milagre",     "template": "Você curou 10 ou mais PV de uma só vez neste turno." },
+        "vigoroso":    { "grupo": "Feito de dado", "nivel": "moderado", "nome": "Vigoroso",    "template": "Você aumentou a sua VIDA máxima em 6 ou mais de uma vez neste turno." },
+        "colosso":     { "grupo": "Feito de dado", "nivel": "forte",    "nome": "Colosso",     "template": "Você aumentou a sua VIDA máxima em 10 ou mais de uma vez neste turno." },
+        "duelista":    { "grupo": "Combate",       "nivel": "moderado", "nome": "Duelista",    "template": "Você fez um jogador perder 8 ou mais PV num único ataque seu." },
+        "carrasco":    { "grupo": "Combate",       "nivel": "forte",    "nome": "Carrasco",    "template": "Você fez um jogador perder 12 ou mais PV num único ataque seu." },
+        "enfeiticar":  { "grupo": "Magia",         "nivel": "moderado", "nome": "Enfeitiçar",  "template": "Você jogou uma Magia que alterou um atributo em 2 ou mais (ex.: ±2 de Defesa)." },
+        "arquimago":   { "grupo": "Magia",         "nivel": "forte",    "nome": "Arquimago",   "template": "Você jogou uma Magia que alterou um atributo em 3 ou mais." },
+        "andarilho":   { "grupo": "Movimento",     "nivel": "moderado", "nome": "Andarilho",   "template": "Num único turno, você se moveu 2 ou mais casas além do máximo do seu dado de movimento." },
+        "vendaval":    { "grupo": "Movimento",     "nivel": "forte",    "nome": "Vendaval",    "template": "Num único turno, você se moveu 4 ou mais casas além do máximo do seu dado de movimento." },
+        "colecionador":{ "grupo": "Acúmulo",       "nivel": "forte",    "nome": "Colecionador","template": "Você tem 5 cartas da mesma cor na mão agora." },
+        "arsenal":     { "grupo": "Acúmulo",       "nivel": "forte",    "nome": "Arsenal",     "template": "Você tem 3 equipamentos equipados agora." },
+        "amaldicoado": { "grupo": "Acúmulo",       "nivel": "forte",    "nome": "Amaldiçoado", "template": "Você tem 3 maldições ativas ao mesmo tempo." },
+        "magnata":     { "grupo": "Riqueza",       "nivel": "extremo",  "nome": "Magnata",     "template": "Você acumulou 2000 gold ou mais." }
+      }
+    }
+  }
+}

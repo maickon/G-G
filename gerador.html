@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<!--
+  ============================================================================
+  GRIFOS E GÁRGULAS — Gerador de Cartas (geração em lote por cor)
+  ----------------------------------------------------------------------------
+  Carrega data/cartas-motor.json via fetch(). Rode um servidor local:
+      python -m http.server   →   http://localhost:8000/gerador.html
+
+  Fluxo: escolha a COR/tipo e a QUANTIDADE, clique em "Gerar Lote". O sistema
+  sorteia categorias e escalas de forma equilibrada e adiciona o conjunto à
+  Fila de Impressão. Use a lupa de cada carta para ver um preview grande.
+
+  A arte de cada carta é lida de assets/cartas/ (ver LEIA-ME lá); se não
+  existir, um fundo procedural por tipo é montado automaticamente.
+  ============================================================================
+-->
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Grifos e Gárgulas — Gerador de Cartas</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ===================== MENU DE NAVEGAÇÃO FIXO ===================== -->
+  <header id="menu-topo">
+    <div class="logo" aria-label="Grifos e Gárgulas">
+      <svg viewBox="0 0 40 40" width="34" height="34" aria-hidden="true">
+        <path d="M20 3 L26 10 L34 8 L29 16 L36 22 L27 23 L28 33 L20 27 L12 33 L13 23 L4 22 L11 16 L6 8 L14 10 Z"
+              fill="#c9a84c" stroke="#7a5c1e" stroke-width="1"/>
+        <circle cx="20" cy="19" r="4" fill="#0f0e17"/>
+      </svg>
+      <span class="logo-texto">Grifos <em>&amp;</em> Gárgulas</span>
+      <span class="logo-sub">Gerador de Cartas</span>
+    </div>
+  </header>
+
+  <div id="aviso-erro" class="aviso-erro" hidden></div>
+
+  <main>
+    <section class="tela ativa">
+      <div class="gerador-grid">
+
+        <!-- ---------- COLUNA ESQUERDA — CONTROLE ---------- -->
+        <div class="coluna gerador-controle">
+          <div class="painel">
+            <h2 class="painel-titulo">Gerar Baralho</h2>
+
+            <label class="rotulo" for="sel-tipo-carta">Cor / Tipo de carta</label>
+            <!-- opções populadas dinamicamente por gerador.js a partir do JSON -->
+            <select id="sel-tipo-carta" class="input-pedra"></select>
+
+            <label class="rotulo" for="qtd-cartas">Quantidade de cartas</label>
+            <input type="number" id="qtd-cartas" class="input-pedra" min="1" max="90" value="12">
+
+            <button id="btn-gerar" class="btn-pedra btn-largo btn-destaque">Gerar Lote</button>
+            <p class="dica-controle">
+              Gera o conjunto sorteando categorias e escalas de forma equilibrada
+              e adiciona à Fila de Impressão. Você pode gerar várias cores e
+              acumular tudo numa mesma impressão.
+            </p>
+          </div>
+        </div>
+
+        <!-- ---------- COLUNA DIREITA — FILA DE IMPRESSÃO ---------- -->
+        <div class="coluna gerador-fila">
+          <div class="painel">
+            <h2 class="painel-titulo">Fila de Impressão</h2>
+            <div class="fila-info">
+              <span id="fila-contador">0 cartas na fila</span>
+            </div>
+            <div class="fila-acoes">
+              <button id="btn-exportar" class="btn-pedra btn-destaque">Exportar para Impressão</button>
+              <button id="btn-limpar-fila" class="btn-pedra">Limpar Fila</button>
+            </div>
+            <p class="dica-impressao"
+               title="No diálogo de impressão: desmarque 'Cabeçalhos e rodapés' e selecione tamanho A4.">
+              ℹ Cada folha A4 leva 9 cartas (grade 3×3). Passe o mouse aqui para a dica de impressão.
+              Clique na 🔍 de uma carta para ver em tamanho grande.
+            </p>
+
+            <!-- Folha branca com as cartas da fila -->
+            <div id="grade-impressao" class="grade-impressao folha-branca">
+              <p class="grade-vazia">A fila está vazia. Gere um lote de cartas ao lado.</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal de preview grande -->
+  <div id="modal-preview" class="modal-preview" hidden>
+    <div class="modal-fundo" id="modal-fundo"></div>
+    <div class="modal-conteudo">
+      <button id="modal-fechar" class="modal-fechar" title="Fechar">✕</button>
+      <div id="modal-carta" class="carta-wrapper"></div>
+      <div class="modal-nav-bar">
+        <button id="modal-prev" class="btn-pedra" title="Anterior (seta ←)">‹ Anterior</button>
+        <span id="modal-contador" class="modal-contador"></span>
+        <button id="modal-next" class="btn-pedra" title="Próxima (seta →)">Próxima ›</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Área dedicada de impressão (preenchida ao exportar; visível só em @media print) -->
+  <div id="area-impressao" class="area-impressao"></div>
+
+  <script src="flavors.js"></script>
+  <script src="nomes.js"></script>
+  <script src="gerador.js"></script>
+</body>
+</html>

@@ -1,0 +1,253 @@
+[
+  { "id": "algoz", "nome": "Algoz", "frase": "As trevas obedecem à sua lâmina.", "emoji": "🖤", "cor": "#6e1f2a", "imagem": "algoz.png",
+    "pv_base": 90, "defesa_base": 6, "dado_dano": "d8", "dado_mov": "d6",
+    "habilidades": [
+      { "nome": "Lâmina Sombria", "tipo": "Especial", "tier": 3, "descricao": "Ataque com o dado de dano +1d6, como perda de vida (ignora a Defesa)." },
+      { "nome": "Pavor", "tipo": "Passiva", "tier": 2, "descricao": "Inimigos na sua casa e nas adjacentes têm −1 de Defesa." }
+    ] },
+
+  { "id": "antipaladino", "nome": "Antipaladino", "frase": "Poder ao preço da alma.", "emoji": "⚔️", "cor": "#3a1a4a", "imagem": "antipaladino.png",
+    "pv_base": 80, "defesa_base": 5, "dado_dano": "d8", "dado_mov": "d6",
+    "habilidades": [
+      { "nome": "Golpe Profano", "tipo": "Especial", "tier": 3, "descricao": "Ataque com o dado de dano; recupere 1d6 PV." },
+      { "nome": "Aura Sombria", "tipo": "Passiva", "tier": 2, "descricao": "Quando um inimigo adjacente sofre dano ou perde vida, você recupera 2 PV." }
+    ] },
+
+  { "id": "arcanista", "nome": "Arcanista", "frase": "O arcano curvado à sua vontade.", "emoji": "🔮", "cor": "#4534a0", "imagem": "arcanista.png",
+    "pv_base": 60, "defesa_base": 2, "dado_dano": "d6", "dado_mov": "d6",
+    "habilidades": [
+      { "nome": "Míssil Arcano", "tipo": "Especial", "tier": 3, "descricao": "Ataque à distância (alcance até 4) causando 2d6 de dano." },
+      { "nome": "Mente Arcana", "tipo": "Passiva", "tier": 2, "descricao": "Ao parar em casa Azul, compre 1 carta de Magia extra." }
+    ] },
+
+  { "id": "arqueira", "nome": "Arqueira", "frase": "Uma flecha, um alvo, um fim.", "emoji": "🏹", "cor": "#3a7a44", "imagem": "arqueira.png",
+    "pv_base": 60, "defesa_base": 3, "dado_dano": "d10", "dado_mov": "d8",
+    "habilidades": [
+      { "nome": "Tiro Certeiro", "tipo": "Especial", "tier": 3, "descricao": "Ataque à distância (alcance até 6) com o dado de dano +1d6." },
+      { "nome": "Olho de Águia", "tipo": "Passiva", "tier": 2, "descricao": "Seus ataques básicos têm alcance até 3 casas." }
+    ] },
+
+  { "id": "assassina", "nome": "Assassina", "frase": "A morte anda em silêncio.", "emoji": "🗡️", "cor": "#2b2b3a", "imagem": "assassina.png",
+    "pv_base": 50, "defesa_base": 3, "dado_dano": "d10", "dado_mov": "d10",
+    "habilidades": [
+      { "nome": "Golpe Mortal", "tipo": "Especial", "tier": 3, "descricao": "Ataque causando 2d6 de perda de vida (ignora a Defesa)." },
+      { "nome": "Furtividade", "tipo": "Passiva", "tier": 2, "descricao": "Você não pode ser alvo de ataques à distância." }
+    ] },
+
+  { "id": "barbaro", "nome": "Bárbaro", "frase": "Fúria e aço, nada mais importa.", "emoji": "🪓", "cor": "#b5451a", "imagem": "barabro.png",
+    "pv_base": 100, "defesa_base": 4, "dado_dano": "d10", "dado_mov": "d6",
+    "habilidades": [
+      { "nome": "Fúria", "tipo": "Especial", "tier": 2, "descricao": "Ataque com o dado de dano +1d8; você perde 1d6 PV." },
+      { "nome": "Resistência", "tipo": "Passiva", "tier": 2, "descricao": "Reduza em 2 o dano recebido de cada ataque." }
+    ] },
+
+  { "id": "bardo", "nome": "Bardo", "frase": "A lábia abre mais portas que a espada.", "emoji": "🎵", "cor": "#a83a7e", "imagem": "bardo.png",
+    "pv_base": 60, "defesa_base": 3, "dado_dano": "d6", "dado_mov": "d8",
+    "habilidades": [
+      { "nome": "Grande Show", "tipo": "Especial", "tier": 3, "descricao": "Encante os oponentes adjacentes: até o seu próximo turno, eles não podem usar habilidade Especial." },
+      { "nome": "Charme", "tipo": "Passiva", "tier": 2, "descricao": "Você paga 50 gold a menos em qualquer compra." }
+    ] },
+
+  { "id": "beserker", "nome": "Beserker", "frase": "A raiva não conhece limites.", "emoji": "😡", "cor": "#8a1a1a", "imagem": "beserker.png",
+    "pv_base": 90, "defesa_base": 3, "dado_dano": "d12", "dado_mov": "d6",
+    "habilidades": [
+      { "nome": "Massacre", "tipo": "Especial", "tier": 2, "descricao": "Ataque todos na sua casa e nas casas adjacentes com o dado de dano." },
+      { "nome": "Ímpeto Sanguinário", "tipo": "Passiva", "tier": 2, "descricao": "Seus ataques causam +1d4 de dano." }
+    ] },
+
+  { "id": "cacadora", "nome": "Caçadora", "frase": "Nenhuma presa escapa do seu rastro.", "emoji": "🎯", "cor": "#2f6a3a", "imagem": "caçadora.png",
+    "pv_base": 60, "defesa_base": 3, "dado_dano": "d10", "dado_mov": "d8",
+    "habilidades": [
+      { "nome": "Tiro na Jugular", "tipo": "Especial", "tier": 3, "descricao": "Ataque à distância (alcance até 4) com o dado de dano +1d6, como perda de vida (ignora a Defesa)." },
+      { "nome": "Rastreadora", "tipo": "Passiva", "tier": 2, "descricao": "Você é imune a efeitos de recuo de casas." }
+    ] },
+
+  { "id": "cavaleiro", "nome": "Cavaleiro", "frase": "Honra é a sua melhor armadura.", "emoji": "🛡️", "cor": "#3a5a8a", "imagem": "cavaleiro.png",
+    "pv_base": 80, "defesa_base": 6, "dado_dano": "d8", "dado_mov": "d4",
+    "habilidades": [
+      { "nome": "Investida", "tipo": "Especial", "tier": 3, "descricao": "Avance até 3 casas e ataque com o dado de dano o primeiro inimigo no caminho." },
+      { "nome": "Guarda de Ferro", "tipo": "Passiva", "tier": 2, "descricao": "1×/turno, anule totalmente um ataque recebido (vale no turno de qualquer jogador)." }
+    ] },
+
+  { "id": "cleriga", "nome": "Clériga", "frase": "A fé restaura o que a espada fere.", "emoji": "✨", "cor": "#c9a84c", "imagem": "cleriga.png",
+    "pv_base": 60, "defesa_base": 3, "dado_dano": "d6", "dado_mov": "d8",
+    "habilidades": [
+      { "nome": "Cura Divina", "tipo": "Especial", "tier": 3, "descricao": "Recupere 3d6 PV." },
+      { "nome": "Bênção", "tipo": "Passiva", "tier": 2, "descricao": "Toda cura que você recebe é aumentada em 1d6." }
+    ] },
+
+  { "id": "criomante", "nome": "Criomante", "frase": "O frio que congela até a coragem.", "emoji": "❄️", "cor": "#3a9ad4", "imagem": "criomante.png",
+    "pv_base": 60, "defesa_base": 3, "dado_dano": "d6", "dado_mov": "d6",
+    "habilidades": [
+      { "nome": "Lança de Gelo", "tipo": "Especial", "tier": 3, "descricao": "Ataque à distância (alcance até 3) causando 2d6 de perda de vida (ignora a Defesa)." },
+      { "nome": "Pele de Gelo", "tipo": "Passiva", "tier": 2, "descricao": "Quem te ataca corpo a corpo perde 2 PV." }
+    ] },
+
+  { "id": "cronomante", "nome": "Cronomante", "frase": "Veloz como o vento, livre como o ar.", "emoji": "🌀", "cor": "#46b0a8", "imagem": "cronomante.png",
+    "pv_base": 60, "defesa_base": 3, "dado_dano": "d6", "dado_mov": "d10",
+    "habilidades": [
+      { "nome": "Rajada de Vento", "tipo": "Especial", "tier": 2, "descricao": "Ataque causando 1d6 de dano e empurre o alvo 3 casas para trás." },
+      { "nome": "Pés Ligeiros", "tipo": "Passiva", "tier": 2, "descricao": "Role o dado de movimento 2 vezes e use o maior." }
+    ] },
+
+  { "id": "cruzado", "nome": "Cruzado", "frase": "A luz não recua diante das trevas.", "emoji": "✝️", "cor": "#d8a838", "imagem": "cruzado.png",
+    "pv_base": 80, "defesa_base": 6, "dado_dano": "d8", "dado_mov": "d6",
+    "habilidades": [
+      { "nome": "Golpe Radiante", "tipo": "Especial", "tier": 3, "descricao": "Ataque com o dado de dano +1d6 (torna-se +2d6 contra alvos amaldiçoados); recupere 1d4 PV." },
+      { "nome": "Fé Inabalável", "tipo": "Passiva", "tier": 2, "descricao": "Você não pode receber maldições." }
+    ] },
+
+  { "id": "destruidora", "nome": "Destruidora", "frase": "Onde ela pisa, nada resta.", "emoji": "💥", "cor": "#9a4418", "imagem": "destruidora.png",
+    "pv_base": 90, "defesa_base": 4, "dado_dano": "d10", "dado_mov": "d6",
+    "habilidades": [
+      { "nome": "Trespassar", "tipo": "Especial", "tier": 3, "descricao": "Sempre que causar dano a um inimigo, se houver inimigos até duas casas de distância, você pode se mover até ele e ataca-lo. Repita o processo." },
+      { "nome": "Ímpeto", "tipo": "Passiva", "tier": 2, "descricao": "Seus ataques ignoram 2 de Defesa do alvo." }
+    ] },
+
+  { "id": "dominadora", "nome": "Dominadora", "frase": "Mentes fracas curvam-se à sua.", "emoji": "👁️", "cor": "#6a2a8a", "imagem": "dominadora.png",
+    "pv_base": 60, "defesa_base": 3, "dado_dano": "d6", "dado_mov": "d6",
+    "habilidades": [
+      { "nome": "Comando", "tipo": "Especial", "tier": 3, "descricao": "Domine um inimigo adjacente: role o dado de movimento dele e mova-o você mesmo nessa quantia, na direção que escolher. Se voc~e quiser, ele sofre o efeito da casa onde parar." },
+      { "nome": "Elo Mental", "tipo": "Passiva", "tier": 2, "descricao": "Inimigos adjacentes têm −1 de Defesa." }
+    ] },
+
+  { "id": "druida", "nome": "Druida", "frase": "A força da mata corre em suas veias.", "emoji": "🐾", "cor": "#4a7a34", "imagem": "druida.png",
+    "pv_base": 70, "defesa_base": 4, "dado_dano": "d8", "dado_mov": "d8",
+    "habilidades": [
+      { "nome": "Fúria Selvagem", "tipo": "Especial", "tier": 3, "descricao": "Ataque em forma de fera com o dado de dano +1d6 e recupere 1d4 PV." },
+      { "nome": "Filho da Mata", "tipo": "Passiva", "tier": 2, "descricao": "Ao parar em casa Verde, recupere 1d6 PV." }
+    ] },
+
+  { "id": "feiticeira", "nome": "Feiticeira", "frase": "Poder que dobra a realidade.", "emoji": "🌟", "cor": "#7a3aa8", "imagem": "feiticecira.png",
+    "pv_base": 50, "defesa_base": 2, "dado_dano": "d6", "dado_mov": "d6",
+    "habilidades": [
+      { "nome": "Palavra de Poder", "tipo": "Especial", "tier": 4, "descricao": "Ataque à distância (alcance até 5) causando 3d6 de perda de vida (ignora a Defesa)." },
+      { "nome": "Metamagia", "tipo": "Passiva", "tier": 2, "descricao": "1×/turno, rerrole todos os dados de uma habilidade ou carta sua e escolha o melhor resultado." }
+    ] },
+
+  { "id": "ladra", "nome": "Ladra", "frase": "O que é seu, agora é dela.", "emoji": "🎭", "cor": "#6a5a2a", "imagem": "ladra.png",
+    "pv_base": 60, "defesa_base": 4, "dado_dano": "d8", "dado_mov": "d10",
+    "habilidades": [
+      { "nome": "Mãos Leves", "tipo": "Especial", "tier": 2, "descricao": "Ataque um jogador adjacente; se causar dano, roube 1 carta aleatória da mão dele." },
+      { "nome": "Esquiva Ladina", "tipo": "Passiva", "tier": 2, "descricao": "Você sofre metade da perda de vida das casas Vermelhas (arredonde para cima)." }
+    ] },
+
+  { "id": "mago", "nome": "Mago", "frase": "Chamas nascem de suas mãos.", "emoji": "🔥", "cor": "#b02a2a", "imagem": "mago.png",
+    "pv_base": 50, "defesa_base": 2, "dado_dano": "d6", "dado_mov": "d6",
+    "habilidades": [
+      { "nome": "Bola de Fogo", "tipo": "Especial", "tier": 4, "descricao": "Ataque à distância (alcance até 4) causando 3d6 de dano a todos na casa alvo." },
+      { "nome": "Chama Interior", "tipo": "Passiva", "tier": 1, "descricao": "Seus ataques causam +1 de dano." }
+    ] },
+
+  { "id": "mercenaria", "nome": "Mercenária", "frase": "Todo tesouro tem seu preço.", "emoji": "💰", "cor": "#b0842a", "imagem": "mercenaria.png",
+    "pv_base": 60, "defesa_base": 4, "dado_dano": "d8", "dado_mov": "d8",
+    "habilidades": [
+      { "nome": "Pilhagem", "tipo": "Especial", "tier": 2, "descricao": "Ataque; se causar dano, roube 100 gold do alvo (apenas o que ele tiver)." },
+      { "nome": "Faro para Tesouros", "tipo": "Passiva", "tier": 2, "descricao": "Ao parar em casa Dourada, pegue +1 carta de Espólio." }
+    ] },
+
+  { "id": "monge", "nome": "Monge", "frase": "O punho sereno é o mais mortal.", "emoji": "👊", "cor": "#c0863a", "imagem": "monge.png",
+    "pv_base": 80, "defesa_base": 8, "dado_dano": "d6", "dado_mov": "d6",
+    "habilidades": [
+      { "nome": "Rajada de Golpes", "tipo": "Especial", "tier": 3, "descricao": "Faça 3 ataques com o dado de dano; distribua-os como quiser entre alvos ao seu alcance (mesma casa ou adjacente)." },
+      { "nome": "Ki Interior", "tipo": "Passiva", "tier": 2, "descricao": "Suas habilidades Especiais custam 1 Ficha de Passagem a menos (mínimo 0)." }
+    ] },
+
+  { "id": "necromante", "nome": "Necromante", "frase": "A morte é apenas o começo.", "emoji": "💀", "cor": "#3a5a3a", "imagem": "necromante.png",
+    "pv_base": 50, "defesa_base": 2, "dado_dano": "d6", "dado_mov": "d6",
+    "habilidades": [
+      { "nome": "Drenar Vida", "tipo": "Especial", "tier": 3, "descricao": "Ataque causando 2d6 de perda de vida; recupere 1d6 PV." },
+      { "nome": "Aura da Morte", "tipo": "Passiva", "tier": 3, "descricao": "No início do seu turno, inimigos adjacentes perdem 3 PV." }
+    ] },
+
+  { "id": "ninja", "nome": "Ninja", "frase": "Sombra que golpeia e desaparece.", "emoji": "🥷", "cor": "#2a2a34", "imagem": "ninja.png",
+    "pv_base": 60, "defesa_base": 3, "dado_dano": "d8", "dado_mov": "d12",
+    "habilidades": [
+      { "nome": "Ataque Relâmpago", "tipo": "Especial", "tier": 3, "descricao": "Mova-se até 3 casas e ataque com o dado de dano +1d6." },
+      { "nome": "Deslize Sombrio", "tipo": "Passiva", "tier": 2, "descricao": "Você move sempre +2 casas além do resultado do dado de movimento." }
+    ] },
+
+  { "id": "paladino", "nome": "Paladino", "frase": "Escudo dos justos, terror dos ímpios.", "emoji": "⚜️", "cor": "#e0c050", "imagem": "paladino.png",
+    "pv_base": 80, "defesa_base": 5, "dado_dano": "d8", "dado_mov": "d6",
+    "habilidades": [
+      { "nome": "Julgamento Sagrado", "tipo": "Especial", "tier": 3, "descricao": "Ataque com o dado de dano +1d6, como perda de vida (ignora a Defesa); recupere PV igual ao resultado do seu dado de dano." },
+      { "nome": "Escudo da Fé", "tipo": "Passiva", "tier": 2, "descricao": "Reduza em 1d6 a perda de vida que você sofrer." }
+    ] },
+
+  { "id": "ranger", "nome": "Ranger", "frase": "Os olhos da mata veem tudo.", "emoji": "🌲", "cor": "#2f5a3a", "imagem": "ranger.png",
+    "pv_base": 70, "defesa_base": 3, "dado_dano": "d8", "dado_mov": "d8",
+    "habilidades": [
+      { "nome": "Flecha Perfurante", "tipo": "Especial", "tier": 3, "descricao": "Ataque à distância (alcance até 3) com o dado de dano, ignorando a Defesa." },
+      { "nome": "Inimigo Predileto", "tipo": "Passiva", "tier": 2, "descricao": "No início de cada turno seu, escolha um personagem; seus ataques causam +1d6 contra ele até o fim do turno." }
+    ] },
+
+  { "id": "tirana", "nome": "Tirana", "frase": "Ajoelhe-se ou pereça.", "emoji": "👑", "cor": "#7a1a5a", "imagem": "tirana.png",
+    "pv_base": 80, "defesa_base": 5, "dado_dano": "d10", "dado_mov": "d6",
+    "habilidades": [
+      { "nome": "Jugo", "tipo": "Especial", "tier": 3, "descricao": "Ataque com o dado de dano +1d6; o alvo descarta 1 carta aleatória da mão." },
+      { "nome": "Presença Opressora", "tipo": "Passiva", "tier": 2, "descricao": "Inimigos adjacentes não podem usar habilidade Especial." }
+    ] },
+
+  { "id": "vingadora", "nome": "Vingadora", "frase": "Cada golpe será devolvido em dobro.", "emoji": "⚡", "cor": "#a01a3a", "imagem": "vingadora.png",
+    "pv_base": 70, "defesa_base": 4, "dado_dano": "d10", "dado_mov": "d8",
+    "habilidades": [
+      { "nome": "Vingança", "tipo": "Especial", "tier": 3, "descricao": "Ataque com o dado de dano +2d6 contra um alvo que já causou dano a você nesta partida (caso contrário, +1d6)." },
+      { "nome": "Rancor", "tipo": "Passiva", "tier": 2, "descricao": "Sempre que sofrer dano, cause 1d4 a quem te atacou." }
+    ] },
+
+  { "id": "gladiador", "nome": "Gladiador", "frase": "A arena forjou uma lenda.", "emoji": "🏟️", "cor": "#b06a2a", "imagem": "gladiador.png",
+    "pv_base": 80, "defesa_base": 5, "dado_dano": "d10", "dado_mov": "d6",
+    "habilidades": [
+      { "nome": "Golpe da Arena", "tipo": "Especial", "tier": 3, "descricao": "Ataque com o dado de dano +2d6." },
+      { "nome": "Favor da Arena", "tipo": "Passiva", "tier": 2, "descricao": "Ao parar em casa Vermelha, receba 1 Ficha de Passagem e recupere 1d4 PV." }
+    ] },
+
+  { "id": "sentinela", "nome": "Sentinela", "frase": "Nada passa por sua guarda.", "emoji": "🛡️", "cor": "#5a7a9a", "imagem": "sentinela.png",
+    "pv_base": 90, "defesa_base": 8, "dado_dano": "d6", "dado_mov": "d4",
+    "habilidades": [
+      { "nome": "Baque de Escudo", "tipo": "Especial", "tier": 2, "descricao": "Ataque causando 1d6 de dano e empurre o alvo 2 casas para trás." },
+      { "nome": "Fortaleza", "tipo": "Passiva", "tier": 2, "descricao": "Você é imune a empurrão e a recuo de casas." }
+    ] },
+
+  { "id": "xama", "nome": "Xamã", "frase": "Os espíritos sussurram seu poder.", "emoji": "🌿", "cor": "#3a8a7a", "imagem": "xama.png",
+    "pv_base": 60, "defesa_base": 3, "dado_dano": "d6", "dado_mov": "d6",
+    "habilidades": [
+      { "nome": "Fúria dos Elementos", "tipo": "Especial", "tier": 3, "descricao": "Ataque à distância (alcance até 3) causando 2d6 de dano; recupere 1d4 PV." },
+      { "nome": "Espíritos Guardiões", "tipo": "Passiva", "tier": 2, "descricao": "No início do seu turno, recupere 1d4 PV." }
+    ] },
+
+  { "id": "alquimista", "nome": "Alquimista", "frase": "Ciência e caos numa só mão.", "emoji": "🧪", "cor": "#6a9a3a", "imagem": "alquimista.png",
+    "pv_base": 60, "defesa_base": 3, "dado_dano": "d6", "dado_mov": "d6",
+    "habilidades": [
+      { "nome": "Bomba Alquímica", "tipo": "Especial", "tier": 3, "descricao": "Ataque à distância (alcance até 3) causando 2d6 de dano a todos na casa alvo." },
+      { "nome": "Poções", "tipo": "Passiva", "tier": 2, "descricao": "Ao parar em casa Verde, o efeito dela é dobrado." }
+    ] },
+
+  { "id": "duelista", "nome": "Duelista", "frase": "Elegância que corta como aço.", "emoji": "🤺", "cor": "#8a3a4a", "imagem": "duelista.png",
+    "pv_base": 60, "defesa_base": 4, "dado_dano": "d8", "dado_mov": "d8",
+    "habilidades": [
+      { "nome": "Estocada", "tipo": "Especial", "tier": 3, "descricao": "Ataque com o dado de dano +1d4, ignorando a Defesa." },
+      { "nome": "Aparar", "tipo": "Passiva", "tier": 2, "descricao": "1×/turno, anule totalmente um ataque recebido (vale no turno de qualquer jogador)." }
+    ] },
+
+  { "id": "inquisidor", "nome": "Inquisidor", "frase": "Não há segredo que resista ao seu olhar.", "emoji": "🕯️", "cor": "#7a2a2a", "imagem": "inquisidor.png",
+    "pv_base": 80, "defesa_base": 5, "dado_dano": "d8", "dado_mov": "d6",
+    "habilidades": [
+      { "nome": "Julgamento", "tipo": "Especial", "tier": 3, "descricao": "Ataque com o dado de dano +1d6; o alvo revela a mão e descarta 1 carta à sua escolha." },
+      { "nome": "Implacável", "tipo": "Passiva", "tier": 2, "descricao": "Você é imune a efeitos que te forcem a descartar cartas ou a perder gold." }
+    ] },
+
+  { "id": "corsaria", "nome": "Corsária", "frase": "Os mares e os bolsos alheios são seus.", "emoji": "⚓", "cor": "#2a7a8a", "imagem": "corsaria.png",
+    "pv_base": 70, "defesa_base": 4, "dado_dano": "d10", "dado_mov": "d8",
+    "habilidades": [
+      { "nome": "Abordagem", "tipo": "Especial", "tier": 3, "descricao": "Ataque; se causar dano, roube 1 carta aleatória da mão do alvo." },
+      { "nome": "Butim", "tipo": "Passiva", "tier": 2, "descricao": "Ao parar em casa Dourada ou Amarela, receba 100 gold." }
+    ] },
+
+  { "id": "valquiria", "nome": "Valquíria", "frase": "Das alturas, traz o julgamento.", "emoji": "🕊️", "cor": "#8a6ab0", "imagem": "valquiria.png",
+    "pv_base": 70, "defesa_base": 5, "dado_dano": "d10", "dado_mov": "d8",
+    "habilidades": [
+      { "nome": "Mergulho Celeste", "tipo": "Especial", "tier": 3, "descricao": "Mova-se até 4 casas e ataque com o dado de dano +1d6, como perda de vida (ignora a Defesa)." },
+      { "nome": "Investida das Alturas", "tipo": "Passiva", "tier": 2, "descricao": "Se você se moveu 3 casas ou mais neste turno antes de atacar, seu ataque causa +1d6." }
+    ] }
+]

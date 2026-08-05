@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<!--
+  ============================================================================
+  GRIFOS E GÁRGULAS — Ficha do Personagem (página inicial)
+  ----------------------------------------------------------------------------
+  Layout OTIMIZADO PARA CELULAR: todas as opções principais cabem em uma única
+  tela, sem rolagem. Gestão de ouro, habilidades e referência de regras ficam
+  em modais acionados por botões.
+
+  IMPORTANTE: os JSON são carregados via fetch() com caminho relativo.
+  NÃO abra o index.html pelo file:// — rode um servidor local:
+      python -m http.server        (depois http://localhost:8000)
+  O Gerador de Cartas fica em página separada: gerador.html
+  ============================================================================
+-->
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Grifos e Gárgulas — Ficha do Personagem</title>
+  <link rel="stylesheet" href="style.css">
+
+  <!-- PWA (instalável na tela inicial do celular) -->
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#0f0e17">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Grifos">
+  <link rel="apple-touch-icon" href="assets/icon-192.png">
+</head>
+<body class="body-ficha">
+
+  <!-- ===================== CABEÇALHO (sem navegação entre páginas) ===================== -->
+  <header id="menu-topo" class="menu-compacto">
+    <div class="logo" aria-label="Grifos e Gárgulas">
+      <span class="logo-texto">Grifos <em>&amp;</em> Gárgulas</span>
+    </div>
+    <div class="menu-acoes">
+      <button id="btn-instalar" class="icone-topo" type="button" hidden aria-label="Instalar app" title="Instalar na tela inicial">📲</button>
+      <button id="btn-resetar" class="icone-topo" type="button" aria-label="Resetar ficha" title="Resetar ficha (apaga os dados salvos)">↺</button>
+    </div>
+  </header>
+
+  <div id="aviso-erro" class="aviso-erro" hidden></div>
+
+  <main>
+    <section id="tela-ficha" class="tela ativa">
+      <div class="ficha-mobile">
+
+        <!-- ---------- SELETOR + IDENTIDADE (compacto) ---------- -->
+        <div class="hero-strip">
+          <div id="avatar-personagem" class="avatar avatar-mini">❓</div>
+          <div class="hero-info">
+            <div id="classe-personagem" class="classe-nome">Selecione um herói</div>
+            <select id="sel-personagem" class="input-pedra input-hero">
+              <option value="">— escolher herói —</option>
+            </select>
+          </div>
+          <div class="pp-pill" title="Pontos de Poder">
+            <span id="stat-pp" class="pp-pill-val">0</span>
+            <span class="pp-pill-lbl">PP</span>
+          </div>
+        </div>
+
+        <!-- ---------- ATRIBUTOS (grade 2x2) ---------- -->
+        <div class="painel painel-atributos">
+          <div class="stat-grid stat-grid-2x2">
+            <div class="stat-bloco">
+              <span class="stat-label">PV Máximo</span>
+              <div class="stepper">
+                <button class="btn-pedra" data-attr="pvMax" data-delta="-10">−</button>
+                <span id="stat-pvmax" class="stat-valor">0</span>
+                <button class="btn-pedra" data-attr="pvMax" data-delta="10">+</button>
+              </div>
+            </div>
+
+            <div class="stat-bloco">
+              <span class="stat-label">Defesa</span>
+              <div class="stepper">
+                <button class="btn-pedra" data-attr="defesa" data-delta="-1">−</button>
+                <span id="stat-defesa" class="stat-valor">0</span>
+                <button class="btn-pedra" data-attr="defesa" data-delta="1">+</button>
+              </div>
+            </div>
+
+            <div class="stat-bloco">
+              <span class="stat-label">Dado de Dano</span>
+              <select id="stat-dado-dano" class="input-pedra dado-select">
+                <option>d4</option><option>d6</option><option>d8</option>
+                <option>d10</option><option>d12</option>
+              </select>
+              <div class="mod-linha">
+                <button class="btn-pedra btn-mod" data-mod="dano" data-delta="-1">−</button>
+                <span id="dano-mod" class="mod-val">+0</span>
+                <button class="btn-pedra btn-mod" data-mod="dano" data-delta="1">+</button>
+              </div>
+              <span id="dano-bonus" class="dano-bonus"></span>
+            </div>
+
+            <div class="stat-bloco">
+              <span class="stat-label">Dado de Mov.</span>
+              <select id="stat-dado-mov" class="input-pedra dado-select">
+                <option>d4</option><option>d6</option><option>d8</option>
+                <option>d10</option><option>d12</option>
+              </select>
+              <div class="mod-linha">
+                <button class="btn-pedra btn-mod" data-mod="mov" data-delta="-1">−</button>
+                <span id="mov-mod" class="mod-val">+0</span>
+                <button class="btn-pedra btn-mod" data-mod="mov" data-delta="1">+</button>
+              </div>
+              <span id="mov-efetivo" class="dano-bonus"></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- ---------- PONTOS DE VIDA (tracker rápido) ---------- -->
+        <div class="painel painel-pv">
+          <div class="pv-topo">
+            <span class="stat-label">Pontos de Vida</span>
+            <span id="pv-texto" class="pv-texto-inline">0 / 0</span>
+          </div>
+          <div class="pv-barra-externa">
+            <div id="pv-barra" class="pv-barra-interna"></div>
+          </div>
+          <div class="pv-controles">
+            <button class="btn-pedra btn-pv btn-pv-dano" data-delta="-10">−10</button>
+            <button class="btn-pedra btn-pv btn-pv-dano" data-delta="-5">−5</button>
+            <button class="btn-pedra btn-pv btn-pv-dano" data-delta="-1">−1</button>
+            <button class="btn-pedra btn-pv btn-pv-cura" data-delta="1">+1</button>
+            <button class="btn-pedra btn-pv btn-pv-cura" data-delta="5">+5</button>
+            <button class="btn-pedra btn-pv btn-pv-cura" data-delta="10">+10</button>
+          </div>
+        </div>
+
+        <!-- ---------- RECURSOS (ouro / fichas / elevação) ---------- -->
+        <div class="recursos-linha">
+          <button id="btn-ouro" class="recurso-tile recurso-ouro" type="button">
+            <span class="recurso-ic">💰</span>
+            <span id="gold-valor" class="recurso-val">300</span>
+            <span class="recurso-lbl">Ouro ▸</span>
+          </button>
+
+          <div class="recurso-tile">
+            <span class="recurso-ic">🎫</span>
+            <div class="mini-stepper">
+              <button class="btn-pedra" id="fichas-menos">−</button>
+              <span id="fichas-valor" class="recurso-val">0</span>
+              <button class="btn-pedra" id="fichas-mais">+</button>
+            </div>
+            <span class="recurso-lbl">Fichas</span>
+          </div>
+
+          <div class="recurso-tile">
+            <span class="recurso-ic">⬆</span>
+            <div class="mini-stepper">
+              <button class="btn-pedra" id="nivel-menos">−</button>
+              <span id="nivel-valor" class="recurso-val">0</span>
+              <button class="btn-pedra" id="nivel-mais">+</button>
+            </div>
+            <span id="nivel-bonus" class="recurso-lbl">Elevação</span>
+          </div>
+        </div>
+
+        <!-- ---------- BOTÕES DE MODAIS ---------- -->
+        <div class="acoes-linha">
+          <button id="btn-habilidades" class="btn-pedra btn-acao" type="button">⚔ Habilidades</button>
+          <button id="btn-regras" class="btn-pedra btn-acao" type="button">📖 Regras</button>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================== MODAL: OURO (gestão completa) ===================== -->
+  <div id="modal-ouro" class="modal-ficha" hidden>
+    <div class="modal-ficha-fundo" data-fechar></div>
+    <div class="modal-ficha-painel" role="dialog" aria-label="Gerenciar Ouro">
+      <div class="modal-ficha-topo">
+        <h2 class="painel-titulo">Ouro 💰</h2>
+        <button class="modal-ficha-x" data-fechar aria-label="Fechar">✕</button>
+      </div>
+      <div class="modal-ficha-corpo">
+        <div id="gold-valor-modal" class="stat-valor stat-grande gold-display">300</div>
+        <div class="gold-controles">
+          <input type="number" id="gold-input" class="input-pedra" value="100" min="0">
+          <div class="gold-botoes">
+            <button class="btn-pedra" id="gold-add">+ Adicionar</button>
+            <button class="btn-pedra" id="gold-gastar">− Gastar</button>
+          </div>
+        </div>
+        <div class="gold-atalhos">
+          <button class="btn-pedra btn-mini" data-gold="100">+100</button>
+          <button class="btn-pedra btn-mini" data-gold="500">+500</button>
+          <button class="btn-pedra btn-mini" data-gold="-100">−100</button>
+          <button class="btn-pedra btn-mini" data-gold="-500">−500</button>
+        </div>
+        <div class="cobranca-nota">
+          <strong>Regra de Cobrança</strong> — sem saldo para um custo: pague o que tiver
+          (nunca fica negativo) → converta Fichas (1 = 100) → o resto, arredondado p/ cima
+          em 100, vira 1 descarte aleatório por 100 → sem cartas, cada 100 vira 1d6 de perda
+          de vida (ignora Defesa).
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== MODAL: HABILIDADES ===================== -->
+  <div id="modal-habilidades" class="modal-ficha" hidden>
+    <div class="modal-ficha-fundo" data-fechar></div>
+    <div class="modal-ficha-painel" role="dialog" aria-label="Habilidades">
+      <div class="modal-ficha-topo">
+        <h2 class="painel-titulo">Habilidades ⚔</h2>
+        <button class="modal-ficha-x" data-fechar aria-label="Fechar">✕</button>
+      </div>
+      <div class="modal-ficha-corpo">
+        <div id="lista-habilidades" class="lista-habilidades">
+          <p class="vazio">Selecione um personagem.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== MODAL: REFERÊNCIA DE REGRAS ===================== -->
+  <div id="modal-regras" class="modal-ficha" hidden>
+    <div class="modal-ficha-fundo" data-fechar></div>
+    <div class="modal-ficha-painel" role="dialog" aria-label="Referência Rápida de Regras">
+      <div class="modal-ficha-topo">
+        <h2 class="painel-titulo">Referência Rápida 📖</h2>
+        <button class="modal-ficha-x" data-fechar aria-label="Fechar">✕</button>
+      </div>
+      <div class="modal-ficha-corpo">
+        <div id="referencia-regras" class="acordeao"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="ficha.js"></script>
+</body>
+</html>
