@@ -3,7 +3,7 @@
    Cacheia o "app shell" da ficha para funcionar offline e permitir instalação.
    Ao mudar arquivos, suba a versão do CACHE para forçar atualização.
    ========================================================================== */
-const CACHE = 'geg-ficha-v1';
+const CACHE = 'geg-ficha-v5';
 const ASSETS = [
   './',
   './index.html',

@@ -53,9 +53,10 @@
           <div id="avatar-personagem" class="avatar avatar-mini">❓</div>
           <div class="hero-info">
             <div id="classe-personagem" class="classe-nome">Selecione um herói</div>
-            <select id="sel-personagem" class="input-pedra input-hero">
-              <option value="">— escolher herói —</option>
-            </select>
+            <button id="btn-abrir-personagens" class="input-pedra input-hero btn-hero-sel" type="button">
+              <span id="hero-sel-texto">— escolher herói —</span>
+              <span class="hero-sel-seta" aria-hidden="true">▾</span>
+            </button>
           </div>
           <div class="pp-pill" title="Pontos de Poder">
             <span id="stat-pp" class="pp-pill-val">0</span>
@@ -231,6 +232,20 @@
       </div>
       <div class="modal-ficha-corpo">
         <div id="referencia-regras" class="acordeao"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== MODAL: ESCOLHER PERSONAGEM ===================== -->
+  <div id="modal-personagens" class="modal-ficha" hidden>
+    <div class="modal-ficha-fundo" data-fechar></div>
+    <div class="modal-ficha-painel modal-painel-cheio" role="dialog" aria-label="Escolher personagem">
+      <div class="modal-ficha-topo">
+        <h2 class="painel-titulo">Escolha o Herói 🛡️</h2>
+        <button class="modal-ficha-x" data-fechar aria-label="Fechar">✕</button>
+      </div>
+      <div class="modal-ficha-corpo">
+        <div id="lista-personagens" class="grade-personagens"></div>
       </div>
     </div>
   </div>

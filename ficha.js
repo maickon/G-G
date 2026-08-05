@@ -48,7 +48,7 @@ async function iniciar() {
   configurarApp();          // PWA: service worker, instalar, resetar
   try {
     Estado.personagens = await fetch('data/personagens.json').then(r => r.json());
-    montarSeletorPersonagem();
+    montarListaPersonagens();
     configurarFicha();
     const salvo = carregarSalvo();   // restaura a última ficha salva neste aparelho
     if (salvo && salvo.id) restaurarFicha(salvo);
@@ -83,7 +83,7 @@ function restaurarFicha(s) {
   Object.assign(Estado.ficha, s);
   if (p) {
     Estado.ficha.habilidades = p.habilidades || [];   // habilidades sempre vêm do JSON (frescas)
-    $('#sel-personagem').value = p.id;
+    $('#hero-sel-texto').textContent = p.nome;
     $('#classe-personagem').textContent = Estado.ficha.classe || p.nome;
     const avatar = $('#avatar-personagem');
     avatar.innerHTML = ''; avatar.textContent = p.emoji;
@@ -148,19 +148,54 @@ function configurarApp() {
 /* ==========================================================================
    SELETOR DE PERSONAGEM
    ========================================================================== */
-function montarSeletorPersonagem() {
-  const sel = $('#sel-personagem');
+/** Monta a listagem visual de personagens (cards) dentro do modal de seleção. */
+function montarListaPersonagens() {
+  const cont = $('#lista-personagens');
+  cont.innerHTML = '';
   Estado.personagens.forEach(p => {
-    const opt = document.createElement('option');
-    opt.value = p.id;
-    opt.textContent = p.nome;
-    sel.appendChild(opt);
+    const habs = (p.habilidades || []).map(h =>
+      `<button class="pj-hab-toggle" type="button">
+         <span class="pj-hab-nome">${h.nome}</span>
+         <span class="badge badge-${h.tipo.toLowerCase()}">${h.tipo}</span>
+         <span class="pj-hab-seta" aria-hidden="true">▾</span>
+       </button>
+       <div class="pj-hab-desc" hidden>${h.descricao}</div>`
+    ).join('');
+    const card = document.createElement('div');
+    card.className = 'pj-card';
+    card.dataset.id = p.id;
+    card.innerHTML =
+      `<div class="pj-card-nome">${p.nome}</div>
+       <div class="pj-card-img"><span class="pj-card-emoji">${p.emoji}</span></div>
+       <div class="pj-card-stats4">
+         <div class="pj-stat4"><span class="v">${p.pv_base}</span><span class="l">PV</span></div>
+         <div class="pj-stat4"><span class="v">${p.defesa_base}</span><span class="l">Def</span></div>
+         <div class="pj-stat4"><span class="v">${p.dado_dano}</span><span class="l">Dano</span></div>
+         <div class="pj-stat4"><span class="v">${p.dado_mov}</span><span class="l">Mov</span></div>
+       </div>
+       <div class="pj-card-habs">${habs}</div>`;
+    const img = new Image();
+    img.onload = () => { const box = card.querySelector('.pj-card-img'); if (box) { box.innerHTML = ''; box.appendChild(img); img.classList.add('pj-card-foto'); } };
+    img.alt = p.nome;
+    img.src = 'assets/personagens/' + (p.imagem || p.id + '.png');
+    cont.appendChild(card);
   });
 }
 
 function configurarFicha() {
-  $('#sel-personagem').addEventListener('change', (e) => {
-    if (e.target.value) selecionarPersonagem(e.target.value);
+  // Cards de personagem: clicar no nome da habilidade expande/encolhe;
+  // clicar em qualquer outra parte do card seleciona o personagem.
+  $('#lista-personagens').addEventListener('click', (e) => {
+    const toggle = e.target.closest('.pj-hab-toggle');
+    if (toggle) {
+      const desc = toggle.nextElementSibling;
+      const abrir = desc.hasAttribute('hidden');
+      desc.toggleAttribute('hidden', !abrir);
+      toggle.classList.toggle('aberto', abrir);
+      return;
+    }
+    const card = e.target.closest('.pj-card');
+    if (card && card.dataset.id) { selecionarPersonagem(card.dataset.id); fecharModais(); }
   });
 
   $$('.btn-pedra[data-attr]').forEach(btn => {
@@ -250,6 +285,7 @@ function selecionarPersonagem(id) {
   f.movMod = 0;
 
   $('#classe-personagem').textContent = p.nome;
+  $('#hero-sel-texto').textContent = p.nome;
   const avatar = $('#avatar-personagem');
   avatar.innerHTML = '';
   avatar.textContent = p.emoji;   // fallback imediato
@@ -434,6 +470,7 @@ function renderizarHabilidades(habs) {
    MODAIS (ouro, habilidades, regras)
    ========================================================================== */
 function configurarModais() {
+  $('#btn-abrir-personagens').addEventListener('click', () => abrirModal('#modal-personagens'));
   $('#btn-ouro').addEventListener('click', () => abrirModal('#modal-ouro'));
   $('#btn-habilidades').addEventListener('click', () => abrirModal('#modal-habilidades'));
   $('#btn-regras').addEventListener('click', () => abrirModal('#modal-regras'));

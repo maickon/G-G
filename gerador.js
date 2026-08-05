@@ -210,7 +210,7 @@ function montarSeletorCores() {
     sel.appendChild(opt);
   });
   // baralhos especiais (estrutura própria)
-  [['personagens', '👤 Personagens'], ['passagem', '🪙 Cartas de Passagem']].forEach(([v, t]) => {
+  [['personagens', '👤 Personagens']].forEach(([v, t]) => {
     const opt = document.createElement('option');
     opt.value = v; opt.textContent = t; sel.appendChild(opt);
   });
@@ -227,8 +227,13 @@ function configurarGerador() {
   selTipo.addEventListener('change', () => { $('#qtd-cartas').value = qtdPadrao(selTipo.value); });
   $('#qtd-cartas').value = qtdPadrao(selTipo.value);
 
+  // Modo de geração: em "checagem" a quantidade é definida pelos efeitos da cor.
+  $('#sel-modo-geracao').addEventListener('change', aplicarModoGeracao);
+  aplicarModoGeracao();
+
   $('#btn-gerar').addEventListener('click', gerarLote);
   $('#btn-exportar').addEventListener('click', exportarImpressao);
+  $('#btn-salvar-json').addEventListener('click', exportarBaralhoJSON);
   $('#btn-limpar-fila').addEventListener('click', () => { Estado.fila = []; renderizarFila(); });
 
   $('#modal-fechar').addEventListener('click', fecharModal);
@@ -248,8 +253,20 @@ function configurarGerador() {
 /* ==========================================================================
    GERAÇÃO EM LOTE (equilibrada) usando o motor de templates
    ========================================================================== */
+/** Habilita/desabilita o campo de quantidade conforme o modo e ajusta a dica. */
+function aplicarModoGeracao() {
+  const checagem = $('#sel-modo-geracao').value === 'checagem';
+  const qtd = $('#qtd-cartas');
+  qtd.disabled = checagem;
+  qtd.style.opacity = checagem ? 0.5 : 1;
+  $('#dica-modo').textContent = checagem
+    ? 'Checagem: gera exatamente 1 carta para cada tipo de efeito da cor selecionada (na escala mais forte), com uma etiqueta indicando qual efeito é — ideal para revisar as regras carta a carta.'
+    : 'Gera o conjunto sorteando categorias e escalas de forma equilibrada e adiciona à Fila de Impressão. Você pode gerar várias cores e acumular tudo numa mesma impressão.';
+}
+
 function gerarLote() {
   const tipo = $('#sel-tipo-carta').value;
+  const modo = $('#sel-modo-geracao').value;   // 'impressao' | 'checagem'
   let n = parseInt($('#qtd-cartas').value, 10);
   if (isNaN(n) || n < 1) n = qtdPadrao(tipo);
   n = Math.min(n, 90);
@@ -263,13 +280,93 @@ function gerarLote() {
     for (let i = 0; i < n; i++) Estado.fila.push({ tipoCartao: 'passagem' });
   } else {
     const cfg = Estado.motor.cores[tipo];
-    enumerarEscolhas(tipo, cfg, n).forEach(es => {
+    const escolhas = (modo === 'checagem') ? poolChecagem(cfg) : enumerarEscolhas(tipo, cfg, n);
+    escolhas.forEach(es => {
       const carta = montarCarta(tipo, cfg, es);
       enriquecerVisual(carta);
+      if (modo === 'checagem') carta.etiqueta = etiquetaDe(cfg, es);
       Estado.fila.push(carta);
     });
   }
   renderizarFila();
+}
+
+/**
+ * Pool de CHECAGEM: exatamente 1 carta por tipo de efeito (mecânica) da cor,
+ * em ordem e sem embaralhar. Efeitos com escala variável usam a mais forte;
+ * efeitos com `variantes` (eixo categórico) usam a 1ª variante como amostra.
+ */
+function poolChecagem(cfg) {
+  if (cfg.modo === 'objetivo_recompensa') {
+    const recKey = Object.keys(cfg.recompensas)[0];
+    return Object.keys(cfg.objetivos).map(objKey => {
+      const obj = cfg.objetivos[objKey];
+      return { modo: 'objetivo_recompensa', objetivo: objKey, recompensa: recKey,
+               variante: obj.variantes ? obj.variantes[0] : null, nivel: obj.tier };
+    });
+  }
+  if (cfg.modo === 'alcance') {
+    const alcKey = Object.keys(cfg.alcances)[0];
+    const out = [];
+    ['nocivos', 'positivos'].forEach(valencia => {
+      Object.keys(cfg.efeitos[valencia] || {}).forEach(efKey =>
+        out.push({ modo: 'alcance', valencia, efeito: efKey, alcance: alcKey, nivel: 'forte' }));
+    });
+    return out;
+  }
+  if (cfg.modo === 'objetivo_vitoria') return poolObjetivo(cfg);   // já é 1 por efeito
+
+  const efeitos = efeitosDe(cfg);
+  return Object.keys(efeitos).map(efKey => {
+    const ef = efeitos[efKey];
+    return { modo: 'generico', efeito: efKey, nivel: ef.severidade || 'forte',
+             variante: ef.variantes ? ef.variantes[0] : null };
+  });
+}
+
+/** Texto curto indicando o tipo de efeito da carta (usado no modo checagem). */
+function etiquetaDe(cfg, es) {
+  if (es.modo === 'objetivo_recompensa') {
+    const o = cfg.objetivos[es.objetivo] || {};
+    return o.label || es.objetivo;
+  }
+  if (es.modo === 'alcance') {
+    const ef = (cfg.efeitos[es.valencia] || {})[es.efeito] || {};
+    return (es.valencia === 'nocivos' ? '☠ ' : '✨ ') + (ef.label || es.efeito);
+  }
+  if (es.modo === 'objetivo_vitoria') {
+    const ef = cfg.efeitos[es.efeito] || {};
+    return (ef.grupo ? ef.grupo + ' · ' : '') + (ef.nome || es.efeito);
+  }
+  const ef = efeitosDe(cfg)[es.efeito] || {};
+  return ef.label || es.efeito;
+}
+
+/**
+ * FASE 0 — Exporta a fila atual como um baralho .json (um id por carta).
+ * O arquivo baixado deve ser salvo em `data/baralhos/<cor>.json` e servirá de
+ * base estática para o ambiente virtual (mesa/mão/campo), sem depender do motor.
+ */
+function exportarBaralhoJSON() {
+  if (!Estado.fila.length) { alert('A fila está vazia. Gere um lote antes de salvar o baralho.'); return; }
+  const tipo = $('#sel-tipo-carta').value;
+  const cartas = Estado.fila.map((c, i) =>
+    Object.assign({ id: `${tipo}-${String(i + 1).padStart(3, '0')}` }, c));
+  const payload = {
+    baralho: tipo,
+    total: cartas.length,
+    geradoEm: new Date().toISOString(),
+    cartas
+  };
+  const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `${tipo}.json`;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  URL.revokeObjectURL(url);
 }
 
 /** Monta o objeto de uma carta de personagem a partir do personagens.json. */
@@ -697,6 +794,14 @@ function renderizarFila() {
     w.className = 'carta-wrapper';
     renderizarCarta(carta, w);
     item.appendChild(w);
+
+    // Etiqueta do tipo de efeito (modo Checagem) — fora da carta, só para revisão
+    if (carta.etiqueta) {
+      const et = document.createElement('div');
+      et.className = 'fila-etiqueta';
+      et.textContent = carta.etiqueta;
+      item.appendChild(et);
+    }
 
     const lupa = document.createElement('button');
     lupa.className = 'btn-lupa';

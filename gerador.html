@@ -51,11 +51,17 @@
             <!-- opções populadas dinamicamente por gerador.js a partir do JSON -->
             <select id="sel-tipo-carta" class="input-pedra"></select>
 
+            <label class="rotulo" for="sel-modo-geracao">Modo de geração</label>
+            <select id="sel-modo-geracao" class="input-pedra">
+              <option value="impressao">Impressão (lote equilibrado)</option>
+              <option value="checagem">Checagem (1 carta por efeito)</option>
+            </select>
+
             <label class="rotulo" for="qtd-cartas">Quantidade de cartas</label>
             <input type="number" id="qtd-cartas" class="input-pedra" min="1" max="90" value="12">
 
             <button id="btn-gerar" class="btn-pedra btn-largo btn-destaque">Gerar Lote</button>
-            <p class="dica-controle">
+            <p class="dica-controle" id="dica-modo">
               Gera o conjunto sorteando categorias e escalas de forma equilibrada
               e adiciona à Fila de Impressão. Você pode gerar várias cores e
               acumular tudo numa mesma impressão.
@@ -72,6 +78,7 @@
             </div>
             <div class="fila-acoes">
               <button id="btn-exportar" class="btn-pedra btn-destaque">Exportar para Impressão</button>
+              <button id="btn-salvar-json" class="btn-pedra" title="Baixa a fila atual como baralho .json (uma carta = um id). Salve em data/baralhos/">💾 Salvar baralho (.json)</button>
               <button id="btn-limpar-fila" class="btn-pedra">Limpar Fila</button>
             </div>
             <p class="dica-impressao"

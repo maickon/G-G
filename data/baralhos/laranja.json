@@ -1,0 +1,3157 @@
+{
+  "baralho": "laranja",
+  "total": 90,
+  "geradoEm": "2026-08-05T19:00:04.139Z",
+  "cartas": [
+    {
+      "id": "laranja-001",
+      "tipo": "laranja",
+      "corTema": "#a85a1a",
+      "bordaOuro": false,
+      "nome": "Eco de Antigas Ruínas",
+      "subtipo": "Parar numa cor",
+      "gatilho": null,
+      "tipoExibido": "Missão · Permanente (até completar)",
+      "escalaLabel": "Leve",
+      "linhas": [
+        {
+          "rotulo": "OBJETIVO: ",
+          "texto": "Pare numa casa Amarela."
+        },
+        {
+          "rotulo": "RECOMPENSA: ",
+          "texto": "Compre 1 carta do baralho (cor sorteada) de graça."
+        }
+      ],
+      "corRodape": "Missão",
+      "chaveArte": [
+        "laranja/eco-de-antigas-ruinas",
+        "laranja/parar_cor",
+        "laranja"
+      ],
+      "iconeTipo": "📜",
+      "nomeCurto": "MISSÃO",
+      "accent": "#ff9a4a",
+      "gradiente": "radial-gradient(circle at 50% 34%, #ff9a4a66, #a85a1a 62%), linear-gradient(160deg, rgba(255,255,255,.08), rgba(0,0,0,.55))",
+      "raridade": "Comum",
+      "raridadeCor": "#8a8f98",
+      "flavor": "O trabalho feito define quem você é.",
+      "_ft": 1
+    },
+    {
+      "id": "laranja-002",
+      "tipo": "laranja",
+      "corTema": "#a85a1a",
+      "bordaOuro": false,
+      "nome": "Ordem da Guilda",
+      "subtipo": "Receber maldição",
+      "gatilho": null,
+      "tipoExibido": "Missão · Permanente (até completar)",
+      "escalaLabel": "Extremo",
+      "linhas": [
+        {
+          "rotulo": "OBJETIVO: ",
+          "texto": "Receba uma maldição (casa Roxa)."
+        },
+        {
+          "rotulo": "RECOMPENSA: ",
+          "texto": "Receba 1000 gold."
+        }
+      ],
+      "corRodape": "Missão",
+      "chaveArte": [
+        "laranja/ordem-da-guilda",
+        "laranja/receber_maldicao",
+        "laranja"
+      ],
+      "iconeTipo": "📜",
+      "nomeCurto": "MISSÃO",
+      "accent": "#ff9a4a",
+      "gradiente": "radial-gradient(circle at 50% 34%, #ff9a4a66, #a85a1a 62%), linear-gradient(160deg, rgba(255,255,255,.08), rgba(0,0,0,.55))",
+      "raridade": "Lendário",
+      "raridadeCor": "#e0902a",
+      "flavor": "O dever cumprido vale mais que ouro.",
+      "_ft": 1
+    },
+    {
+      "id": "laranja-003",
+      "tipo": "laranja",
+      "corTema": "#a85a1a",
+      "bordaOuro": false,
+      "nome": "Caminho do Exilado",
+      "subtipo": "Tocar o Centro",
+      "gatilho": null,
+      "tipoExibido": "Missão · Permanente (até completar)",
+      "escalaLabel": "Extremo",
+      "linhas": [
+        {
+          "rotulo": "OBJETIVO: ",
+          "texto": "Receba uma carta do Centro (Eldervair)."
+        },
+        {
+          "rotulo": "RECOMPENSA: ",
+          "texto": "Receba 8 Fichas de Passagem."
+        }
+      ],
+      "corRodape": "Missão",
+      "chaveArte": [
+        "laranja/caminho-do-exilado",
+        "laranja/tocar_centro",
+        "laranja"
+      ],
+      "iconeTipo": "📜",
+      "nomeCurto": "MISSÃO",
+      "accent": "#ff9a4a",
+      "gradiente": "radial-gradient(circle at 50% 34%, #ff9a4a66, #a85a1a 62%), linear-gradient(160deg, rgba(255,255,255,.08), rgba(0,0,0,.55))",
+      "raridade": "Lendário",
+      "raridadeCor": "#e0902a",
+      "flavor": "A missão cumprida nunca é esquecida.",
+      "_ft": 1
+    },
+    {
+      "id": "laranja-004",
+      "tipo": "laranja",
+      "corTema": "#a85a1a",
+      "bordaOuro": false,
+      "nome": "Vigília Noturna",
+      "subtipo": "Passar por jogador",
+      "gatilho": null,
+      "tipoExibido": "Missão · Permanente (até completar)",
+      "escalaLabel": "Leve",
+      "linhas": [
+        {
+          "rotulo": "OBJETIVO: ",
+          "texto": "Passe por outro jogador no tabuleiro."
+        },
+        {
+          "rotulo": "RECOMPENSA: ",
+          "texto": "Compre 1 carta do baralho (cor sorteada) de graça."
+        }
+      ],
+      "corRodape": "Missão",
+      "chaveArte": [
+        "laranja/vigilia-noturna",
+        "laranja/passar_jogador",
+        "laranja"
+      ],
+      "iconeTipo": "📜",
+      "nomeCurto": "MISSÃO",
+      "accent": "#ff9a4a",
+      "gradiente": "radial-gradient(circle at 50% 34%, #ff9a4a66, #a85a1a 62%), linear-gradient(160deg, rgba(255,255,255,.08), rgba(0,0,0,.55))",
+      "raridade": "Comum",
+      "raridadeCor": "#8a8f98",
+      "flavor": "A missão termina, mas as consequências começam.",
+      "_ft": 1
+    },
+    {
+      "id": "laranja-005",
+      "tipo": "laranja",
+      "corTema": "#a85a1a",
+      "bordaOuro": false,
+      "nome": "Trilha de Ruínas",
+      "subtipo": "Parar numa cor",
+      "gatilho": null,
+      "tipoExibido": "Missão · Permanente (até completar)",
+      "escalaLabel": "Leve",
+      "linhas": [
+        {
+          "rotulo": "OBJETIVO: ",
+          "texto": "Pare numa casa Verde."
+        },
+        {
+          "rotulo": "RECOMPENSA: ",
+          "texto": "Receba 2 Fichas de Passagem."
+        }
+      ],
+      "corRodape": "Missão",
+      "chaveArte": [
+        "laranja/trilha-de-ruinas",
+        "laranja/parar_cor",
+        "laranja"
+      ],
+      "iconeTipo": "📜",
+      "nomeCurto": "MISSÃO",
+      "accent": "#ff9a4a",
+      "gradiente": "radial-gradient(circle at 50% 34%, #ff9a4a66, #a85a1a 62%), linear-gradient(160deg, rgba(255,255,255,.08), rgba(0,0,0,.55))",
+      "raridade": "Comum",
+      "raridadeCor": "#8a8f98",
+      "flavor": "O trabalho feito define quem você é.",
+      "_ft": 1
+    },
+    {
+      "id": "laranja-006",
+      "tipo": "laranja",
+      "corTema": "#a85a1a",
+      "bordaOuro": false,
+      "nome": "Segredo Enterrado",
+      "subtipo": "Comprar equipamento",
+      "gatilho": null,
+      "tipoExibido": "Missão · Permanente (até completar)",
+      "escalaLabel": "Forte",
+      "linhas": [
+        {
+          "rotulo": "OBJETIVO: ",
+          "texto": "Compre um equipamento no Ferreiro."
+        },
+        {
+          "rotulo": "RECOMPENSA: ",
+          "texto": "Receba 5 Fichas de Passagem."
+        }
+      ],
+      "corRodape": "Missão",
+      "chaveArte": [
+        "laranja/segredo-enterrado",
+        "laranja/comprar_ferreiro",
+        "laranja"
+      ],
+      "iconeTipo": "📜",
+      "nomeCurto": "MISSÃO",
+      "accent": "#ff9a4a",
+      "gradiente": "radial-gradient(circle at 50% 34%, #ff9a4a66, #a85a1a 62%), linear-gradient(160deg, rgba(255,255,255,.08), rgba(0,0,0,.55))",
+      "raridade": "Raro",
+      "raridadeCor": "#4f8bff",
+      "flavor": "O fim da missão revela novos começos.",
+      "_ft": 1
+    },
+    {
+      "id": "laranja-007",
+      "tipo": "laranja",
+      "corTema": "#a85a1a",
+      "bordaOuro": false,
+      "nome": "Ouro por Sangue",
+      "subtipo": "Dar uma volta",
+      "gatilho": null,
+      "tipoExibido": "Missão · Permanente (até completar)",
+      "escalaLabel": "Forte",
+      "linhas": [
+        {
+          "rotulo": "OBJETIVO: ",
+          "texto": "Complete uma volta no tabuleiro (passe pela casa inicial)."
+        },
+        {
+          "rotulo": "RECOMPENSA: ",
+          "texto": "Receba 700 gold."
+        }
+      ],
+      "corRodape": "Missão",
+      "chaveArte": [
+        "laranja/ouro-por-sangue",
+        "laranja/dar_volta",
+        "laranja"
+      ],
+      "iconeTipo": "📜",
+      "nomeCurto": "MISSÃO",
+      "accent": "#ff9a4a",
+      "gradiente": "radial-gradient(circle at 50% 34%, #ff9a4a66, #a85a1a 62%), linear-gradient(160deg, rgba(255,255,255,.08), rgba(0,0,0,.55))",
+      "raridade": "Raro",
+      "raridadeCor": "#4f8bff",
+      "flavor": "A tarefa concluída muda o equilíbrio.",
+      "_ft": 1
+    },
+    {
+      "id": "laranja-008",
+      "tipo": "laranja",
+      "corTema": "#a85a1a",
+      "bordaOuro": false,
+      "nome": "Trégua Quebrada",
+      "subtipo": "Gastar Ficha",
+      "gatilho": null,
+      "tipoExibido": "Missão · Permanente (até completar)",
+      "escalaLabel": "Moderado",
+      "linhas": [
+        {
+          "rotulo": "OBJETIVO: ",
+          "texto": "Gaste uma Ficha de Passagem."
+        },
+        {
+          "rotulo": "RECOMPENSA: ",
+          "texto": "Receba 3 Fichas de Passagem."
+        }
+      ],
+      "corRodape": "Missão",
+      "chaveArte": [
+        "laranja/tregua-quebrada",
+        "laranja/gastar_ficha",
+        "laranja"
+      ],
+      "iconeTipo": "📜",
+      "nomeCurto": "MISSÃO",
+      "accent": "#ff9a4a",
+      "gradiente": "radial-gradient(circle at 50% 34%, #ff9a4a66, #a85a1a 62%), linear-gradient(160deg, rgba(255,255,255,.08), rgba(0,0,0,.55))",
+      "raridade": "Incomum",
+      "raridadeCor": "#3ba55d",
+      "flavor": "O sucesso é a soma de decisões corretas.",
+      "_ft": 1
+    },
+    {
+      "id": "laranja-009",
+      "tipo": "laranja",
+      "corTema": "#a85a1a",
+      "bordaOuro": false,
+      "nome": "Investida Final",
+      "subtipo": "Parar numa cor",
+      "gatilho": null,
+      "tipoExibido": "Missão · Permanente (até completar)",
+      "escalaLabel": "Leve",
+      "linhas": [
+        {
+          "rotulo": "OBJETIVO: ",
+          "texto": "Pare numa casa Azul."
+        },
+        {
+          "rotulo": "RECOMPENSA: ",
+          "texto": "Receba 2 Fichas de Passagem."
+        }
+      ],
+      "corRodape": "Missão",
+      "chaveArte": [
+        "laranja/investida-final",
+        "laranja/parar_cor",
+        "laranja"
+      ],
+      "iconeTipo": "📜",
+      "nomeCurto": "MISSÃO",
+      "accent": "#ff9a4a",
+      "gradiente": "radial-gradient(circle at 50% 34%, #ff9a4a66, #a85a1a 62%), linear-gradient(160deg, rgba(255,255,255,.08), rgba(0,0,0,.55))",
+      "raridade": "Comum",
+      "raridadeCor": "#8a8f98",
+      "flavor": "Cada objetivo alcançado constrói reputação.",
+      "_ft": 1
+    },
+    {
+      "id": "laranja-010",
+      "tipo": "laranja",
+      "corTema": "#a85a1a",
+      "bordaOuro": false,
+      "nome": "Corrida Contra o Tempo",
+      "subtipo": "Parar numa cor",
+      "gatilho": null,
+      "tipoExibido": "Missão · Permanente (até completar)",
+      "escalaLabel": "Leve",
+      "linhas": [
+        {
+          "rotulo": "OBJETIVO: ",
+          "texto": "Pare numa casa Azul."
+        },
+        {
+          "rotulo": "RECOMPENSA: ",
+          "texto": "Receba 200 gold."
+        }
+      ],
+      "corRodape": "Missão",
+      "chaveArte": [
+        "laranja/corrida-contra-o-tempo",
+        "laranja/parar_cor",
+        "laranja"
+      ],
+      "iconeTipo": "📜",
+      "nomeCurto": "MISSÃO",
+      "accent": "#ff9a4a",
+      "gradiente": "radial-gradient(circle at 50% 34%, #ff9a4a66, #a85a1a 62%), linear-gradient(160deg, rgba(255,255,255,.08), rgba(0,0,0,.55))",
+      "raridade": "Comum",
+      "raridadeCor": "#8a8f98",
+      "flavor": "A missão completa fortalece o caminho adiante.",
+      "_ft": 1
+    },
+    {
+      "id": "laranja-011",
+      "tipo": "laranja",
+      "corTema": "#a85a1a",
+      "bordaOuro": false,
+      "nome": "Missão Secreta",
+      "subtipo": "Gastar Ficha",
+      "gatilho": null,
+      "tipoExibido": "Missão · Permanente (até completar)",
+      "escalaLabel": "Moderado",
+      "linhas": [
+        {
+          "rotulo": "OBJETIVO: ",
+          "texto": "Gaste uma Ficha de Passagem."
+        },
+        {
+          "rotulo": "RECOMPENSA: ",
+          "texto": "Compre 1 carta do baralho (cor sorteada) de graça."
+        }
+      ],
+      "corRodape": "Missão",
+      "chaveArte": [
+        "laranja/missao-secreta",
+        "laranja/gastar_ficha",
+        "laranja"
+      ],
+      "iconeTipo": "📜",
+      "nomeCurto": "MISSÃO",
+      "accent": "#ff9a4a",
+      "gradiente": "radial-gradient(circle at 50% 34%, #ff9a4a66, #a85a1a 62%), linear-gradient(160deg, rgba(255,255,255,.08), rgba(0,0,0,.55))",
+      "raridade": "Incomum",
+      "raridadeCor": "#3ba55d",
+      "flavor": "Cada objetivo alcançado constrói reputação.",
+      "_ft": 1
+    },
+    {
+      "id": "laranja-012",
+      "tipo": "laranja",
+      "corTema": "#a85a1a",
+      "bordaOuro": false,
+      "nome": "Eco de Antigas Ruínas",
+      "subtipo": "Entrar em Especial",
+      "gatilho": null,
+      "tipoExibido": "Missão · Permanente (até completar)",
+      "escalaLabel": "Extremo",
+      "linhas": [
+        {
+          "rotulo": "OBJETIVO: ",
+          "texto": "Entre numa Casa Especial."
+        },
+        {
+          "rotulo": "RECOMPENSA: ",
+          "texto": "Receba 8 Fichas de Passagem."
+        }
+      ],
+      "corRodape": "Missão",
+      "chaveArte": [
+        "laranja/eco-de-antigas-ruinas",
+        "laranja/casa_especial",
+        "laranja"
+      ],
+      "iconeTipo": "📜",
+      "nomeCurto": "MISSÃO",
+      "accent": "#ff9a4a",
+      "gradiente": "radial-gradient(circle at 50% 34%, #ff9a4a66, #a85a1a 62%), linear-gradient(160deg, rgba(255,255,255,.08), rgba(0,0,0,.55))",
+      "raridade": "Lendário",
+      "raridadeCor": "#e0902a",
+      "flavor": "A vitória pertence a quem termina o que começa.",
+      "_ft": 1
+    },
+    {
+      "id": "laranja-013",
+      "tipo": "laranja",
+      "corTema": "#a85a1a",
+      "bordaOuro": false,
+      "nome": "Ritual Interrompido",
+      "subtipo": "Jogar Magia",
+      "gatilho": null,
+      "tipoExibido": "Missão · Permanente (até completar)",
+      "escalaLabel": "Moderado",
+      "linhas": [
+        {
+          "rotulo": "OBJETIVO: ",
+          "texto": "Jogue uma carta de Magia (Azul)."
+        },
+        {
+          "rotulo": "RECOMPENSA: ",
+          "texto": "Receba 3 Fichas de Passagem."
+        }
+      ],
+      "corRodape": "Missão",
+      "chaveArte": [
+        "laranja/ritual-interrompido",
+        "laranja/jogar_magia",
+        "laranja"
+      ],
+      "iconeTipo": "📜",
+      "nomeCurto": "MISSÃO",
+      "accent": "#ff9a4a",
+      "gradiente": "radial-gradient(circle at 50% 34%, #ff9a4a66, #a85a1a 62%), linear-gradient(160deg, rgba(255,255,255,.08), rgba(0,0,0,.55))",
+      "raridade": "Incomum",
+      "raridadeCor": "#3ba55d",
+      "flavor": "O resultado define o próximo passo.",
+      "_ft": 1
+    },
+    {
+      "id": "laranja-014",
+      "tipo": "laranja",
+      "corTema": "#a85a1a",
+      "bordaOuro": false,
+      "nome": "Incumbência Real",
+      "subtipo": "Entrar em Especial",
+      "gatilho": null,
+      "tipoExibido": "Missão · Permanente (até completar)",
+      "escalaLabel": "Extremo",
+      "linhas": [
+        {
+          "rotulo": "OBJETIVO: ",
+          "texto": "Entre numa Casa Especial."
+        },
+        {
+          "rotulo": "RECOMPENSA: ",
+          "texto": "Receba 1000 gold."
+        }
+      ],
+      "corRodape": "Missão",
+      "chaveArte": [
+        "laranja/incumbencia-real",
+        "laranja/casa_especial",
+        "laranja"
+      ],
+      "iconeTipo": "📜",
+      "nomeCurto": "MISSÃO",
+      "accent": "#ff9a4a",
+      "gradiente": "radial-gradient(circle at 50% 34%, #ff9a4a66, #a85a1a 62%), linear-gradient(160deg, rgba(255,255,255,.08), rgba(0,0,0,.55))",
+      "raridade": "Lendário",
+      "raridadeCor": "#e0902a",
+      "flavor": "A missão termina — a história continua.",
+      "_ft": 1
+    },
+    {
+      "id": "laranja-015",
+      "tipo": "laranja",
+      "corTema": "#a85a1a",
+      "bordaOuro": false,
+      "nome": "Chamado do Destino",
+      "subtipo": "Parar numa cor",
+      "gatilho": null,
+      "tipoExibido": "Missão · Permanente (até completar)",
+      "escalaLabel": "Leve",
+      "linhas": [
+        {
+          "rotulo": "OBJETIVO: ",
+          "texto": "Pare numa casa Cinza."
+        },
+        {
+          "rotulo": "RECOMPENSA: ",
+          "texto": "Receba 200 gold."
+        }
+      ],
+      "corRodape": "Missão",
+      "chaveArte": [
+        "laranja/chamado-do-destino",
+        "laranja/parar_cor",
+        "laranja"
+      ],
+      "iconeTipo": "📜",
+      "nomeCurto": "MISSÃO",
+      "accent": "#ff9a4a",
+      "gradiente": "radial-gradient(circle at 50% 34%, #ff9a4a66, #a85a1a 62%), linear-gradient(160deg, rgba(255,255,255,.08), rgba(0,0,0,.55))",
+      "raridade": "Comum",
+      "raridadeCor": "#8a8f98",
+      "flavor": "Cumprir a palavra é a verdadeira vitória.",
+      "_ft": 1
+    },
+    {
+      "id": "laranja-016",
+      "tipo": "laranja",
+      "corTema": "#a85a1a",
+      "bordaOuro": false,
+      "nome": "Chamado dos Anciões",
+      "subtipo": "Dar uma volta",
+      "gatilho": null,
+      "tipoExibido": "Missão · Permanente (até completar)",
+      "escalaLabel": "Forte",
+      "linhas": [
+        {
+          "rotulo": "OBJETIVO: ",
+          "texto": "Complete uma volta no tabuleiro (passe pela casa inicial)."
+        },
+        {
+          "rotulo": "RECOMPENSA: ",
+          "texto": "Compre 1 carta do baralho (cor sorteada) de graça."
+        }
+      ],
+      "corRodape": "Missão",
+      "chaveArte": [
+        "laranja/chamado-dos-ancioes",
+        "laranja/dar_volta",
+        "laranja"
+      ],
+      "iconeTipo": "📜",
+      "nomeCurto": "MISSÃO",
+      "accent": "#ff9a4a",
+      "gradiente": "radial-gradient(circle at 50% 34%, #ff9a4a66, #a85a1a 62%), linear-gradient(160deg, rgba(255,255,255,.08), rgba(0,0,0,.55))",
+      "raridade": "Raro",
+      "raridadeCor": "#4f8bff",
+      "flavor": "O dever cumprido vale mais que ouro.",
+      "_ft": 1
+    },
+    {
+      "id": "laranja-017",
+      "tipo": "laranja",
+      "corTema": "#a85a1a",
+      "bordaOuro": false,
+      "nome": "Portões Sob Ataque",
+      "subtipo": "Parar numa cor",
+      "gatilho": null,
+      "tipoExibido": "Missão · Permanente (até completar)",
+      "escalaLabel": "Leve",
+      "linhas": [
+        {
+          "rotulo": "OBJETIVO: ",
+          "texto": "Pare numa casa Cinza."
+        },
+        {
+          "rotulo": "RECOMPENSA: ",
+          "texto": "Compre 1 carta do baralho (cor sorteada) de graça."
+        }
+      ],
+      "corRodape": "Missão",
+      "chaveArte": [
+        "laranja/portoes-sob-ataque",
+        "laranja/parar_cor",
+        "laranja"
+      ],
+      "iconeTipo": "📜",
+      "nomeCurto": "MISSÃO",
+      "accent": "#ff9a4a",
+      "gradiente": "radial-gradient(circle at 50% 34%, #ff9a4a66, #a85a1a 62%), linear-gradient(160deg, rgba(255,255,255,.08), rgba(0,0,0,.55))",
+      "raridade": "Comum",
+      "raridadeCor": "#8a8f98",
+      "flavor": "A palavra mantida vale mais que qualquer espada.",
+      "_ft": 1
+    },
+    {
+      "id": "laranja-018",
+      "tipo": "laranja",
+      "corTema": "#a85a1a",
+      "bordaOuro": false,
+      "nome": "Alvo Prioritário",
+      "subtipo": "Comprar equipamento",
+      "gatilho": null,
+      "tipoExibido": "Missão · Permanente (até completar)",
+      "escalaLabel": "Forte",
+      "linhas": [
+        {
+          "rotulo": "OBJETIVO: ",
+          "texto": "Compre um equipamento no Ferreiro."
+        },
+        {
+          "rotulo": "RECOMPENSA: ",
+          "texto": "Receba 700 gold."
+        }
+      ],
+      "corRodape": "Missão",
+      "chaveArte": [
+        "laranja/alvo-prioritario",
+        "laranja/comprar_ferreiro",
+        "laranja"
+      ],
+      "iconeTipo": "📜",
+      "nomeCurto": "MISSÃO",
+      "accent": "#ff9a4a",
+      "gradiente": "radial-gradient(circle at 50% 34%, #ff9a4a66, #a85a1a 62%), linear-gradient(160deg, rgba(255,255,255,.08), rgba(0,0,0,.55))",
+      "raridade": "Raro",
+      "raridadeCor": "#4f8bff",
+      "flavor": "O sucesso carrega o peso das escolhas.",
+      "_ft": 1
+    },
+    {
+      "id": "laranja-019",
+      "tipo": "laranja",
+      "corTema": "#a85a1a",
+      "bordaOuro": false,
+      "nome": "Expedição Perdida",
+      "subtipo": "Parar numa cor",
+      "gatilho": null,
+      "tipoExibido": "Missão · Permanente (até completar)",
+      "escalaLabel": "Leve",
+      "linhas": [
+        {
+          "rotulo": "OBJETIVO: ",
+          "texto": "Pare numa casa Amarela."
+        },
+        {
+          "rotulo": "RECOMPENSA: ",
+          "texto": "Receba 2 Fichas de Passagem."
+        }
+      ],
+      "corRodape": "Missão",
+      "chaveArte": [
+        "laranja/expedicao-perdida",
+        "laranja/parar_cor",
+        "laranja"
+      ],
+      "iconeTipo": "📜",
+      "nomeCurto": "MISSÃO",
+      "accent": "#ff9a4a",
+      "gradiente": "radial-gradient(circle at 50% 34%, #ff9a4a66, #a85a1a 62%), linear-gradient(160deg, rgba(255,255,255,.08), rgba(0,0,0,.55))",
+      "raridade": "Comum",
+      "raridadeCor": "#8a8f98",
+      "flavor": "O sucesso verdadeiro está em completar o impossível.",
+      "_ft": 1
+    },
+    {
+      "id": "laranja-020",
+      "tipo": "laranja",
+      "corTema": "#a85a1a",
+      "bordaOuro": false,
+      "nome": "Acordo Sombrio",
+      "subtipo": "Parar numa cor",
+      "gatilho": null,
+      "tipoExibido": "Missão · Permanente (até completar)",
+      "escalaLabel": "Leve",
+      "linhas": [
+        {
+          "rotulo": "OBJETIVO: ",
+          "texto": "Pare numa casa Dourada."
+        },
+        {
+          "rotulo": "RECOMPENSA: ",
+          "texto": "Receba 200 gold."
+        }
+      ],
+      "corRodape": "Missão",
+      "chaveArte": [
+        "laranja/acordo-sombrio",
+        "laranja/parar_cor",
+        "laranja"
+      ],
+      "iconeTipo": "📜",
+      "nomeCurto": "MISSÃO",
+      "accent": "#ff9a4a",
+      "gradiente": "radial-gradient(circle at 50% 34%, #ff9a4a66, #a85a1a 62%), linear-gradient(160deg, rgba(255,255,255,.08), rgba(0,0,0,.55))",
+      "raridade": "Comum",
+      "raridadeCor": "#8a8f98",
+      "flavor": "A conclusão traz tanto alívio quanto novos desafios.",
+      "_ft": 1
+    },
+    {
+      "id": "laranja-021",
+      "tipo": "laranja",
+      "corTema": "#a85a1a",
+      "bordaOuro": false,
+      "nome": "Chamado à Aventura",
+      "subtipo": "Ganhar Espólio",
+      "gatilho": null,
+      "tipoExibido": "Missão · Permanente (até completar)",
+      "escalaLabel": "Moderado",
+      "linhas": [
+        {
+          "rotulo": "OBJETIVO: ",
+          "texto": "Pegue um item de Espólio (casa Dourada)."
+        },
+        {
+          "rotulo": "RECOMPENSA: ",
+          "texto": "Receba 400 gold."
+        }
+      ],
+      "corRodape": "Missão",
+      "chaveArte": [
+        "laranja/chamado-a-aventura",
+        "laranja/ganhar_espolio",
+        "laranja"
+      ],
+      "iconeTipo": "📜",
+      "nomeCurto": "MISSÃO",
+      "accent": "#ff9a4a",
+      "gradiente": "radial-gradient(circle at 50% 34%, #ff9a4a66, #a85a1a 62%), linear-gradient(160deg, rgba(255,255,255,.08), rgba(0,0,0,.55))",
+      "raridade": "Incomum",
+      "raridadeCor": "#3ba55d",
+      "flavor": "A tarefa finalizada abre portas… e perigos.",
+      "_ft": 1
+    },
+    {
+      "id": "laranja-022",
+      "tipo": "laranja",
+      "corTema": "#a85a1a",
+      "bordaOuro": false,
+      "nome": "Missiva Selada",
+      "subtipo": "Parar numa cor",
+      "gatilho": null,
+      "tipoExibido": "Missão · Permanente (até completar)",
+      "escalaLabel": "Leve",
+      "linhas": [
+        {
+          "rotulo": "OBJETIVO: ",
+          "texto": "Pare numa casa Azul."
+        },
+        {
+          "rotulo": "RECOMPENSA: ",
+          "texto": "Compre 1 carta do baralho (cor sorteada) de graça."
+        }
+      ],
+      "corRodape": "Missão",
+      "chaveArte": [
+        "laranja/missiva-selada",
+        "laranja/parar_cor",
+        "laranja"
+      ],
+      "iconeTipo": "📜",
+      "nomeCurto": "MISSÃO",
+      "accent": "#ff9a4a",
+      "gradiente": "radial-gradient(circle at 50% 34%, #ff9a4a66, #a85a1a 62%), linear-gradient(160deg, rgba(255,255,255,.08), rgba(0,0,0,.55))",
+      "raridade": "Comum",
+      "raridadeCor": "#8a8f98",
+      "flavor": "A conclusão exige tanto quanto o início.",
+      "_ft": 1
+    },
+    {
+      "id": "laranja-023",
+      "tipo": "laranja",
+      "corTema": "#a85a1a",
+      "bordaOuro": false,
+      "nome": "Promessa Feita",
+      "subtipo": "Comprar carta",
+      "gatilho": null,
+      "tipoExibido": "Missão · Permanente (até completar)",
+      "escalaLabel": "Leve",
+      "linhas": [
+        {
+          "rotulo": "OBJETIVO: ",
+          "texto": "Compre uma carta de qualquer baralho."
+        },
+        {
+          "rotulo": "RECOMPENSA: ",
+          "texto": "Receba 200 gold."
+        }
+      ],
+      "corRodape": "Missão",
+      "chaveArte": [
+        "laranja/promessa-feita",
+        "laranja/comprar_carta",
+        "laranja"
+      ],
+      "iconeTipo": "📜",
+      "nomeCurto": "MISSÃO",
+      "accent": "#ff9a4a",
+      "gradiente": "radial-gradient(circle at 50% 34%, #ff9a4a66, #a85a1a 62%), linear-gradient(160deg, rgba(255,255,255,.08), rgba(0,0,0,.55))",
+      "raridade": "Comum",
+      "raridadeCor": "#8a8f98",
+      "flavor": "A vitória pertence a quem termina o que começa.",
+      "_ft": 1
+    },
+    {
+      "id": "laranja-024",
+      "tipo": "laranja",
+      "corTema": "#a85a1a",
+      "bordaOuro": false,
+      "nome": "Chamado do Destino",
+      "subtipo": "Dar uma volta",
+      "gatilho": null,
+      "tipoExibido": "Missão · Permanente (até completar)",
+      "escalaLabel": "Forte",
+      "linhas": [
+        {
+          "rotulo": "OBJETIVO: ",
+          "texto": "Complete uma volta no tabuleiro (passe pela casa inicial)."
+        },
+        {
+          "rotulo": "RECOMPENSA: ",
+          "texto": "Receba 5 Fichas de Passagem."
+        }
+      ],
+      "corRodape": "Missão",
+      "chaveArte": [
+        "laranja/chamado-do-destino",
+        "laranja/dar_volta",
+        "laranja"
+      ],
+      "iconeTipo": "📜",
+      "nomeCurto": "MISSÃO",
+      "accent": "#ff9a4a",
+      "gradiente": "radial-gradient(circle at 50% 34%, #ff9a4a66, #a85a1a 62%), linear-gradient(160deg, rgba(255,255,255,.08), rgba(0,0,0,.55))",
+      "raridade": "Raro",
+      "raridadeCor": "#4f8bff",
+      "flavor": "A tarefa cumprida ecoa entre aliados e inimigos.",
+      "_ft": 1
+    },
+    {
+      "id": "laranja-025",
+      "tipo": "laranja",
+      "corTema": "#a85a1a",
+      "bordaOuro": false,
+      "nome": "Desafio do Conselho",
+      "subtipo": "Gastar Ficha",
+      "gatilho": null,
+      "tipoExibido": "Missão · Permanente (até completar)",
+      "escalaLabel": "Moderado",
+      "linhas": [
+        {
+          "rotulo": "OBJETIVO: ",
+          "texto": "Gaste uma Ficha de Passagem."
+        },
+        {
+          "rotulo": "RECOMPENSA: ",
+          "texto": "Receba 400 gold."
+        }
+      ],
+      "corRodape": "Missão",
+      "chaveArte": [
+        "laranja/desafio-do-conselho",
+        "laranja/gastar_ficha",
+        "laranja"
+      ],
+      "iconeTipo": "📜",
+      "nomeCurto": "MISSÃO",
+      "accent": "#ff9a4a",
+      "gradiente": "radial-gradient(circle at 50% 34%, #ff9a4a66, #a85a1a 62%), linear-gradient(160deg, rgba(255,255,255,.08), rgba(0,0,0,.55))",
+      "raridade": "Incomum",
+      "raridadeCor": "#3ba55d",
+      "flavor": "Cada missão cumprida molda o futuro.",
+      "_ft": 1
+    },
+    {
+      "id": "laranja-026",
+      "tipo": "laranja",
+      "corTema": "#a85a1a",
+      "bordaOuro": false,
+      "nome": "Eco de Antigas Ruínas",
+      "subtipo": "Jogar Magia",
+      "gatilho": null,
+      "tipoExibido": "Missão · Permanente (até completar)",
+      "escalaLabel": "Moderado",
+      "linhas": [
+        {
+          "rotulo": "OBJETIVO: ",
+          "texto": "Jogue uma carta de Magia (Azul)."
+        },
+        {
+          "rotulo": "RECOMPENSA: ",
+          "texto": "Receba 400 gold."
+        }
+      ],
+      "corRodape": "Missão",
+      "chaveArte": [
+        "laranja/eco-de-antigas-ruinas",
+        "laranja/jogar_magia",
+        "laranja"
+      ],
+      "iconeTipo": "📜",
+      "nomeCurto": "MISSÃO",
+      "accent": "#ff9a4a",
+      "gradiente": "radial-gradient(circle at 50% 34%, #ff9a4a66, #a85a1a 62%), linear-gradient(160deg, rgba(255,255,255,.08), rgba(0,0,0,.55))",
+      "raridade": "Incomum",
+      "raridadeCor": "#3ba55d",
+      "flavor": "O trabalho feito define quem você é.",
+      "_ft": 1
+    },
+    {
+      "id": "laranja-027",
+      "tipo": "laranja",
+      "corTema": "#a85a1a",
+      "bordaOuro": false,
+      "nome": "Fronteira em Chamas",
+      "subtipo": "Passar por jogador",
+      "gatilho": null,
+      "tipoExibido": "Missão · Permanente (até completar)",
+      "escalaLabel": "Leve",
+      "linhas": [
+        {
+          "rotulo": "OBJETIVO: ",
+          "texto": "Passe por outro jogador no tabuleiro."
+        },
+        {
+          "rotulo": "RECOMPENSA: ",
+          "texto": "Receba 2 Fichas de Passagem."
+        }
+      ],
+      "corRodape": "Missão",
+      "chaveArte": [
+        "laranja/fronteira-em-chamas",
+        "laranja/passar_jogador",
+        "laranja"
+      ],
+      "iconeTipo": "📜",
+      "nomeCurto": "MISSÃO",
+      "accent": "#ff9a4a",
+      "gradiente": "radial-gradient(circle at 50% 34%, #ff9a4a66, #a85a1a 62%), linear-gradient(160deg, rgba(255,255,255,.08), rgba(0,0,0,.55))",
+      "raridade": "Comum",
+      "raridadeCor": "#8a8f98",
+      "flavor": "O dever finalizado fortalece a jornada.",
+      "_ft": 1
+    },
+    {
+      "id": "laranja-028",
+      "tipo": "laranja",
+      "corTema": "#a85a1a",
+      "bordaOuro": false,
+      "nome": "Trabalho do Mercenário",
+      "subtipo": "Parar numa cor",
+      "gatilho": null,
+      "tipoExibido": "Missão · Permanente (até completar)",
+      "escalaLabel": "Leve",
+      "linhas": [
+        {
+          "rotulo": "OBJETIVO: ",
+          "texto": "Pare numa casa Roxa."
+        },
+        {
+          "rotulo": "RECOMPENSA: ",
+          "texto": "Receba 200 gold."
+        }
+      ],
+      "corRodape": "Missão",
+      "chaveArte": [
+        "laranja/trabalho-do-mercenario",
+        "laranja/parar_cor",
+        "laranja"
+      ],
+      "iconeTipo": "📜",
+      "nomeCurto": "MISSÃO",
+      "accent": "#ff9a4a",
+      "gradiente": "radial-gradient(circle at 50% 34%, #ff9a4a66, #a85a1a 62%), linear-gradient(160deg, rgba(255,255,255,.08), rgba(0,0,0,.55))",
+      "raridade": "Comum",
+      "raridadeCor": "#8a8f98",
+      "flavor": "Cada tarefa finalizada abre novos caminhos.",
+      "_ft": 1
+    },
+    {
+      "id": "laranja-029",
+      "tipo": "laranja",
+      "corTema": "#a85a1a",
+      "bordaOuro": false,
+      "nome": "Chamado do Norte",
+      "subtipo": "Parar numa cor",
+      "gatilho": null,
+      "tipoExibido": "Missão · Permanente (até completar)",
+      "escalaLabel": "Leve",
+      "linhas": [
+        {
+          "rotulo": "OBJETIVO: ",
+          "texto": "Pare numa casa Cinza."
+        },
+        {
+          "rotulo": "RECOMPENSA: ",
+          "texto": "Receba 2 Fichas de Passagem."
+        }
+      ],
+      "corRodape": "Missão",
+      "chaveArte": [
+        "laranja/chamado-do-norte",
+        "laranja/parar_cor",
+        "laranja"
+      ],
+      "iconeTipo": "📜",
+      "nomeCurto": "MISSÃO",
+      "accent": "#ff9a4a",
+      "gradiente": "radial-gradient(circle at 50% 34%, #ff9a4a66, #a85a1a 62%), linear-gradient(160deg, rgba(255,255,255,.08), rgba(0,0,0,.55))",
+      "raridade": "Comum",
+      "raridadeCor": "#8a8f98",
+      "flavor": "O dever honrado constrói confiança.",
+      "_ft": 1
+    },
+    {
+      "id": "laranja-030",
+      "tipo": "laranja",
+      "corTema": "#a85a1a",
+      "bordaOuro": false,
+      "nome": "Chamado dos Anciões",
+      "subtipo": "Parar numa cor",
+      "gatilho": null,
+      "tipoExibido": "Missão · Permanente (até completar)",
+      "escalaLabel": "Leve",
+      "linhas": [
+        {
+          "rotulo": "OBJETIVO: ",
+          "texto": "Pare numa casa Roxa."
+        },
+        {
+          "rotulo": "RECOMPENSA: ",
+          "texto": "Compre 1 carta do baralho (cor sorteada) de graça."
+        }
+      ],
+      "corRodape": "Missão",
+      "chaveArte": [
+        "laranja/chamado-dos-ancioes",
+        "laranja/parar_cor",
+        "laranja"
+      ],
+      "iconeTipo": "📜",
+      "nomeCurto": "MISSÃO",
+      "accent": "#ff9a4a",
+      "gradiente": "radial-gradient(circle at 50% 34%, #ff9a4a66, #a85a1a 62%), linear-gradient(160deg, rgba(255,255,255,.08), rgba(0,0,0,.55))",
+      "raridade": "Comum",
+      "raridadeCor": "#8a8f98",
+      "flavor": "O sucesso traz olhos atentos.",
+      "_ft": 1
+    },
+    {
+      "id": "laranja-031",
+      "tipo": "laranja",
+      "corTema": "#a85a1a",
+      "bordaOuro": false,
+      "nome": "Incumbência Real",
+      "subtipo": "Entrar em combate",
+      "gatilho": null,
+      "tipoExibido": "Missão · Permanente (até completar)",
+      "escalaLabel": "Forte",
+      "linhas": [
+        {
+          "rotulo": "OBJETIVO: ",
+          "texto": "Entre em combate."
+        },
+        {
+          "rotulo": "RECOMPENSA: ",
+          "texto": "Receba 700 gold."
+        }
+      ],
+      "corRodape": "Missão",
+      "chaveArte": [
+        "laranja/incumbencia-real",
+        "laranja/entrar_combate",
+        "laranja"
+      ],
+      "iconeTipo": "📜",
+      "nomeCurto": "MISSÃO",
+      "accent": "#ff9a4a",
+      "gradiente": "radial-gradient(circle at 50% 34%, #ff9a4a66, #a85a1a 62%), linear-gradient(160deg, rgba(255,255,255,.08), rgba(0,0,0,.55))",
+      "raridade": "Raro",
+      "raridadeCor": "#4f8bff",
+      "flavor": "A missão paga seu preço em experiência.",
+      "_ft": 1
+    },
+    {
+      "id": "laranja-032",
+      "tipo": "laranja",
+      "corTema": "#a85a1a",
+      "bordaOuro": false,
+      "nome": "Promessa de Retorno",
+      "subtipo": "Tocar o Centro",
+      "gatilho": null,
+      "tipoExibido": "Missão · Permanente (até completar)",
+      "escalaLabel": "Extremo",
+      "linhas": [
+        {
+          "rotulo": "OBJETIVO: ",
+          "texto": "Receba uma carta do Centro (Eldervair)."
+        },
+        {
+          "rotulo": "RECOMPENSA: ",
+          "texto": "Receba 1000 gold."
+        }
+      ],
+      "corRodape": "Missão",
+      "chaveArte": [
+        "laranja/promessa-de-retorno",
+        "laranja/tocar_centro",
+        "laranja"
+      ],
+      "iconeTipo": "📜",
+      "nomeCurto": "MISSÃO",
+      "accent": "#ff9a4a",
+      "gradiente": "radial-gradient(circle at 50% 34%, #ff9a4a66, #a85a1a 62%), linear-gradient(160deg, rgba(255,255,255,.08), rgba(0,0,0,.55))",
+      "raridade": "Lendário",
+      "raridadeCor": "#e0902a",
+      "flavor": "A recompensa reconhece o esforço… e o risco.",
+      "_ft": 1
+    },
+    {
+      "id": "laranja-033",
+      "tipo": "laranja",
+      "corTema": "#a85a1a",
+      "bordaOuro": false,
+      "nome": "Portões Sob Ataque",
+      "subtipo": "Entrar em combate",
+      "gatilho": null,
+      "tipoExibido": "Missão · Permanente (até completar)",
+      "escalaLabel": "Forte",
+      "linhas": [
+        {
+          "rotulo": "OBJETIVO: ",
+          "texto": "Entre em combate."
+        },
+        {
+          "rotulo": "RECOMPENSA: ",
+          "texto": "Compre 1 carta do baralho (cor sorteada) de graça."
+        }
+      ],
+      "corRodape": "Missão",
+      "chaveArte": [
+        "laranja/portoes-sob-ataque",
+        "laranja/entrar_combate",
+        "laranja"
+      ],
+      "iconeTipo": "📜",
+      "nomeCurto": "MISSÃO",
+      "accent": "#ff9a4a",
+      "gradiente": "radial-gradient(circle at 50% 34%, #ff9a4a66, #a85a1a 62%), linear-gradient(160deg, rgba(255,255,255,.08), rgba(0,0,0,.55))",
+      "raridade": "Raro",
+      "raridadeCor": "#4f8bff",
+      "flavor": "A missão termina — a história continua.",
+      "_ft": 1
+    },
+    {
+      "id": "laranja-034",
+      "tipo": "laranja",
+      "corTema": "#a85a1a",
+      "bordaOuro": false,
+      "nome": "Investida Final",
+      "subtipo": "Parar numa cor",
+      "gatilho": null,
+      "tipoExibido": "Missão · Permanente (até completar)",
+      "escalaLabel": "Leve",
+      "linhas": [
+        {
+          "rotulo": "OBJETIVO: ",
+          "texto": "Pare numa casa Roxa."
+        },
+        {
+          "rotulo": "RECOMPENSA: ",
+          "texto": "Receba 2 Fichas de Passagem."
+        }
+      ],
+      "corRodape": "Missão",
+      "chaveArte": [
+        "laranja/investida-final",
+        "laranja/parar_cor",
+        "laranja"
+      ],
+      "iconeTipo": "📜",
+      "nomeCurto": "MISSÃO",
+      "accent": "#ff9a4a",
+      "gradiente": "radial-gradient(circle at 50% 34%, #ff9a4a66, #a85a1a 62%), linear-gradient(160deg, rgba(255,255,255,.08), rgba(0,0,0,.55))",
+      "raridade": "Comum",
+      "raridadeCor": "#8a8f98",
+      "flavor": "Cada contrato honrado constrói um legado.",
+      "_ft": 1
+    },
+    {
+      "id": "laranja-035",
+      "tipo": "laranja",
+      "corTema": "#a85a1a",
+      "bordaOuro": false,
+      "nome": "O Julgamento",
+      "subtipo": "Comprar carta",
+      "gatilho": null,
+      "tipoExibido": "Missão · Permanente (até completar)",
+      "escalaLabel": "Leve",
+      "linhas": [
+        {
+          "rotulo": "OBJETIVO: ",
+          "texto": "Compre uma carta de qualquer baralho."
+        },
+        {
+          "rotulo": "RECOMPENSA: ",
+          "texto": "Receba 2 Fichas de Passagem."
+        }
+      ],
+      "corRodape": "Missão",
+      "chaveArte": [
+        "laranja/o-julgamento",
+        "laranja/comprar_carta",
+        "laranja"
+      ],
+      "iconeTipo": "📜",
+      "nomeCurto": "MISSÃO",
+      "accent": "#ff9a4a",
+      "gradiente": "radial-gradient(circle at 50% 34%, #ff9a4a66, #a85a1a 62%), linear-gradient(160deg, rgba(255,255,255,.08), rgba(0,0,0,.55))",
+      "raridade": "Comum",
+      "raridadeCor": "#8a8f98",
+      "flavor": "O sucesso é a soma de decisões corretas.",
+      "_ft": 1
+    },
+    {
+      "id": "laranja-036",
+      "tipo": "laranja",
+      "corTema": "#a85a1a",
+      "bordaOuro": false,
+      "nome": "Voto de Vingança",
+      "subtipo": "Comprar carta",
+      "gatilho": null,
+      "tipoExibido": "Missão · Permanente (até completar)",
+      "escalaLabel": "Leve",
+      "linhas": [
+        {
+          "rotulo": "OBJETIVO: ",
+          "texto": "Compre uma carta de qualquer baralho."
+        },
+        {
+          "rotulo": "RECOMPENSA: ",
+          "texto": "Compre 1 carta do baralho (cor sorteada) de graça."
+        }
+      ],
+      "corRodape": "Missão",
+      "chaveArte": [
+        "laranja/voto-de-vinganca",
+        "laranja/comprar_carta",
+        "laranja"
+      ],
+      "iconeTipo": "📜",
+      "nomeCurto": "MISSÃO",
+      "accent": "#ff9a4a",
+      "gradiente": "radial-gradient(circle at 50% 34%, #ff9a4a66, #a85a1a 62%), linear-gradient(160deg, rgba(255,255,255,.08), rgba(0,0,0,.55))",
+      "raridade": "Comum",
+      "raridadeCor": "#8a8f98",
+      "flavor": "O dever cumprido fortalece alianças.",
+      "_ft": 1
+    },
+    {
+      "id": "laranja-037",
+      "tipo": "laranja",
+      "corTema": "#a85a1a",
+      "bordaOuro": false,
+      "nome": "Tarefa da Estrada",
+      "subtipo": "Passar por jogador",
+      "gatilho": null,
+      "tipoExibido": "Missão · Permanente (até completar)",
+      "escalaLabel": "Leve",
+      "linhas": [
+        {
+          "rotulo": "OBJETIVO: ",
+          "texto": "Passe por outro jogador no tabuleiro."
+        },
+        {
+          "rotulo": "RECOMPENSA: ",
+          "texto": "Receba 200 gold."
+        }
+      ],
+      "corRodape": "Missão",
+      "chaveArte": [
+        "laranja/tarefa-da-estrada",
+        "laranja/passar_jogador",
+        "laranja"
+      ],
+      "iconeTipo": "📜",
+      "nomeCurto": "MISSÃO",
+      "accent": "#ff9a4a",
+      "gradiente": "radial-gradient(circle at 50% 34%, #ff9a4a66, #a85a1a 62%), linear-gradient(160deg, rgba(255,255,255,.08), rgba(0,0,0,.55))",
+      "raridade": "Comum",
+      "raridadeCor": "#8a8f98",
+      "flavor": "O sucesso carrega novas responsabilidades.",
+      "_ft": 1
+    },
+    {
+      "id": "laranja-038",
+      "tipo": "laranja",
+      "corTema": "#a85a1a",
+      "bordaOuro": false,
+      "nome": "Chamado à Aventura",
+      "subtipo": "Parar numa cor",
+      "gatilho": null,
+      "tipoExibido": "Missão · Permanente (até completar)",
+      "escalaLabel": "Leve",
+      "linhas": [
+        {
+          "rotulo": "OBJETIVO: ",
+          "texto": "Pare numa casa Verde."
+        },
+        {
+          "rotulo": "RECOMPENSA: ",
+          "texto": "Compre 1 carta do baralho (cor sorteada) de graça."
+        }
+      ],
+      "corRodape": "Missão",
+      "chaveArte": [
+        "laranja/chamado-a-aventura",
+        "laranja/parar_cor",
+        "laranja"
+      ],
+      "iconeTipo": "📜",
+      "nomeCurto": "MISSÃO",
+      "accent": "#ff9a4a",
+      "gradiente": "radial-gradient(circle at 50% 34%, #ff9a4a66, #a85a1a 62%), linear-gradient(160deg, rgba(255,255,255,.08), rgba(0,0,0,.55))",
+      "raridade": "Comum",
+      "raridadeCor": "#8a8f98",
+      "flavor": "A promessa cumprida fortalece o nome.",
+      "_ft": 1
+    },
+    {
+      "id": "laranja-039",
+      "tipo": "laranja",
+      "corTema": "#a85a1a",
+      "bordaOuro": false,
+      "nome": "Eco de Antigas Ruínas",
+      "subtipo": "Tocar o Centro",
+      "gatilho": null,
+      "tipoExibido": "Missão · Permanente (até completar)",
+      "escalaLabel": "Extremo",
+      "linhas": [
+        {
+          "rotulo": "OBJETIVO: ",
+          "texto": "Receba uma carta do Centro (Eldervair)."
+        },
+        {
+          "rotulo": "RECOMPENSA: ",
+          "texto": "Compre 2 cartas do baralho (cor sorteada) de graça."
+        }
+      ],
+      "corRodape": "Missão",
+      "chaveArte": [
+        "laranja/eco-de-antigas-ruinas",
+        "laranja/tocar_centro",
+        "laranja"
+      ],
+      "iconeTipo": "📜",
+      "nomeCurto": "MISSÃO",
+      "accent": "#ff9a4a",
+      "gradiente": "radial-gradient(circle at 50% 34%, #ff9a4a66, #a85a1a 62%), linear-gradient(160deg, rgba(255,255,255,.08), rgba(0,0,0,.55))",
+      "raridade": "Lendário",
+      "raridadeCor": "#e0902a",
+      "flavor": "A promessa cumprida fortalece o nome.",
+      "_ft": 1
+    },
+    {
+      "id": "laranja-040",
+      "tipo": "laranja",
+      "corTema": "#a85a1a",
+      "bordaOuro": false,
+      "nome": "Recado do Estalajadeiro",
+      "subtipo": "Parar numa cor",
+      "gatilho": null,
+      "tipoExibido": "Missão · Permanente (até completar)",
+      "escalaLabel": "Leve",
+      "linhas": [
+        {
+          "rotulo": "OBJETIVO: ",
+          "texto": "Pare numa casa Vermelha."
+        },
+        {
+          "rotulo": "RECOMPENSA: ",
+          "texto": "Receba 200 gold."
+        }
+      ],
+      "corRodape": "Missão",
+      "chaveArte": [
+        "laranja/recado-do-estalajadeiro",
+        "laranja/parar_cor",
+        "laranja"
+      ],
+      "iconeTipo": "📜",
+      "nomeCurto": "MISSÃO",
+      "accent": "#ff9a4a",
+      "gradiente": "radial-gradient(circle at 50% 34%, #ff9a4a66, #a85a1a 62%), linear-gradient(160deg, rgba(255,255,255,.08), rgba(0,0,0,.55))",
+      "raridade": "Comum",
+      "raridadeCor": "#8a8f98",
+      "flavor": "A palavra mantida vale mais que qualquer espada.",
+      "_ft": 1
+    },
+    {
+      "id": "laranja-041",
+      "tipo": "laranja",
+      "corTema": "#a85a1a",
+      "bordaOuro": false,
+      "nome": "Sombra Crescente",
+      "subtipo": "Parar numa cor",
+      "gatilho": null,
+      "tipoExibido": "Missão · Permanente (até completar)",
+      "escalaLabel": "Leve",
+      "linhas": [
+        {
+          "rotulo": "OBJETIVO: ",
+          "texto": "Pare numa casa Amarela."
+        },
+        {
+          "rotulo": "RECOMPENSA: ",
+          "texto": "Receba 200 gold."
+        }
+      ],
+      "corRodape": "Missão",
+      "chaveArte": [
+        "laranja/sombra-crescente",
+        "laranja/parar_cor",
+        "laranja"
+      ],
+      "iconeTipo": "📜",
+      "nomeCurto": "MISSÃO",
+      "accent": "#ff9a4a",
+      "gradiente": "radial-gradient(circle at 50% 34%, #ff9a4a66, #a85a1a 62%), linear-gradient(160deg, rgba(255,255,255,.08), rgba(0,0,0,.55))",
+      "raridade": "Comum",
+      "raridadeCor": "#8a8f98",
+      "flavor": "A missão paga seu preço em experiência.",
+      "_ft": 1
+    },
+    {
+      "id": "laranja-042",
+      "tipo": "laranja",
+      "corTema": "#a85a1a",
+      "bordaOuro": false,
+      "nome": "Sussurros do Abismo",
+      "subtipo": "Jogar Magia",
+      "gatilho": null,
+      "tipoExibido": "Missão · Permanente (até completar)",
+      "escalaLabel": "Moderado",
+      "linhas": [
+        {
+          "rotulo": "OBJETIVO: ",
+          "texto": "Jogue uma carta de Magia (Azul)."
+        },
+        {
+          "rotulo": "RECOMPENSA: ",
+          "texto": "Compre 1 carta do baralho (cor sorteada) de graça."
+        }
+      ],
+      "corRodape": "Missão",
+      "chaveArte": [
+        "laranja/sussurros-do-abismo",
+        "laranja/jogar_magia",
+        "laranja"
+      ],
+      "iconeTipo": "📜",
+      "nomeCurto": "MISSÃO",
+      "accent": "#ff9a4a",
+      "gradiente": "radial-gradient(circle at 50% 34%, #ff9a4a66, #a85a1a 62%), linear-gradient(160deg, rgba(255,255,255,.08), rgba(0,0,0,.55))",
+      "raridade": "Incomum",
+      "raridadeCor": "#3ba55d",
+      "flavor": "O objetivo alcançado ecoa além da recompensa.",
+      "_ft": 1
+    },
+    {
+      "id": "laranja-043",
+      "tipo": "laranja",
+      "corTema": "#a85a1a",
+      "bordaOuro": false,
+      "nome": "Recompensa em Aberto",
+      "subtipo": "Entrar em Especial",
+      "gatilho": null,
+      "tipoExibido": "Missão · Permanente (até completar)",
+      "escalaLabel": "Extremo",
+      "linhas": [
+        {
+          "rotulo": "OBJETIVO: ",
+          "texto": "Entre numa Casa Especial."
+        },
+        {
+          "rotulo": "RECOMPENSA: ",
+          "texto": "Compre 2 cartas do baralho (cor sorteada) de graça."
+        }
+      ],
+      "corRodape": "Missão",
+      "chaveArte": [
+        "laranja/recompensa-em-aberto",
+        "laranja/casa_especial",
+        "laranja"
+      ],
+      "iconeTipo": "📜",
+      "nomeCurto": "MISSÃO",
+      "accent": "#ff9a4a",
+      "gradiente": "radial-gradient(circle at 50% 34%, #ff9a4a66, #a85a1a 62%), linear-gradient(160deg, rgba(255,255,255,.08), rgba(0,0,0,.55))",
+      "raridade": "Lendário",
+      "raridadeCor": "#e0902a",
+      "flavor": "O dever finalizado fortalece a jornada.",
+      "_ft": 1
+    },
+    {
+      "id": "laranja-044",
+      "tipo": "laranja",
+      "corTema": "#a85a1a",
+      "bordaOuro": false,
+      "nome": "Busca Antiga",
+      "subtipo": "Entrar em combate",
+      "gatilho": null,
+      "tipoExibido": "Missão · Permanente (até completar)",
+      "escalaLabel": "Forte",
+      "linhas": [
+        {
+          "rotulo": "OBJETIVO: ",
+          "texto": "Entre em combate."
+        },
+        {
+          "rotulo": "RECOMPENSA: ",
+          "texto": "Receba 5 Fichas de Passagem."
+        }
+      ],
+      "corRodape": "Missão",
+      "chaveArte": [
+        "laranja/busca-antiga",
+        "laranja/entrar_combate",
+        "laranja"
+      ],
+      "iconeTipo": "📜",
+      "nomeCurto": "MISSÃO",
+      "accent": "#ff9a4a",
+      "gradiente": "radial-gradient(circle at 50% 34%, #ff9a4a66, #a85a1a 62%), linear-gradient(160deg, rgba(255,255,255,.08), rgba(0,0,0,.55))",
+      "raridade": "Raro",
+      "raridadeCor": "#4f8bff",
+      "flavor": "O fim da missão revela novos começos.",
+      "_ft": 1
+    },
+    {
+      "id": "laranja-045",
+      "tipo": "laranja",
+      "corTema": "#a85a1a",
+      "bordaOuro": false,
+      "nome": "Chamado do Norte",
+      "subtipo": "Receber maldição",
+      "gatilho": null,
+      "tipoExibido": "Missão · Permanente (até completar)",
+      "escalaLabel": "Extremo",
+      "linhas": [
+        {
+          "rotulo": "OBJETIVO: ",
+          "texto": "Receba uma maldição (casa Roxa)."
+        },
+        {
+          "rotulo": "RECOMPENSA: ",
+          "texto": "Receba 8 Fichas de Passagem."
+        }
+      ],
+      "corRodape": "Missão",
+      "chaveArte": [
+        "laranja/chamado-do-norte",
+        "laranja/receber_maldicao",
+        "laranja"
+      ],
+      "iconeTipo": "📜",
+      "nomeCurto": "MISSÃO",
+      "accent": "#ff9a4a",
+      "gradiente": "radial-gradient(circle at 50% 34%, #ff9a4a66, #a85a1a 62%), linear-gradient(160deg, rgba(255,255,255,.08), rgba(0,0,0,.55))",
+      "raridade": "Lendário",
+      "raridadeCor": "#e0902a",
+      "flavor": "O objetivo alcançado ecoa além da recompensa.",
+      "_ft": 1
+    },
+    {
+      "id": "laranja-046",
+      "tipo": "laranja",
+      "corTema": "#a85a1a",
+      "bordaOuro": false,
+      "nome": "Incumbência Real",
+      "subtipo": "Comprar equipamento",
+      "gatilho": null,
+      "tipoExibido": "Missão · Permanente (até completar)",
+      "escalaLabel": "Forte",
+      "linhas": [
+        {
+          "rotulo": "OBJETIVO: ",
+          "texto": "Compre um equipamento no Ferreiro."
+        },
+        {
+          "rotulo": "RECOMPENSA: ",
+          "texto": "Compre 1 carta do baralho (cor sorteada) de graça."
+        }
+      ],
+      "corRodape": "Missão",
+      "chaveArte": [
+        "laranja/incumbencia-real",
+        "laranja/comprar_ferreiro",
+        "laranja"
+      ],
+      "iconeTipo": "📜",
+      "nomeCurto": "MISSÃO",
+      "accent": "#ff9a4a",
+      "gradiente": "radial-gradient(circle at 50% 34%, #ff9a4a66, #a85a1a 62%), linear-gradient(160deg, rgba(255,255,255,.08), rgba(0,0,0,.55))",
+      "raridade": "Raro",
+      "raridadeCor": "#4f8bff",
+      "flavor": "O dever honrado constrói confiança.",
+      "_ft": 1
+    },
+    {
+      "id": "laranja-047",
+      "tipo": "laranja",
+      "corTema": "#a85a1a",
+      "bordaOuro": false,
+      "nome": "Busca Antiga",
+      "subtipo": "Parar numa cor",
+      "gatilho": null,
+      "tipoExibido": "Missão · Permanente (até completar)",
+      "escalaLabel": "Leve",
+      "linhas": [
+        {
+          "rotulo": "OBJETIVO: ",
+          "texto": "Pare numa casa Dourada."
+        },
+        {
+          "rotulo": "RECOMPENSA: ",
+          "texto": "Receba 2 Fichas de Passagem."
+        }
+      ],
+      "corRodape": "Missão",
+      "chaveArte": [
+        "laranja/busca-antiga",
+        "laranja/parar_cor",
+        "laranja"
+      ],
+      "iconeTipo": "📜",
+      "nomeCurto": "MISSÃO",
+      "accent": "#ff9a4a",
+      "gradiente": "radial-gradient(circle at 50% 34%, #ff9a4a66, #a85a1a 62%), linear-gradient(160deg, rgba(255,255,255,.08), rgba(0,0,0,.55))",
+      "raridade": "Comum",
+      "raridadeCor": "#8a8f98",
+      "flavor": "O sucesso carrega novas responsabilidades.",
+      "_ft": 1
+    },
+    {
+      "id": "laranja-048",
+      "tipo": "laranja",
+      "corTema": "#a85a1a",
+      "bordaOuro": false,
+      "nome": "Caçada Sombria",
+      "subtipo": "Receber maldição",
+      "gatilho": null,
+      "tipoExibido": "Missão · Permanente (até completar)",
+      "escalaLabel": "Extremo",
+      "linhas": [
+        {
+          "rotulo": "OBJETIVO: ",
+          "texto": "Receba uma maldição (casa Roxa)."
+        },
+        {
+          "rotulo": "RECOMPENSA: ",
+          "texto": "Compre 2 cartas do baralho (cor sorteada) de graça."
+        }
+      ],
+      "corRodape": "Missão",
+      "chaveArte": [
+        "laranja/cacada-sombria",
+        "laranja/receber_maldicao",
+        "laranja"
+      ],
+      "iconeTipo": "📜",
+      "nomeCurto": "MISSÃO",
+      "accent": "#ff9a4a",
+      "gradiente": "radial-gradient(circle at 50% 34%, #ff9a4a66, #a85a1a 62%), linear-gradient(160deg, rgba(255,255,255,.08), rgba(0,0,0,.55))",
+      "raridade": "Lendário",
+      "raridadeCor": "#e0902a",
+      "flavor": "A missão completa fortalece o caminho adiante.",
+      "_ft": 1
+    },
+    {
+      "id": "laranja-049",
+      "tipo": "laranja",
+      "corTema": "#a85a1a",
+      "bordaOuro": false,
+      "nome": "Chamado do Destino",
+      "subtipo": "Parar numa cor",
+      "gatilho": null,
+      "tipoExibido": "Missão · Permanente (até completar)",
+      "escalaLabel": "Leve",
+      "linhas": [
+        {
+          "rotulo": "OBJETIVO: ",
+          "texto": "Pare numa casa Verde."
+        },
+        {
+          "rotulo": "RECOMPENSA: ",
+          "texto": "Receba 200 gold."
+        }
+      ],
+      "corRodape": "Missão",
+      "chaveArte": [
+        "laranja/chamado-do-destino",
+        "laranja/parar_cor",
+        "laranja"
+      ],
+      "iconeTipo": "📜",
+      "nomeCurto": "MISSÃO",
+      "accent": "#ff9a4a",
+      "gradiente": "radial-gradient(circle at 50% 34%, #ff9a4a66, #a85a1a 62%), linear-gradient(160deg, rgba(255,255,255,.08), rgba(0,0,0,.55))",
+      "raridade": "Comum",
+      "raridadeCor": "#8a8f98",
+      "flavor": "O sucesso de hoje define os desafios de amanhã.",
+      "_ft": 1
+    },
+    {
+      "id": "laranja-050",
+      "tipo": "laranja",
+      "corTema": "#a85a1a",
+      "bordaOuro": false,
+      "nome": "Pedido Urgente",
+      "subtipo": "Parar numa cor",
+      "gatilho": null,
+      "tipoExibido": "Missão · Permanente (até completar)",
+      "escalaLabel": "Leve",
+      "linhas": [
+        {
+          "rotulo": "OBJETIVO: ",
+          "texto": "Pare numa casa Vermelha."
+        },
+        {
+          "rotulo": "RECOMPENSA: ",
+          "texto": "Receba 2 Fichas de Passagem."
+        }
+      ],
+      "corRodape": "Missão",
+      "chaveArte": [
+        "laranja/pedido-urgente",
+        "laranja/parar_cor",
+        "laranja"
+      ],
+      "iconeTipo": "📜",
+      "nomeCurto": "MISSÃO",
+      "accent": "#ff9a4a",
+      "gradiente": "radial-gradient(circle at 50% 34%, #ff9a4a66, #a85a1a 62%), linear-gradient(160deg, rgba(255,255,255,.08), rgba(0,0,0,.55))",
+      "raridade": "Comum",
+      "raridadeCor": "#8a8f98",
+      "flavor": "A tarefa concluída muda o equilíbrio.",
+      "_ft": 1
+    },
+    {
+      "id": "laranja-051",
+      "tipo": "laranja",
+      "corTema": "#a85a1a",
+      "bordaOuro": false,
+      "nome": "Ordem Esquecida",
+      "subtipo": "Parar numa cor",
+      "gatilho": null,
+      "tipoExibido": "Missão · Permanente (até completar)",
+      "escalaLabel": "Leve",
+      "linhas": [
+        {
+          "rotulo": "OBJETIVO: ",
+          "texto": "Pare numa casa Dourada."
+        },
+        {
+          "rotulo": "RECOMPENSA: ",
+          "texto": "Compre 1 carta do baralho (cor sorteada) de graça."
+        }
+      ],
+      "corRodape": "Missão",
+      "chaveArte": [
+        "laranja/ordem-esquecida",
+        "laranja/parar_cor",
+        "laranja"
+      ],
+      "iconeTipo": "📜",
+      "nomeCurto": "MISSÃO",
+      "accent": "#ff9a4a",
+      "gradiente": "radial-gradient(circle at 50% 34%, #ff9a4a66, #a85a1a 62%), linear-gradient(160deg, rgba(255,255,255,.08), rgba(0,0,0,.55))",
+      "raridade": "Comum",
+      "raridadeCor": "#8a8f98",
+      "flavor": "Missão concluída — o destino foi alterado.",
+      "_ft": 1
+    },
+    {
+      "id": "laranja-052",
+      "tipo": "laranja",
+      "corTema": "#a85a1a",
+      "bordaOuro": false,
+      "nome": "Ordem da Guilda",
+      "subtipo": "Ganhar Espólio",
+      "gatilho": null,
+      "tipoExibido": "Missão · Permanente (até completar)",
+      "escalaLabel": "Moderado",
+      "linhas": [
+        {
+          "rotulo": "OBJETIVO: ",
+          "texto": "Pegue um item de Espólio (casa Dourada)."
+        },
+        {
+          "rotulo": "RECOMPENSA: ",
+          "texto": "Compre 1 carta do baralho (cor sorteada) de graça."
+        }
+      ],
+      "corRodape": "Missão",
+      "chaveArte": [
+        "laranja/ordem-da-guilda",
+        "laranja/ganhar_espolio",
+        "laranja"
+      ],
+      "iconeTipo": "📜",
+      "nomeCurto": "MISSÃO",
+      "accent": "#ff9a4a",
+      "gradiente": "radial-gradient(circle at 50% 34%, #ff9a4a66, #a85a1a 62%), linear-gradient(160deg, rgba(255,255,255,.08), rgba(0,0,0,.55))",
+      "raridade": "Incomum",
+      "raridadeCor": "#3ba55d",
+      "flavor": "A glória aguarda quem cumpre a palavra.",
+      "_ft": 1
+    },
+    {
+      "id": "laranja-053",
+      "tipo": "laranja",
+      "corTema": "#a85a1a",
+      "bordaOuro": false,
+      "nome": "Entrega Sigilosa",
+      "subtipo": "Parar numa cor",
+      "gatilho": null,
+      "tipoExibido": "Missão · Permanente (até completar)",
+      "escalaLabel": "Leve",
+      "linhas": [
+        {
+          "rotulo": "OBJETIVO: ",
+          "texto": "Pare numa casa Vermelha."
+        },
+        {
+          "rotulo": "RECOMPENSA: ",
+          "texto": "Compre 1 carta do baralho (cor sorteada) de graça."
+        }
+      ],
+      "corRodape": "Missão",
+      "chaveArte": [
+        "laranja/entrega-sigilosa",
+        "laranja/parar_cor",
+        "laranja"
+      ],
+      "iconeTipo": "📜",
+      "nomeCurto": "MISSÃO",
+      "accent": "#ff9a4a",
+      "gradiente": "radial-gradient(circle at 50% 34%, #ff9a4a66, #a85a1a 62%), linear-gradient(160deg, rgba(255,255,255,.08), rgba(0,0,0,.55))",
+      "raridade": "Comum",
+      "raridadeCor": "#8a8f98",
+      "flavor": "A recompensa é apenas parte do pagamento.",
+      "_ft": 1
+    },
+    {
+      "id": "laranja-054",
+      "tipo": "laranja",
+      "corTema": "#a85a1a",
+      "bordaOuro": false,
+      "nome": "Convite Perigoso",
+      "subtipo": "Ganhar Espólio",
+      "gatilho": null,
+      "tipoExibido": "Missão · Permanente (até completar)",
+      "escalaLabel": "Moderado",
+      "linhas": [
+        {
+          "rotulo": "OBJETIVO: ",
+          "texto": "Pegue um item de Espólio (casa Dourada)."
+        },
+        {
+          "rotulo": "RECOMPENSA: ",
+          "texto": "Receba 3 Fichas de Passagem."
+        }
+      ],
+      "corRodape": "Missão",
+      "chaveArte": [
+        "laranja/convite-perigoso",
+        "laranja/ganhar_espolio",
+        "laranja"
+      ],
+      "iconeTipo": "📜",
+      "nomeCurto": "MISSÃO",
+      "accent": "#ff9a4a",
+      "gradiente": "radial-gradient(circle at 50% 34%, #ff9a4a66, #a85a1a 62%), linear-gradient(160deg, rgba(255,255,255,.08), rgba(0,0,0,.55))",
+      "raridade": "Incomum",
+      "raridadeCor": "#3ba55d",
+      "flavor": "A missão termina — a história continua.",
+      "_ft": 1
+    },
+    {
+      "id": "laranja-055",
+      "tipo": "laranja",
+      "corTema": "#a85a1a",
+      "bordaOuro": false,
+      "nome": "Chamado do Abismo",
+      "subtipo": "Parar numa cor",
+      "gatilho": null,
+      "tipoExibido": "Missão · Permanente (até completar)",
+      "escalaLabel": "Leve",
+      "linhas": [
+        {
+          "rotulo": "OBJETIVO: ",
+          "texto": "Pare numa casa Amarela."
+        },
+        {
+          "rotulo": "RECOMPENSA: ",
+          "texto": "Compre 1 carta do baralho (cor sorteada) de graça."
+        }
+      ],
+      "corRodape": "Missão",
+      "chaveArte": [
+        "laranja/chamado-do-abismo",
+        "laranja/parar_cor",
+        "laranja"
+      ],
+      "iconeTipo": "📜",
+      "nomeCurto": "MISSÃO",
+      "accent": "#ff9a4a",
+      "gradiente": "radial-gradient(circle at 50% 34%, #ff9a4a66, #a85a1a 62%), linear-gradient(160deg, rgba(255,255,255,.08), rgba(0,0,0,.55))",
+      "raridade": "Comum",
+      "raridadeCor": "#8a8f98",
+      "flavor": "O contrato foi selado — e honrado.",
+      "_ft": 1
+    },
+    {
+      "id": "laranja-056",
+      "tipo": "laranja",
+      "corTema": "#a85a1a",
+      "bordaOuro": false,
+      "nome": "Fronteira em Chamas",
+      "subtipo": "Receber maldição",
+      "gatilho": null,
+      "tipoExibido": "Missão · Permanente (até completar)",
+      "escalaLabel": "Extremo",
+      "linhas": [
+        {
+          "rotulo": "OBJETIVO: ",
+          "texto": "Receba uma maldição (casa Roxa)."
+        },
+        {
+          "rotulo": "RECOMPENSA: ",
+          "texto": "Receba 1000 gold."
+        }
+      ],
+      "corRodape": "Missão",
+      "chaveArte": [
+        "laranja/fronteira-em-chamas",
+        "laranja/receber_maldicao",
+        "laranja"
+      ],
+      "iconeTipo": "📜",
+      "nomeCurto": "MISSÃO",
+      "accent": "#ff9a4a",
+      "gradiente": "radial-gradient(circle at 50% 34%, #ff9a4a66, #a85a1a 62%), linear-gradient(160deg, rgba(255,255,255,.08), rgba(0,0,0,.55))",
+      "raridade": "Lendário",
+      "raridadeCor": "#e0902a",
+      "flavor": "O dever cumprido pesa menos que o não feito.",
+      "_ft": 1
+    },
+    {
+      "id": "laranja-057",
+      "tipo": "laranja",
+      "corTema": "#a85a1a",
+      "bordaOuro": false,
+      "nome": "Operação Silenciosa",
+      "subtipo": "Tocar o Centro",
+      "gatilho": null,
+      "tipoExibido": "Missão · Permanente (até completar)",
+      "escalaLabel": "Extremo",
+      "linhas": [
+        {
+          "rotulo": "OBJETIVO: ",
+          "texto": "Receba uma carta do Centro (Eldervair)."
+        },
+        {
+          "rotulo": "RECOMPENSA: ",
+          "texto": "Receba 8 Fichas de Passagem."
+        }
+      ],
+      "corRodape": "Missão",
+      "chaveArte": [
+        "laranja/operacao-silenciosa",
+        "laranja/tocar_centro",
+        "laranja"
+      ],
+      "iconeTipo": "📜",
+      "nomeCurto": "MISSÃO",
+      "accent": "#ff9a4a",
+      "gradiente": "radial-gradient(circle at 50% 34%, #ff9a4a66, #a85a1a 62%), linear-gradient(160deg, rgba(255,255,255,.08), rgba(0,0,0,.55))",
+      "raridade": "Lendário",
+      "raridadeCor": "#e0902a",
+      "flavor": "O objetivo alcançado não apaga o custo.",
+      "_ft": 1
+    },
+    {
+      "id": "laranja-058",
+      "tipo": "laranja",
+      "corTema": "#a85a1a",
+      "bordaOuro": false,
+      "nome": "Chamado do Destino",
+      "subtipo": "Passar por jogador",
+      "gatilho": null,
+      "tipoExibido": "Missão · Permanente (até completar)",
+      "escalaLabel": "Leve",
+      "linhas": [
+        {
+          "rotulo": "OBJETIVO: ",
+          "texto": "Passe por outro jogador no tabuleiro."
+        },
+        {
+          "rotulo": "RECOMPENSA: ",
+          "texto": "Compre 1 carta do baralho (cor sorteada) de graça."
+        }
+      ],
+      "corRodape": "Missão",
+      "chaveArte": [
+        "laranja/chamado-do-destino",
+        "laranja/passar_jogador",
+        "laranja"
+      ],
+      "iconeTipo": "📜",
+      "nomeCurto": "MISSÃO",
+      "accent": "#ff9a4a",
+      "gradiente": "radial-gradient(circle at 50% 34%, #ff9a4a66, #a85a1a 62%), linear-gradient(160deg, rgba(255,255,255,.08), rgba(0,0,0,.55))",
+      "raridade": "Comum",
+      "raridadeCor": "#8a8f98",
+      "flavor": "O sucesso traz olhos atentos.",
+      "_ft": 1
+    },
+    {
+      "id": "laranja-059",
+      "tipo": "laranja",
+      "corTema": "#a85a1a",
+      "bordaOuro": false,
+      "nome": "Lamento da Vila",
+      "subtipo": "Parar numa cor",
+      "gatilho": null,
+      "tipoExibido": "Missão · Permanente (até completar)",
+      "escalaLabel": "Leve",
+      "linhas": [
+        {
+          "rotulo": "OBJETIVO: ",
+          "texto": "Pare numa casa Verde."
+        },
+        {
+          "rotulo": "RECOMPENSA: ",
+          "texto": "Receba 2 Fichas de Passagem."
+        }
+      ],
+      "corRodape": "Missão",
+      "chaveArte": [
+        "laranja/lamento-da-vila",
+        "laranja/parar_cor",
+        "laranja"
+      ],
+      "iconeTipo": "📜",
+      "nomeCurto": "MISSÃO",
+      "accent": "#ff9a4a",
+      "gradiente": "radial-gradient(circle at 50% 34%, #ff9a4a66, #a85a1a 62%), linear-gradient(160deg, rgba(255,255,255,.08), rgba(0,0,0,.55))",
+      "raridade": "Comum",
+      "raridadeCor": "#8a8f98",
+      "flavor": "Missão concluída — o destino foi alterado.",
+      "_ft": 1
+    },
+    {
+      "id": "laranja-060",
+      "tipo": "laranja",
+      "corTema": "#a85a1a",
+      "bordaOuro": false,
+      "nome": "Pedido Urgente",
+      "subtipo": "Comprar equipamento",
+      "gatilho": null,
+      "tipoExibido": "Missão · Permanente (até completar)",
+      "escalaLabel": "Forte",
+      "linhas": [
+        {
+          "rotulo": "OBJETIVO: ",
+          "texto": "Compre um equipamento no Ferreiro."
+        },
+        {
+          "rotulo": "RECOMPENSA: ",
+          "texto": "Receba 5 Fichas de Passagem."
+        }
+      ],
+      "corRodape": "Missão",
+      "chaveArte": [
+        "laranja/pedido-urgente",
+        "laranja/comprar_ferreiro",
+        "laranja"
+      ],
+      "iconeTipo": "📜",
+      "nomeCurto": "MISSÃO",
+      "accent": "#ff9a4a",
+      "gradiente": "radial-gradient(circle at 50% 34%, #ff9a4a66, #a85a1a 62%), linear-gradient(160deg, rgba(255,255,255,.08), rgba(0,0,0,.55))",
+      "raridade": "Raro",
+      "raridadeCor": "#4f8bff",
+      "flavor": "A conclusão exige tanto quanto o início.",
+      "_ft": 1
+    },
+    {
+      "id": "laranja-061",
+      "tipo": "laranja",
+      "corTema": "#a85a1a",
+      "bordaOuro": false,
+      "nome": "Juramento de Sangue",
+      "subtipo": "Dar uma volta",
+      "gatilho": null,
+      "tipoExibido": "Missão · Permanente (até completar)",
+      "escalaLabel": "Forte",
+      "linhas": [
+        {
+          "rotulo": "OBJETIVO: ",
+          "texto": "Complete uma volta no tabuleiro (passe pela casa inicial)."
+        },
+        {
+          "rotulo": "RECOMPENSA: ",
+          "texto": "Receba 700 gold."
+        }
+      ],
+      "corRodape": "Missão",
+      "chaveArte": [
+        "laranja/juramento-de-sangue",
+        "laranja/dar_volta",
+        "laranja"
+      ],
+      "iconeTipo": "📜",
+      "nomeCurto": "MISSÃO",
+      "accent": "#ff9a4a",
+      "gradiente": "radial-gradient(circle at 50% 34%, #ff9a4a66, #a85a1a 62%), linear-gradient(160deg, rgba(255,255,255,.08), rgba(0,0,0,.55))",
+      "raridade": "Raro",
+      "raridadeCor": "#4f8bff",
+      "flavor": "A conclusão exige tanto quanto o início.",
+      "_ft": 1
+    },
+    {
+      "id": "laranja-062",
+      "tipo": "laranja",
+      "corTema": "#a85a1a",
+      "bordaOuro": false,
+      "nome": "Promessa de Retorno",
+      "subtipo": "Gastar Ficha",
+      "gatilho": null,
+      "tipoExibido": "Missão · Permanente (até completar)",
+      "escalaLabel": "Moderado",
+      "linhas": [
+        {
+          "rotulo": "OBJETIVO: ",
+          "texto": "Gaste uma Ficha de Passagem."
+        },
+        {
+          "rotulo": "RECOMPENSA: ",
+          "texto": "Receba 3 Fichas de Passagem."
+        }
+      ],
+      "corRodape": "Missão",
+      "chaveArte": [
+        "laranja/promessa-de-retorno",
+        "laranja/gastar_ficha",
+        "laranja"
+      ],
+      "iconeTipo": "📜",
+      "nomeCurto": "MISSÃO",
+      "accent": "#ff9a4a",
+      "gradiente": "radial-gradient(circle at 50% 34%, #ff9a4a66, #a85a1a 62%), linear-gradient(160deg, rgba(255,255,255,.08), rgba(0,0,0,.55))",
+      "raridade": "Incomum",
+      "raridadeCor": "#3ba55d",
+      "flavor": "O contrato encerrado sela reputações.",
+      "_ft": 1
+    },
+    {
+      "id": "laranja-063",
+      "tipo": "laranja",
+      "corTema": "#a85a1a",
+      "bordaOuro": false,
+      "nome": "Contrato de Caça",
+      "subtipo": "Parar numa cor",
+      "gatilho": null,
+      "tipoExibido": "Missão · Permanente (até completar)",
+      "escalaLabel": "Leve",
+      "linhas": [
+        {
+          "rotulo": "OBJETIVO: ",
+          "texto": "Pare numa casa Azul."
+        },
+        {
+          "rotulo": "RECOMPENSA: ",
+          "texto": "Receba 2 Fichas de Passagem."
+        }
+      ],
+      "corRodape": "Missão",
+      "chaveArte": [
+        "laranja/contrato-de-caca",
+        "laranja/parar_cor",
+        "laranja"
+      ],
+      "iconeTipo": "📜",
+      "nomeCurto": "MISSÃO",
+      "accent": "#ff9a4a",
+      "gradiente": "radial-gradient(circle at 50% 34%, #ff9a4a66, #a85a1a 62%), linear-gradient(160deg, rgba(255,255,255,.08), rgba(0,0,0,.55))",
+      "raridade": "Comum",
+      "raridadeCor": "#8a8f98",
+      "flavor": "Cada contrato honrado constrói um legado.",
+      "_ft": 1
+    },
+    {
+      "id": "laranja-064",
+      "tipo": "laranja",
+      "corTema": "#a85a1a",
+      "bordaOuro": false,
+      "nome": "Chamado da Floresta",
+      "subtipo": "Parar numa cor",
+      "gatilho": null,
+      "tipoExibido": "Missão · Permanente (até completar)",
+      "escalaLabel": "Leve",
+      "linhas": [
+        {
+          "rotulo": "OBJETIVO: ",
+          "texto": "Pare numa casa Azul."
+        },
+        {
+          "rotulo": "RECOMPENSA: ",
+          "texto": "Receba 200 gold."
+        }
+      ],
+      "corRodape": "Missão",
+      "chaveArte": [
+        "laranja/chamado-da-floresta",
+        "laranja/parar_cor",
+        "laranja"
+      ],
+      "iconeTipo": "📜",
+      "nomeCurto": "MISSÃO",
+      "accent": "#ff9a4a",
+      "gradiente": "radial-gradient(circle at 50% 34%, #ff9a4a66, #a85a1a 62%), linear-gradient(160deg, rgba(255,255,255,.08), rgba(0,0,0,.55))",
+      "raridade": "Comum",
+      "raridadeCor": "#8a8f98",
+      "flavor": "A missão termina — a história continua.",
+      "_ft": 1
+    },
+    {
+      "id": "laranja-065",
+      "tipo": "laranja",
+      "corTema": "#a85a1a",
+      "bordaOuro": false,
+      "nome": "Investida Final",
+      "subtipo": "Gastar Ficha",
+      "gatilho": null,
+      "tipoExibido": "Missão · Permanente (até completar)",
+      "escalaLabel": "Moderado",
+      "linhas": [
+        {
+          "rotulo": "OBJETIVO: ",
+          "texto": "Gaste uma Ficha de Passagem."
+        },
+        {
+          "rotulo": "RECOMPENSA: ",
+          "texto": "Compre 1 carta do baralho (cor sorteada) de graça."
+        }
+      ],
+      "corRodape": "Missão",
+      "chaveArte": [
+        "laranja/investida-final",
+        "laranja/gastar_ficha",
+        "laranja"
+      ],
+      "iconeTipo": "📜",
+      "nomeCurto": "MISSÃO",
+      "accent": "#ff9a4a",
+      "gradiente": "radial-gradient(circle at 50% 34%, #ff9a4a66, #a85a1a 62%), linear-gradient(160deg, rgba(255,255,255,.08), rgba(0,0,0,.55))",
+      "raridade": "Incomum",
+      "raridadeCor": "#3ba55d",
+      "flavor": "Nem toda missão termina como esperado.",
+      "_ft": 1
+    },
+    {
+      "id": "laranja-066",
+      "tipo": "laranja",
+      "corTema": "#a85a1a",
+      "bordaOuro": false,
+      "nome": "Ameaça Oculta",
+      "subtipo": "Entrar em Especial",
+      "gatilho": null,
+      "tipoExibido": "Missão · Permanente (até completar)",
+      "escalaLabel": "Extremo",
+      "linhas": [
+        {
+          "rotulo": "OBJETIVO: ",
+          "texto": "Entre numa Casa Especial."
+        },
+        {
+          "rotulo": "RECOMPENSA: ",
+          "texto": "Receba 8 Fichas de Passagem."
+        }
+      ],
+      "corRodape": "Missão",
+      "chaveArte": [
+        "laranja/ameaca-oculta",
+        "laranja/casa_especial",
+        "laranja"
+      ],
+      "iconeTipo": "📜",
+      "nomeCurto": "MISSÃO",
+      "accent": "#ff9a4a",
+      "gradiente": "radial-gradient(circle at 50% 34%, #ff9a4a66, #a85a1a 62%), linear-gradient(160deg, rgba(255,255,255,.08), rgba(0,0,0,.55))",
+      "raridade": "Lendário",
+      "raridadeCor": "#e0902a",
+      "flavor": "A conclusão exige tanto quanto o início.",
+      "_ft": 1
+    },
+    {
+      "id": "laranja-067",
+      "tipo": "laranja",
+      "corTema": "#a85a1a",
+      "bordaOuro": false,
+      "nome": "Chamado da Floresta",
+      "subtipo": "Jogar Magia",
+      "gatilho": null,
+      "tipoExibido": "Missão · Permanente (até completar)",
+      "escalaLabel": "Moderado",
+      "linhas": [
+        {
+          "rotulo": "OBJETIVO: ",
+          "texto": "Jogue uma carta de Magia (Azul)."
+        },
+        {
+          "rotulo": "RECOMPENSA: ",
+          "texto": "Receba 3 Fichas de Passagem."
+        }
+      ],
+      "corRodape": "Missão",
+      "chaveArte": [
+        "laranja/chamado-da-floresta",
+        "laranja/jogar_magia",
+        "laranja"
+      ],
+      "iconeTipo": "📜",
+      "nomeCurto": "MISSÃO",
+      "accent": "#ff9a4a",
+      "gradiente": "radial-gradient(circle at 50% 34%, #ff9a4a66, #a85a1a 62%), linear-gradient(160deg, rgba(255,255,255,.08), rgba(0,0,0,.55))",
+      "raridade": "Incomum",
+      "raridadeCor": "#3ba55d",
+      "flavor": "O dever não termina até ser finalizado.",
+      "_ft": 1
+    },
+    {
+      "id": "laranja-068",
+      "tipo": "laranja",
+      "corTema": "#a85a1a",
+      "bordaOuro": false,
+      "nome": "Chamado do Abismo",
+      "subtipo": "Entrar em Especial",
+      "gatilho": null,
+      "tipoExibido": "Missão · Permanente (até completar)",
+      "escalaLabel": "Extremo",
+      "linhas": [
+        {
+          "rotulo": "OBJETIVO: ",
+          "texto": "Entre numa Casa Especial."
+        },
+        {
+          "rotulo": "RECOMPENSA: ",
+          "texto": "Receba 1000 gold."
+        }
+      ],
+      "corRodape": "Missão",
+      "chaveArte": [
+        "laranja/chamado-do-abismo",
+        "laranja/casa_especial",
+        "laranja"
+      ],
+      "iconeTipo": "📜",
+      "nomeCurto": "MISSÃO",
+      "accent": "#ff9a4a",
+      "gradiente": "radial-gradient(circle at 50% 34%, #ff9a4a66, #a85a1a 62%), linear-gradient(160deg, rgba(255,255,255,.08), rgba(0,0,0,.55))",
+      "raridade": "Lendário",
+      "raridadeCor": "#e0902a",
+      "flavor": "Cada contrato honrado constrói um legado.",
+      "_ft": 1
+    },
+    {
+      "id": "laranja-069",
+      "tipo": "laranja",
+      "corTema": "#a85a1a",
+      "bordaOuro": false,
+      "nome": "Missiva Selada",
+      "subtipo": "Parar numa cor",
+      "gatilho": null,
+      "tipoExibido": "Missão · Permanente (até completar)",
+      "escalaLabel": "Leve",
+      "linhas": [
+        {
+          "rotulo": "OBJETIVO: ",
+          "texto": "Pare numa casa Cinza."
+        },
+        {
+          "rotulo": "RECOMPENSA: ",
+          "texto": "Receba 200 gold."
+        }
+      ],
+      "corRodape": "Missão",
+      "chaveArte": [
+        "laranja/missiva-selada",
+        "laranja/parar_cor",
+        "laranja"
+      ],
+      "iconeTipo": "📜",
+      "nomeCurto": "MISSÃO",
+      "accent": "#ff9a4a",
+      "gradiente": "radial-gradient(circle at 50% 34%, #ff9a4a66, #a85a1a 62%), linear-gradient(160deg, rgba(255,255,255,.08), rgba(0,0,0,.55))",
+      "raridade": "Comum",
+      "raridadeCor": "#8a8f98",
+      "flavor": "A tarefa finalizada abre portas… e perigos.",
+      "_ft": 1
+    },
+    {
+      "id": "laranja-070",
+      "tipo": "laranja",
+      "corTema": "#a85a1a",
+      "bordaOuro": false,
+      "nome": "Desafio do Conselho",
+      "subtipo": "Dar uma volta",
+      "gatilho": null,
+      "tipoExibido": "Missão · Permanente (até completar)",
+      "escalaLabel": "Forte",
+      "linhas": [
+        {
+          "rotulo": "OBJETIVO: ",
+          "texto": "Complete uma volta no tabuleiro (passe pela casa inicial)."
+        },
+        {
+          "rotulo": "RECOMPENSA: ",
+          "texto": "Compre 1 carta do baralho (cor sorteada) de graça."
+        }
+      ],
+      "corRodape": "Missão",
+      "chaveArte": [
+        "laranja/desafio-do-conselho",
+        "laranja/dar_volta",
+        "laranja"
+      ],
+      "iconeTipo": "📜",
+      "nomeCurto": "MISSÃO",
+      "accent": "#ff9a4a",
+      "gradiente": "radial-gradient(circle at 50% 34%, #ff9a4a66, #a85a1a 62%), linear-gradient(160deg, rgba(255,255,255,.08), rgba(0,0,0,.55))",
+      "raridade": "Raro",
+      "raridadeCor": "#4f8bff",
+      "flavor": "O sucesso traz olhos atentos.",
+      "_ft": 1
+    },
+    {
+      "id": "laranja-071",
+      "tipo": "laranja",
+      "corTema": "#a85a1a",
+      "bordaOuro": false,
+      "nome": "Convite Perigoso",
+      "subtipo": "Parar numa cor",
+      "gatilho": null,
+      "tipoExibido": "Missão · Permanente (até completar)",
+      "escalaLabel": "Leve",
+      "linhas": [
+        {
+          "rotulo": "OBJETIVO: ",
+          "texto": "Pare numa casa Cinza."
+        },
+        {
+          "rotulo": "RECOMPENSA: ",
+          "texto": "Compre 1 carta do baralho (cor sorteada) de graça."
+        }
+      ],
+      "corRodape": "Missão",
+      "chaveArte": [
+        "laranja/convite-perigoso",
+        "laranja/parar_cor",
+        "laranja"
+      ],
+      "iconeTipo": "📜",
+      "nomeCurto": "MISSÃO",
+      "accent": "#ff9a4a",
+      "gradiente": "radial-gradient(circle at 50% 34%, #ff9a4a66, #a85a1a 62%), linear-gradient(160deg, rgba(255,255,255,.08), rgba(0,0,0,.55))",
+      "raridade": "Comum",
+      "raridadeCor": "#8a8f98",
+      "flavor": "O objetivo alcançado ecoa além da recompensa.",
+      "_ft": 1
+    },
+    {
+      "id": "laranja-072",
+      "tipo": "laranja",
+      "corTema": "#a85a1a",
+      "bordaOuro": false,
+      "nome": "Promessa de Retorno",
+      "subtipo": "Comprar equipamento",
+      "gatilho": null,
+      "tipoExibido": "Missão · Permanente (até completar)",
+      "escalaLabel": "Forte",
+      "linhas": [
+        {
+          "rotulo": "OBJETIVO: ",
+          "texto": "Compre um equipamento no Ferreiro."
+        },
+        {
+          "rotulo": "RECOMPENSA: ",
+          "texto": "Receba 700 gold."
+        }
+      ],
+      "corRodape": "Missão",
+      "chaveArte": [
+        "laranja/promessa-de-retorno",
+        "laranja/comprar_ferreiro",
+        "laranja"
+      ],
+      "iconeTipo": "📜",
+      "nomeCurto": "MISSÃO",
+      "accent": "#ff9a4a",
+      "gradiente": "radial-gradient(circle at 50% 34%, #ff9a4a66, #a85a1a 62%), linear-gradient(160deg, rgba(255,255,255,.08), rgba(0,0,0,.55))",
+      "raridade": "Raro",
+      "raridadeCor": "#4f8bff",
+      "flavor": "O sucesso traz olhos atentos.",
+      "_ft": 1
+    },
+    {
+      "id": "laranja-073",
+      "tipo": "laranja",
+      "corTema": "#a85a1a",
+      "bordaOuro": false,
+      "nome": "Dívida Antiga",
+      "subtipo": "Parar numa cor",
+      "gatilho": null,
+      "tipoExibido": "Missão · Permanente (até completar)",
+      "escalaLabel": "Leve",
+      "linhas": [
+        {
+          "rotulo": "OBJETIVO: ",
+          "texto": "Pare numa casa Amarela."
+        },
+        {
+          "rotulo": "RECOMPENSA: ",
+          "texto": "Receba 2 Fichas de Passagem."
+        }
+      ],
+      "corRodape": "Missão",
+      "chaveArte": [
+        "laranja/divida-antiga",
+        "laranja/parar_cor",
+        "laranja"
+      ],
+      "iconeTipo": "📜",
+      "nomeCurto": "MISSÃO",
+      "accent": "#ff9a4a",
+      "gradiente": "radial-gradient(circle at 50% 34%, #ff9a4a66, #a85a1a 62%), linear-gradient(160deg, rgba(255,255,255,.08), rgba(0,0,0,.55))",
+      "raridade": "Comum",
+      "raridadeCor": "#8a8f98",
+      "flavor": "O sucesso carrega novas responsabilidades.",
+      "_ft": 1
+    },
+    {
+      "id": "laranja-074",
+      "tipo": "laranja",
+      "corTema": "#a85a1a",
+      "bordaOuro": false,
+      "nome": "Contrato de Caça",
+      "subtipo": "Parar numa cor",
+      "gatilho": null,
+      "tipoExibido": "Missão · Permanente (até completar)",
+      "escalaLabel": "Leve",
+      "linhas": [
+        {
+          "rotulo": "OBJETIVO: ",
+          "texto": "Pare numa casa Dourada."
+        },
+        {
+          "rotulo": "RECOMPENSA: ",
+          "texto": "Receba 200 gold."
+        }
+      ],
+      "corRodape": "Missão",
+      "chaveArte": [
+        "laranja/contrato-de-caca",
+        "laranja/parar_cor",
+        "laranja"
+      ],
+      "iconeTipo": "📜",
+      "nomeCurto": "MISSÃO",
+      "accent": "#ff9a4a",
+      "gradiente": "radial-gradient(circle at 50% 34%, #ff9a4a66, #a85a1a 62%), linear-gradient(160deg, rgba(255,255,255,.08), rgba(0,0,0,.55))",
+      "raridade": "Comum",
+      "raridadeCor": "#8a8f98",
+      "flavor": "A missão completa fortalece o caminho adiante.",
+      "_ft": 1
+    },
+    {
+      "id": "laranja-075",
+      "tipo": "laranja",
+      "corTema": "#a85a1a",
+      "bordaOuro": false,
+      "nome": "Alvo Prioritário",
+      "subtipo": "Ganhar Espólio",
+      "gatilho": null,
+      "tipoExibido": "Missão · Permanente (até completar)",
+      "escalaLabel": "Moderado",
+      "linhas": [
+        {
+          "rotulo": "OBJETIVO: ",
+          "texto": "Pegue um item de Espólio (casa Dourada)."
+        },
+        {
+          "rotulo": "RECOMPENSA: ",
+          "texto": "Receba 400 gold."
+        }
+      ],
+      "corRodape": "Missão",
+      "chaveArte": [
+        "laranja/alvo-prioritario",
+        "laranja/ganhar_espolio",
+        "laranja"
+      ],
+      "iconeTipo": "📜",
+      "nomeCurto": "MISSÃO",
+      "accent": "#ff9a4a",
+      "gradiente": "radial-gradient(circle at 50% 34%, #ff9a4a66, #a85a1a 62%), linear-gradient(160deg, rgba(255,255,255,.08), rgba(0,0,0,.55))",
+      "raridade": "Incomum",
+      "raridadeCor": "#3ba55d",
+      "flavor": "O sucesso é a soma de decisões corretas.",
+      "_ft": 1
+    },
+    {
+      "id": "laranja-076",
+      "tipo": "laranja",
+      "corTema": "#a85a1a",
+      "bordaOuro": false,
+      "nome": "Lamento da Vila",
+      "subtipo": "Parar numa cor",
+      "gatilho": null,
+      "tipoExibido": "Missão · Permanente (até completar)",
+      "escalaLabel": "Leve",
+      "linhas": [
+        {
+          "rotulo": "OBJETIVO: ",
+          "texto": "Pare numa casa Azul."
+        },
+        {
+          "rotulo": "RECOMPENSA: ",
+          "texto": "Compre 1 carta do baralho (cor sorteada) de graça."
+        }
+      ],
+      "corRodape": "Missão",
+      "chaveArte": [
+        "laranja/lamento-da-vila",
+        "laranja/parar_cor",
+        "laranja"
+      ],
+      "iconeTipo": "📜",
+      "nomeCurto": "MISSÃO",
+      "accent": "#ff9a4a",
+      "gradiente": "radial-gradient(circle at 50% 34%, #ff9a4a66, #a85a1a 62%), linear-gradient(160deg, rgba(255,255,255,.08), rgba(0,0,0,.55))",
+      "raridade": "Comum",
+      "raridadeCor": "#8a8f98",
+      "flavor": "Cada missão cumprida molda o futuro.",
+      "_ft": 1
+    },
+    {
+      "id": "laranja-077",
+      "tipo": "laranja",
+      "corTema": "#a85a1a",
+      "bordaOuro": false,
+      "nome": "Pedido do Arcanista",
+      "subtipo": "Comprar carta",
+      "gatilho": null,
+      "tipoExibido": "Missão · Permanente (até completar)",
+      "escalaLabel": "Leve",
+      "linhas": [
+        {
+          "rotulo": "OBJETIVO: ",
+          "texto": "Compre uma carta de qualquer baralho."
+        },
+        {
+          "rotulo": "RECOMPENSA: ",
+          "texto": "Receba 200 gold."
+        }
+      ],
+      "corRodape": "Missão",
+      "chaveArte": [
+        "laranja/pedido-do-arcanista",
+        "laranja/comprar_carta",
+        "laranja"
+      ],
+      "iconeTipo": "📜",
+      "nomeCurto": "MISSÃO",
+      "accent": "#ff9a4a",
+      "gradiente": "radial-gradient(circle at 50% 34%, #ff9a4a66, #a85a1a 62%), linear-gradient(160deg, rgba(255,255,255,.08), rgba(0,0,0,.55))",
+      "raridade": "Comum",
+      "raridadeCor": "#8a8f98",
+      "flavor": "A recompensa reconhece o esforço… e o risco.",
+      "_ft": 1
+    },
+    {
+      "id": "laranja-078",
+      "tipo": "laranja",
+      "corTema": "#a85a1a",
+      "bordaOuro": false,
+      "nome": "Pacto Quebrado",
+      "subtipo": "Dar uma volta",
+      "gatilho": null,
+      "tipoExibido": "Missão · Permanente (até completar)",
+      "escalaLabel": "Forte",
+      "linhas": [
+        {
+          "rotulo": "OBJETIVO: ",
+          "texto": "Complete uma volta no tabuleiro (passe pela casa inicial)."
+        },
+        {
+          "rotulo": "RECOMPENSA: ",
+          "texto": "Receba 5 Fichas de Passagem."
+        }
+      ],
+      "corRodape": "Missão",
+      "chaveArte": [
+        "laranja/pacto-quebrado",
+        "laranja/dar_volta",
+        "laranja"
+      ],
+      "iconeTipo": "📜",
+      "nomeCurto": "MISSÃO",
+      "accent": "#ff9a4a",
+      "gradiente": "radial-gradient(circle at 50% 34%, #ff9a4a66, #a85a1a 62%), linear-gradient(160deg, rgba(255,255,255,.08), rgba(0,0,0,.55))",
+      "raridade": "Raro",
+      "raridadeCor": "#4f8bff",
+      "flavor": "O sucesso traz olhos atentos.",
+      "_ft": 1
+    },
+    {
+      "id": "laranja-079",
+      "tipo": "laranja",
+      "corTema": "#a85a1a",
+      "bordaOuro": false,
+      "nome": "Encargo do Conselho",
+      "subtipo": "Gastar Ficha",
+      "gatilho": null,
+      "tipoExibido": "Missão · Permanente (até completar)",
+      "escalaLabel": "Moderado",
+      "linhas": [
+        {
+          "rotulo": "OBJETIVO: ",
+          "texto": "Gaste uma Ficha de Passagem."
+        },
+        {
+          "rotulo": "RECOMPENSA: ",
+          "texto": "Receba 400 gold."
+        }
+      ],
+      "corRodape": "Missão",
+      "chaveArte": [
+        "laranja/encargo-do-conselho",
+        "laranja/gastar_ficha",
+        "laranja"
+      ],
+      "iconeTipo": "📜",
+      "nomeCurto": "MISSÃO",
+      "accent": "#ff9a4a",
+      "gradiente": "radial-gradient(circle at 50% 34%, #ff9a4a66, #a85a1a 62%), linear-gradient(160deg, rgba(255,255,255,.08), rgba(0,0,0,.55))",
+      "raridade": "Incomum",
+      "raridadeCor": "#3ba55d",
+      "flavor": "O sucesso verdadeiro está em completar o impossível.",
+      "_ft": 1
+    },
+    {
+      "id": "laranja-080",
+      "tipo": "laranja",
+      "corTema": "#a85a1a",
+      "bordaOuro": false,
+      "nome": "Contrato de Caça",
+      "subtipo": "Jogar Magia",
+      "gatilho": null,
+      "tipoExibido": "Missão · Permanente (até completar)",
+      "escalaLabel": "Moderado",
+      "linhas": [
+        {
+          "rotulo": "OBJETIVO: ",
+          "texto": "Jogue uma carta de Magia (Azul)."
+        },
+        {
+          "rotulo": "RECOMPENSA: ",
+          "texto": "Receba 400 gold."
+        }
+      ],
+      "corRodape": "Missão",
+      "chaveArte": [
+        "laranja/contrato-de-caca",
+        "laranja/jogar_magia",
+        "laranja"
+      ],
+      "iconeTipo": "📜",
+      "nomeCurto": "MISSÃO",
+      "accent": "#ff9a4a",
+      "gradiente": "radial-gradient(circle at 50% 34%, #ff9a4a66, #a85a1a 62%), linear-gradient(160deg, rgba(255,255,255,.08), rgba(0,0,0,.55))",
+      "raridade": "Incomum",
+      "raridadeCor": "#3ba55d",
+      "flavor": "Missão concluída — o destino foi alterado.",
+      "_ft": 1
+    },
+    {
+      "id": "laranja-081",
+      "tipo": "laranja",
+      "corTema": "#a85a1a",
+      "bordaOuro": false,
+      "nome": "Missiva Selada",
+      "subtipo": "Passar por jogador",
+      "gatilho": null,
+      "tipoExibido": "Missão · Permanente (até completar)",
+      "escalaLabel": "Leve",
+      "linhas": [
+        {
+          "rotulo": "OBJETIVO: ",
+          "texto": "Passe por outro jogador no tabuleiro."
+        },
+        {
+          "rotulo": "RECOMPENSA: ",
+          "texto": "Receba 2 Fichas de Passagem."
+        }
+      ],
+      "corRodape": "Missão",
+      "chaveArte": [
+        "laranja/missiva-selada",
+        "laranja/passar_jogador",
+        "laranja"
+      ],
+      "iconeTipo": "📜",
+      "nomeCurto": "MISSÃO",
+      "accent": "#ff9a4a",
+      "gradiente": "radial-gradient(circle at 50% 34%, #ff9a4a66, #a85a1a 62%), linear-gradient(160deg, rgba(255,255,255,.08), rgba(0,0,0,.55))",
+      "raridade": "Comum",
+      "raridadeCor": "#8a8f98",
+      "flavor": "O sucesso é a soma de decisões corretas.",
+      "_ft": 1
+    },
+    {
+      "id": "laranja-082",
+      "tipo": "laranja",
+      "corTema": "#a85a1a",
+      "bordaOuro": false,
+      "nome": "Missão Secreta",
+      "subtipo": "Parar numa cor",
+      "gatilho": null,
+      "tipoExibido": "Missão · Permanente (até completar)",
+      "escalaLabel": "Leve",
+      "linhas": [
+        {
+          "rotulo": "OBJETIVO: ",
+          "texto": "Pare numa casa Roxa."
+        },
+        {
+          "rotulo": "RECOMPENSA: ",
+          "texto": "Receba 200 gold."
+        }
+      ],
+      "corRodape": "Missão",
+      "chaveArte": [
+        "laranja/missao-secreta",
+        "laranja/parar_cor",
+        "laranja"
+      ],
+      "iconeTipo": "📜",
+      "nomeCurto": "MISSÃO",
+      "accent": "#ff9a4a",
+      "gradiente": "radial-gradient(circle at 50% 34%, #ff9a4a66, #a85a1a 62%), linear-gradient(160deg, rgba(255,255,255,.08), rgba(0,0,0,.55))",
+      "raridade": "Comum",
+      "raridadeCor": "#8a8f98",
+      "flavor": "Nem toda missão termina como esperado.",
+      "_ft": 1
+    },
+    {
+      "id": "laranja-083",
+      "tipo": "laranja",
+      "corTema": "#a85a1a",
+      "bordaOuro": false,
+      "nome": "Provação do Campeão",
+      "subtipo": "Parar numa cor",
+      "gatilho": null,
+      "tipoExibido": "Missão · Permanente (até completar)",
+      "escalaLabel": "Leve",
+      "linhas": [
+        {
+          "rotulo": "OBJETIVO: ",
+          "texto": "Pare numa casa Cinza."
+        },
+        {
+          "rotulo": "RECOMPENSA: ",
+          "texto": "Receba 2 Fichas de Passagem."
+        }
+      ],
+      "corRodape": "Missão",
+      "chaveArte": [
+        "laranja/provacao-do-campeao",
+        "laranja/parar_cor",
+        "laranja"
+      ],
+      "iconeTipo": "📜",
+      "nomeCurto": "MISSÃO",
+      "accent": "#ff9a4a",
+      "gradiente": "radial-gradient(circle at 50% 34%, #ff9a4a66, #a85a1a 62%), linear-gradient(160deg, rgba(255,255,255,.08), rgba(0,0,0,.55))",
+      "raridade": "Comum",
+      "raridadeCor": "#8a8f98",
+      "flavor": "O resultado define o próximo passo.",
+      "_ft": 1
+    },
+    {
+      "id": "laranja-084",
+      "tipo": "laranja",
+      "corTema": "#a85a1a",
+      "bordaOuro": false,
+      "nome": "Sussurros do Abismo",
+      "subtipo": "Parar numa cor",
+      "gatilho": null,
+      "tipoExibido": "Missão · Permanente (até completar)",
+      "escalaLabel": "Leve",
+      "linhas": [
+        {
+          "rotulo": "OBJETIVO: ",
+          "texto": "Pare numa casa Roxa."
+        },
+        {
+          "rotulo": "RECOMPENSA: ",
+          "texto": "Compre 1 carta do baralho (cor sorteada) de graça."
+        }
+      ],
+      "corRodape": "Missão",
+      "chaveArte": [
+        "laranja/sussurros-do-abismo",
+        "laranja/parar_cor",
+        "laranja"
+      ],
+      "iconeTipo": "📜",
+      "nomeCurto": "MISSÃO",
+      "accent": "#ff9a4a",
+      "gradiente": "radial-gradient(circle at 50% 34%, #ff9a4a66, #a85a1a 62%), linear-gradient(160deg, rgba(255,255,255,.08), rgba(0,0,0,.55))",
+      "raridade": "Comum",
+      "raridadeCor": "#8a8f98",
+      "flavor": "A missão completa fortalece o caminho adiante.",
+      "_ft": 1
+    },
+    {
+      "id": "laranja-085",
+      "tipo": "laranja",
+      "corTema": "#a85a1a",
+      "bordaOuro": false,
+      "nome": "Desígnio Imperial",
+      "subtipo": "Entrar em combate",
+      "gatilho": null,
+      "tipoExibido": "Missão · Permanente (até completar)",
+      "escalaLabel": "Forte",
+      "linhas": [
+        {
+          "rotulo": "OBJETIVO: ",
+          "texto": "Entre em combate."
+        },
+        {
+          "rotulo": "RECOMPENSA: ",
+          "texto": "Receba 700 gold."
+        }
+      ],
+      "corRodape": "Missão",
+      "chaveArte": [
+        "laranja/designio-imperial",
+        "laranja/entrar_combate",
+        "laranja"
+      ],
+      "iconeTipo": "📜",
+      "nomeCurto": "MISSÃO",
+      "accent": "#ff9a4a",
+      "gradiente": "radial-gradient(circle at 50% 34%, #ff9a4a66, #a85a1a 62%), linear-gradient(160deg, rgba(255,255,255,.08), rgba(0,0,0,.55))",
+      "raridade": "Raro",
+      "raridadeCor": "#4f8bff",
+      "flavor": "A missão paga seu preço em experiência.",
+      "_ft": 1
+    },
+    {
+      "id": "laranja-086",
+      "tipo": "laranja",
+      "corTema": "#a85a1a",
+      "bordaOuro": false,
+      "nome": "O Preço da Coroa",
+      "subtipo": "Tocar o Centro",
+      "gatilho": null,
+      "tipoExibido": "Missão · Permanente (até completar)",
+      "escalaLabel": "Extremo",
+      "linhas": [
+        {
+          "rotulo": "OBJETIVO: ",
+          "texto": "Receba uma carta do Centro (Eldervair)."
+        },
+        {
+          "rotulo": "RECOMPENSA: ",
+          "texto": "Receba 1000 gold."
+        }
+      ],
+      "corRodape": "Missão",
+      "chaveArte": [
+        "laranja/o-preco-da-coroa",
+        "laranja/tocar_centro",
+        "laranja"
+      ],
+      "iconeTipo": "📜",
+      "nomeCurto": "MISSÃO",
+      "accent": "#ff9a4a",
+      "gradiente": "radial-gradient(circle at 50% 34%, #ff9a4a66, #a85a1a 62%), linear-gradient(160deg, rgba(255,255,255,.08), rgba(0,0,0,.55))",
+      "raridade": "Lendário",
+      "raridadeCor": "#e0902a",
+      "flavor": "A missão cumprida nunca é esquecida.",
+      "_ft": 1
+    },
+    {
+      "id": "laranja-087",
+      "tipo": "laranja",
+      "corTema": "#a85a1a",
+      "bordaOuro": false,
+      "nome": "Trabalho do Mercenário",
+      "subtipo": "Entrar em combate",
+      "gatilho": null,
+      "tipoExibido": "Missão · Permanente (até completar)",
+      "escalaLabel": "Forte",
+      "linhas": [
+        {
+          "rotulo": "OBJETIVO: ",
+          "texto": "Entre em combate."
+        },
+        {
+          "rotulo": "RECOMPENSA: ",
+          "texto": "Compre 1 carta do baralho (cor sorteada) de graça."
+        }
+      ],
+      "corRodape": "Missão",
+      "chaveArte": [
+        "laranja/trabalho-do-mercenario",
+        "laranja/entrar_combate",
+        "laranja"
+      ],
+      "iconeTipo": "📜",
+      "nomeCurto": "MISSÃO",
+      "accent": "#ff9a4a",
+      "gradiente": "radial-gradient(circle at 50% 34%, #ff9a4a66, #a85a1a 62%), linear-gradient(160deg, rgba(255,255,255,.08), rgba(0,0,0,.55))",
+      "raridade": "Raro",
+      "raridadeCor": "#4f8bff",
+      "flavor": "A missão completa fortalece o caminho adiante.",
+      "_ft": 1
+    },
+    {
+      "id": "laranja-088",
+      "tipo": "laranja",
+      "corTema": "#a85a1a",
+      "bordaOuro": false,
+      "nome": "Trabalho Sujo",
+      "subtipo": "Parar numa cor",
+      "gatilho": null,
+      "tipoExibido": "Missão · Permanente (até completar)",
+      "escalaLabel": "Leve",
+      "linhas": [
+        {
+          "rotulo": "OBJETIVO: ",
+          "texto": "Pare numa casa Roxa."
+        },
+        {
+          "rotulo": "RECOMPENSA: ",
+          "texto": "Receba 2 Fichas de Passagem."
+        }
+      ],
+      "corRodape": "Missão",
+      "chaveArte": [
+        "laranja/trabalho-sujo",
+        "laranja/parar_cor",
+        "laranja"
+      ],
+      "iconeTipo": "📜",
+      "nomeCurto": "MISSÃO",
+      "accent": "#ff9a4a",
+      "gradiente": "radial-gradient(circle at 50% 34%, #ff9a4a66, #a85a1a 62%), linear-gradient(160deg, rgba(255,255,255,.08), rgba(0,0,0,.55))",
+      "raridade": "Comum",
+      "raridadeCor": "#8a8f98",
+      "flavor": "A missão termina — a história continua.",
+      "_ft": 1
+    },
+    {
+      "id": "laranja-089",
+      "tipo": "laranja",
+      "corTema": "#a85a1a",
+      "bordaOuro": false,
+      "nome": "Última Esperança",
+      "subtipo": "Comprar carta",
+      "gatilho": null,
+      "tipoExibido": "Missão · Permanente (até completar)",
+      "escalaLabel": "Leve",
+      "linhas": [
+        {
+          "rotulo": "OBJETIVO: ",
+          "texto": "Compre uma carta de qualquer baralho."
+        },
+        {
+          "rotulo": "RECOMPENSA: ",
+          "texto": "Receba 2 Fichas de Passagem."
+        }
+      ],
+      "corRodape": "Missão",
+      "chaveArte": [
+        "laranja/ultima-esperanca",
+        "laranja/comprar_carta",
+        "laranja"
+      ],
+      "iconeTipo": "📜",
+      "nomeCurto": "MISSÃO",
+      "accent": "#ff9a4a",
+      "gradiente": "radial-gradient(circle at 50% 34%, #ff9a4a66, #a85a1a 62%), linear-gradient(160deg, rgba(255,255,255,.08), rgba(0,0,0,.55))",
+      "raridade": "Comum",
+      "raridadeCor": "#8a8f98",
+      "flavor": "O sucesso de hoje define os desafios de amanhã.",
+      "_ft": 1
+    },
+    {
+      "id": "laranja-090",
+      "tipo": "laranja",
+      "corTema": "#a85a1a",
+      "bordaOuro": false,
+      "nome": "Investida Final",
+      "subtipo": "Comprar carta",
+      "gatilho": null,
+      "tipoExibido": "Missão · Permanente (até completar)",
+      "escalaLabel": "Leve",
+      "linhas": [
+        {
+          "rotulo": "OBJETIVO: ",
+          "texto": "Compre uma carta de qualquer baralho."
+        },
+        {
+          "rotulo": "RECOMPENSA: ",
+          "texto": "Compre 1 carta do baralho (cor sorteada) de graça."
+        }
+      ],
+      "corRodape": "Missão",
+      "chaveArte": [
+        "laranja/investida-final",
+        "laranja/comprar_carta",
+        "laranja"
+      ],
+      "iconeTipo": "📜",
+      "nomeCurto": "MISSÃO",
+      "accent": "#ff9a4a",
+      "gradiente": "radial-gradient(circle at 50% 34%, #ff9a4a66, #a85a1a 62%), linear-gradient(160deg, rgba(255,255,255,.08), rgba(0,0,0,.55))",
+      "raridade": "Comum",
+      "raridadeCor": "#8a8f98",
+      "flavor": "O objetivo alcançado ecoa além da recompensa.",
+      "_ft": 1
+    }
+  ]
+}

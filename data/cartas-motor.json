@@ -201,7 +201,7 @@
       "rotulo": "Azul — Magia",
       "cor_tema": "#1a2a4a",
       "tipo_carta_fixo": "${timing} · Azul",
-      "descricao": "Feitiço de uso único: resolve e termina, não é persistente. Buff em você ou praga num oponente; ações táticas de manipular cartas, posição e combate.",
+      "descricao": "Magia versátil: a maioria resolve e termina (buffs, pragas e ações táticas), mas alguns Encantos alteram PERMANENTEMENTE o DANO ou o MOVIMENTO base de um alvo (você ou um oponente) — registre a mudança na ficha.",
       "aquisicao": "Ao parar numa casa Azul, compre 1 Magia para a sua mão.",
       "nomes_tema": {
         "reforco_dano":      "reforco_dano",
@@ -225,7 +225,11 @@
         "espelho":           "espelho",
         "ampliacaoMagica":   "ampliacaoMagica",
         "contra_cor":        "contra_cor",
-        "contra_universal":  "contra_universal"
+        "contra_universal":  "contra_universal",
+        "encanto_dano":         "reforco_dano",
+        "encanto_movimento":    "reforco_movimento",
+        "praga_dano_perm":      "praga_dano",
+        "praga_movimento_perm": "praga_movimento"
       },
       "efeitos": {
         "reforco_dano":      { "label": "Reforço: Dano",      "gatilho": "Buff (você)",     "template": "Some +${dado} ao seu próximo ataque neste turno." },
@@ -251,7 +255,11 @@
         "contra_cor":        { "label": "Contra-Feitiço (por cor)", "gatilho": "Especial", "severidade": "forte", "timing_fixo": "Instantânea", "eixo": "cor_anulada",
           "variantes": ["Verde", "Vermelha", "Azul", "Amarela", "Dourada", "Laranja", "Cinza", "Roxa", "do Centro"],
           "template": "Anule o efeito de uma carta ${cor_anulada} que está sendo jogada ou resolvida." },
-        "contra_universal":  { "label": "Anulação Total",     "gatilho": "Especial", "severidade": "extremo", "timing_fixo": "Instantânea", "template": "Anule o efeito de qualquer carta que está sendo jogada ou resolvida, de qualquer cor." }
+        "contra_universal":  { "label": "Anulação Total",     "gatilho": "Especial", "severidade": "extremo", "timing_fixo": "Instantânea", "template": "Anule o efeito de qualquer carta que está sendo jogada ou resolvida, de qualquer cor." },
+        "encanto_dano":         { "label": "Encanto: Dano",         "gatilho": "Permanente (você)",     "timing_fixo": "Espontânea", "template": "Aumente PERMANENTEMENTE o seu DANO base em +${mod_perm} (ajuste o modificador na ficha).", "vars": { "mod_perm": { "leve": "1", "moderado": "1", "forte": "2", "extremo": "3" } } },
+        "encanto_movimento":    { "label": "Encanto: Movimento",    "gatilho": "Permanente (você)",     "timing_fixo": "Espontânea", "template": "Aumente PERMANENTEMENTE o seu MOVIMENTO base em +${mod_perm} (ajuste o modificador na ficha).", "vars": { "mod_perm": { "leve": "1", "moderado": "1", "forte": "2", "extremo": "2" } } },
+        "praga_dano_perm":      { "label": "Praga Eterna: Dano",    "gatilho": "Permanente (oponente)", "timing_fixo": "Espontânea", "template": "Um oponente perde PERMANENTEMENTE −${mod_perm} de DANO base (ele ajusta o modificador na ficha).", "vars": { "mod_perm": { "leve": "1", "moderado": "1", "forte": "2", "extremo": "3" } } },
+        "praga_movimento_perm": { "label": "Praga Eterna: Movimento","gatilho": "Permanente (oponente)","timing_fixo": "Espontânea", "template": "Um oponente perde PERMANENTEMENTE −${mod_perm} de MOVIMENTO base (ele ajusta o modificador na ficha).", "vars": { "mod_perm": { "leve": "1", "moderado": "1", "forte": "2", "extremo": "2" } } }
       }
     },
 
@@ -335,24 +343,27 @@
       "modo": "objetivo_vitoria",
       "rodape_fixo": "Válido do turno 4 em diante. Revele ao cumprir e vença.",
       "efeitos": {
-        "resistente":  { "grupo": "Feito de dado", "nivel": "moderado", "nome": "Resistente",  "template": "Você sofreu 6 ou mais de dano de uma única fonte neste turno." },
-        "martir":      { "grupo": "Feito de dado", "nivel": "forte",    "nome": "Mártir",      "template": "Você sofreu 10 ou mais de dano de uma única fonte neste turno." },
-        "sangrado":    { "grupo": "Feito de dado", "nivel": "moderado", "nome": "Sangrado",    "template": "Você perdeu 4 ou mais de vida de uma única fonte neste turno (ignora Defesa)." },
-        "dessangrado": { "grupo": "Feito de dado", "nivel": "forte",    "nome": "Dessangrado", "template": "Você perdeu 6 ou mais de vida de uma única fonte neste turno (ignora Defesa)." },
-        "abencoado":   { "grupo": "Feito de dado", "nivel": "moderado", "nome": "Abençoado",   "template": "Você curou 6 ou mais PV de uma só vez neste turno." },
-        "milagre":     { "grupo": "Feito de dado", "nivel": "forte",    "nome": "Milagre",     "template": "Você curou 10 ou mais PV de uma só vez neste turno." },
-        "vigoroso":    { "grupo": "Feito de dado", "nivel": "moderado", "nome": "Vigoroso",    "template": "Você aumentou a sua VIDA máxima em 6 ou mais de uma vez neste turno." },
-        "colosso":     { "grupo": "Feito de dado", "nivel": "forte",    "nome": "Colosso",     "template": "Você aumentou a sua VIDA máxima em 10 ou mais de uma vez neste turno." },
-        "duelista":    { "grupo": "Combate",       "nivel": "moderado", "nome": "Duelista",    "template": "Você fez um jogador perder 8 ou mais PV num único ataque seu." },
-        "carrasco":    { "grupo": "Combate",       "nivel": "forte",    "nome": "Carrasco",    "template": "Você fez um jogador perder 12 ou mais PV num único ataque seu." },
-        "enfeiticar":  { "grupo": "Magia",         "nivel": "moderado", "nome": "Enfeitiçar",  "template": "Você jogou uma Magia que alterou um atributo em 2 ou mais (ex.: ±2 de Defesa)." },
-        "arquimago":   { "grupo": "Magia",         "nivel": "forte",    "nome": "Arquimago",   "template": "Você jogou uma Magia que alterou um atributo em 3 ou mais." },
-        "andarilho":   { "grupo": "Movimento",     "nivel": "moderado", "nome": "Andarilho",   "template": "Num único turno, você se moveu 2 ou mais casas além do máximo do seu dado de movimento." },
-        "vendaval":    { "grupo": "Movimento",     "nivel": "forte",    "nome": "Vendaval",    "template": "Num único turno, você se moveu 4 ou mais casas além do máximo do seu dado de movimento." },
-        "colecionador":{ "grupo": "Acúmulo",       "nivel": "forte",    "nome": "Colecionador","template": "Você tem 5 cartas da mesma cor na mão agora." },
-        "arsenal":     { "grupo": "Acúmulo",       "nivel": "forte",    "nome": "Arsenal",     "template": "Você tem 3 equipamentos equipados agora." },
-        "amaldicoado": { "grupo": "Acúmulo",       "nivel": "forte",    "nome": "Amaldiçoado", "template": "Você tem 3 maldições ativas ao mesmo tempo." },
-        "magnata":     { "grupo": "Riqueza",       "nivel": "extremo",  "nome": "Magnata",     "template": "Você acumulou 2000 gold ou mais." }
+        "vigoroso":     { "grupo": "Progressão", "nivel": "moderado", "nome": "Vigoroso",     "template": "Sua VIDA máxima é 100 ou mais agora." },
+        "colosso":      { "grupo": "Progressão", "nivel": "forte",    "nome": "Colosso",      "template": "Sua VIDA máxima é 130 ou mais agora." },
+        "semideus":     { "grupo": "Progressão", "nivel": "extremo",  "nome": "Semideus",     "template": "Sua VIDA máxima é 160 ou mais agora." },
+        "muralha":      { "grupo": "Progressão", "nivel": "moderado", "nome": "Muralha",      "template": "Sua DEFESA é 9 ou mais agora." },
+        "inexpugnavel": { "grupo": "Progressão", "nivel": "forte",    "nome": "Inexpugnável", "template": "Sua DEFESA é 11 ou mais agora." },
+        "imparavel":    { "grupo": "Progressão", "nivel": "moderado", "nome": "Imparável",    "template": "Você tem +6 ou mais de bônus permanente de DANO (elevação, equipamentos ou magias)." },
+        "aniquilador":  { "grupo": "Progressão", "nivel": "forte",    "nome": "Aniquilador",  "template": "Você tem +10 ou mais de bônus permanente de DANO." },
+        "vigia":        { "grupo": "Progressão", "nivel": "moderado", "nome": "Vigia",        "template": "Você pode atacar a 4 casas ou mais de distância além do seu alcance máximo." },
+        "olho_de_deus": { "grupo": "Progressão", "nivel": "forte",    "nome": "Olho de Deus", "template": "Você pode atacar a 6 casas ou mais de distância além do seu alcance máximo." },
+        "ascendente":   { "grupo": "Progressão", "nivel": "moderado", "nome": "Ascendente",   "template": "Você atingiu o nível 3 de Elevação (3 voltas completas no tabuleiro)." },
+        "lendario":     { "grupo": "Progressão", "nivel": "extremo",  "nome": "Lendário",     "template": "Você atingiu o nível 5 de Elevação (5 voltas completas no tabuleiro)." },
+        "tesoureiro":   { "grupo": "Acúmulo",    "nivel": "moderado", "nome": "Tesoureiro",   "template": "Você tem 6 ou mais Fichas de Passagem agora." },
+        "guardiao":     { "grupo": "Acúmulo",    "nivel": "forte",    "nome": "Guardião das Passagens", "template": "Você tem 10 ou mais Fichas de Passagem agora." },
+        "arsenal":      { "grupo": "Acúmulo",    "nivel": "forte",    "nome": "Arsenal",      "template": "Você tem 3 permanentes em jogo (equipamentos e espólios)." },
+        "mao_cheia":    { "grupo": "Acúmulo",    "nivel": "forte",    "nome": "Mão Cheia",    "template": "Você tem 5 cartas da mesma cor na mão agora." },
+        "amaldicoado":  { "grupo": "Acúmulo",    "nivel": "forte",    "nome": "Amaldiçoado",  "template": "Você tem 3 ou mais maldições ativas ao mesmo tempo." },
+        "magnata":      { "grupo": "Riqueza",    "nivel": "forte",    "nome": "Magnata",      "template": "Você acumulou 1500 gold ou mais." },
+        "rei_do_ouro":  { "grupo": "Riqueza",    "nivel": "extremo",  "nome": "Rei do Ouro",  "template": "Você acumulou 2500 gold ou mais." },
+        "carrasco":     { "grupo": "Feito",      "nivel": "forte",    "nome": "Carrasco",     "template": "Você fez um jogador perder 12 ou mais PV num único ataque seu." },
+        "milagre":      { "grupo": "Feito",      "nivel": "forte",    "nome": "Milagre",      "template": "Você curou 10 ou mais PV de uma só vez neste turno." },
+        "vendaval":     { "grupo": "Feito",      "nivel": "forte",    "nome": "Vendaval",     "template": "Num único turno, você se moveu 4 ou mais casas além do máximo do seu dado de movimento." }
       }
     }
   }
