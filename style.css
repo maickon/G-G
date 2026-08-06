@@ -601,6 +601,202 @@ main { padding: 18px; max-width: 1440px; margin: 0 auto; }
 }
 
 /* ==========================================================================
+   SALA (multiplayer) — modal
+   ========================================================================== */
+.sala-badge {
+  position: absolute; top: 2px; right: 2px; width: 9px; height: 9px; border-radius: 50%;
+  background: var(--verde-vida); box-shadow: 0 0 5px var(--verde-vida); border: 1px solid #0c0b14;
+}
+.sala-bloco { margin-bottom: 8px; }
+.sala-sub { font-family: var(--fonte-titulo); font-size: 14px; color: var(--dourado); margin: 4px 0 8px; }
+.sala-bloco .input-pedra { margin-bottom: 7px; }
+.sala-ou { text-align: center; color: var(--texto-suave); font-size: 12px; margin: 10px 0; letter-spacing: 1px; }
+.sala-erro { color: #f0a0a0; font-size: 13px; margin: 8px 0 0; }
+.sala-nota { font-size: 11px; color: var(--texto-suave); margin-top: 14px; line-height: 1.4; }
+
+.sala-codigo-box {
+  display: flex; flex-direction: column; align-items: center; gap: 2px;
+  background: #14121f; border: 1px solid var(--dourado); border-radius: 8px; padding: 10px; margin-bottom: 14px;
+}
+.sala-codigo-lbl { font-size: 10px; text-transform: uppercase; letter-spacing: 1px; color: var(--texto-suave); }
+.sala-codigo-valor { font-family: var(--fonte-titulo); font-size: 28px; font-weight: 700; color: var(--dourado-claro); letter-spacing: 4px; }
+
+.sala-roster { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
+.sala-jogador {
+  display: flex; align-items: center; gap: 8px;
+  background: #14121f; border: 1px solid var(--pedra-borda); border-radius: 6px; padding: 7px 10px;
+}
+.sala-jogador.offline { opacity: 0.5; }
+.sala-jog-status { width: 9px; height: 9px; border-radius: 50%; background: var(--verde-vida); box-shadow: 0 0 5px var(--verde-vida); flex: 0 0 auto; }
+.sala-jogador.offline .sala-jog-status { background: #6a6a72; box-shadow: none; }
+.sala-jog-nome { flex: 1; font-family: var(--fonte-titulo); font-size: 14px; color: var(--texto); }
+.sala-jog-host { font-size: 10px; text-transform: uppercase; letter-spacing: 0.5px; color: var(--fundo); background: var(--dourado); border-radius: 4px; padding: 1px 6px; font-weight: 700; }
+
+.sala-log { max-height: 160px; overflow-y: auto; background: #100f1a; border: 1px solid var(--pedra-borda); border-radius: 6px; padding: 8px 10px; margin-bottom: 14px; }
+.sala-log-linha { font-size: 12px; color: var(--texto-suave); line-height: 1.5; }
+.sala-log-linha b { color: var(--dourado-claro); }
+.sala-log-hora { color: #6a6a72; font-variant-numeric: tabular-nums; }
+
+.sala-acoes { display: flex; gap: 8px; }
+.sala-acoes .btn-pedra { flex: 1; }
+
+.sala-jog-click { cursor: pointer; transition: border-color 0.15s, box-shadow 0.15s; }
+.sala-jog-click:hover { border-color: var(--dourado); box-shadow: 0 0 8px rgba(201,168,76,0.35); }
+.sala-jog-ver { font-size: 10px; color: var(--dourado); text-transform: uppercase; letter-spacing: 0.5px; opacity: 0.7; flex: 0 0 auto; }
+
+/* Tela "Mesas dos Jogadores" (espectar) — tela cheia */
+.tela-espectar { position: fixed; inset: 0; z-index: 1100; background: radial-gradient(circle at 50% -10%, #211d38, #0b0a12 68%); display: flex; flex-direction: column; overflow: hidden; }
+.tela-espectar[hidden] { display: none; }
+.espectar-chips { display: flex; gap: 8px; flex-wrap: wrap; padding: 10px 14px; border-bottom: 1px solid var(--pedra-borda); }
+.espectar-chip { display: flex; align-items: center; gap: 6px; background: #14121f; color: var(--texto); border: 1px solid var(--pedra-borda); border-radius: 20px; padding: 6px 12px; cursor: pointer; font-family: var(--fonte-titulo); font-size: 13px; }
+.espectar-chip.sel { border-color: var(--dourado); background: linear-gradient(#2a2340, #1a1626); color: var(--dourado-claro); box-shadow: 0 0 8px rgba(201,168,76,0.4); }
+.espectar-chip.offline { opacity: 0.5; }
+.espectar-chip .sala-jog-status { width: 8px; height: 8px; }
+.espectar-chip.offline .sala-jog-status { background: #6a6a72; box-shadow: none; }
+.espectar-conteudo { flex: 1; overflow-y: auto; padding: 14px; }
+.espectar-nome-sel { font-family: var(--fonte-titulo); font-size: 18px; color: var(--dourado); margin-bottom: 12px; }
+.espectar-status { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; margin-bottom: 16px; }
+.espectar-tile { display: flex; flex-direction: column; align-items: center; gap: 2px; background: #14121f; border: 1px solid var(--pedra-borda); border-radius: 6px; padding: 8px 3px; }
+.espectar-tile-v { font-family: var(--fonte-titulo); font-weight: 700; font-size: 16px; color: #fff; text-align: center; }
+.espectar-tile-l { font-size: 9px; color: var(--texto-suave); text-transform: uppercase; letter-spacing: 0.3px; text-align: center; }
+
+/* Ver uma carta em tela cheia (somente leitura) */
+.carta-cheia-overlay { position: fixed; inset: 0; z-index: 1200; display: flex; align-items: center; justify-content: center; }
+.carta-cheia-overlay[hidden] { display: none; }
+.carta-cheia-fundo { position: absolute; inset: 0; background: rgba(0,0,0,0.92); }
+.carta-cheia-alvo { position: relative; z-index: 1; width: min(94vw, calc(82vh * 63 / 88)); }
+.carta-cheia-x { position: absolute; top: 14px; right: 16px; z-index: 2; }
+
+/* Diálogo próprio do sistema (confirmar / avisar) */
+.modal-dialogo { position: fixed; inset: 0; z-index: 3000; display: flex; align-items: center; justify-content: center; }
+.modal-dialogo[hidden] { display: none; }
+.modal-dialogo-fundo { position: absolute; inset: 0; background: rgba(0,0,0,0.72); }
+.modal-dialogo-caixa {
+  position: relative; z-index: 1; width: min(90vw, 340px);
+  background: linear-gradient(#1c1a2b, #141220); border: 1px solid var(--dourado);
+  border-radius: 12px; padding: 20px 18px 16px; box-shadow: 0 12px 40px rgba(0,0,0,0.7);
+  animation: subir-modal 0.18s ease-out;
+}
+.dialogo-msg { color: var(--texto); font-size: 15px; line-height: 1.45; margin: 0 0 16px; text-align: center; }
+.dialogo-acoes { display: flex; gap: 8px; }
+.dialogo-acoes .btn-pedra { flex: 1; padding: 10px 0; }
+
+/* ==========================================================================
+   MESA / BARALHOS (Fase 1) — ambiente virtual de jogo
+   ========================================================================== */
+.tela-mesa {
+  position: fixed; inset: 0; z-index: 900;
+  background: radial-gradient(circle at 50% -10%, #211d38, #0b0a12 68%);
+  display: flex; flex-direction: column; overflow: hidden;
+}
+.tela-mesa[hidden] { display: none; }
+.body-ficha.mesa-aberta { overflow: hidden; }
+
+.mesa-topo {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 9px 14px; border-bottom: 2px solid var(--dourado);
+  background: linear-gradient(#141322, #0c0b14);
+}
+.mesa-titulo { font-family: var(--fonte-titulo); color: var(--dourado); font-size: 18px; margin: 0; }
+
+.mesa-barra {
+  display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+  padding: 8px 14px; border-bottom: 1px solid var(--pedra-borda);
+}
+.mesa-barra > .btn-pedra { padding: 6px 10px; font-size: 13px; }
+.mesa-fichas { display: flex; align-items: center; gap: 6px; background: #14121f; border: 1px solid var(--pedra-borda); border-radius: 6px; padding: 3px 8px; }
+.mesa-fichas .btn-pedra { width: 26px; height: 26px; padding: 0; font-weight: 700; }
+#mesa-fichas-valor { font-family: var(--fonte-titulo); color: var(--dourado); min-width: 18px; text-align: center; }
+
+.mesa-corpo { flex: 1; overflow-y: auto; padding: 8px 12px 14px; }
+.mesa-secao { margin-bottom: 10px; }
+.mesa-secao-tit {
+  font-family: var(--fonte-titulo); color: var(--dourado-claro); font-size: 13px;
+  margin: 0 0 7px; text-transform: uppercase; letter-spacing: 1px;
+  border-bottom: 1px solid rgba(201,168,76,0.25); padding-bottom: 4px; overflow: hidden;
+}
+.mesa-dica { font-family: var(--fonte-texto); text-transform: none; letter-spacing: 0; font-size: 11px; color: var(--texto-suave); }
+.mesa-cont { float: right; font-family: var(--fonte-texto); font-size: 12px; color: var(--texto-suave); }
+
+/* Baralhos pequenos, como pilhas de cartas vistas de cima (sombra em degraus) */
+.mesa-baralhos { display: flex; gap: 10px 14px; flex-wrap: wrap; padding: 6px 4px 12px; }
+.mesa-deck { background: none; border: none; padding: 0; width: 60px; position: relative; cursor: pointer; }
+.mesa-deck:disabled { cursor: default; }
+.mesa-deck-carta {
+  aspect-ratio: 63 / 88; border-radius: 6px;
+  background: linear-gradient(150deg, color-mix(in srgb, var(--deck-cor) 70%, #ffffff 16%), var(--deck-cor) 60%, #05040a);
+  border: 1.5px solid rgba(230,201,106,0.7);
+  box-shadow:
+    1.5px 1.5px 0 rgba(255,255,255,0.05), 2px 2px 0 #0a0912, 3.5px 3.5px 0 var(--deck-cor),
+    4px 4px 0 #0a0912, 5.5px 5.5px 0 var(--deck-cor), 6px 6px 0 #0a0912, 9px 11px 12px rgba(0,0,0,0.6);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+  transition: transform 0.12s;
+}
+.mesa-deck:hover:not(:disabled) .mesa-deck-carta { transform: translate(-2px, -3px); }
+.mesa-deck.vazio .mesa-deck-carta { filter: grayscale(0.85) brightness(0.5); box-shadow: 2px 2px 0 #0a0912, 4px 5px 8px rgba(0,0,0,0.5); }
+.mesa-deck-ic { font-size: 20px; line-height: 1; filter: drop-shadow(0 1px 2px rgba(0,0,0,0.7)); }
+.mesa-deck-nome { font-family: var(--fonte-titulo); font-weight: 700; font-size: 8.5px; color: #fff; text-shadow: 0 1px 2px #000; text-align: center; line-height: 1.05; }
+.mesa-deck-contador {
+  position: absolute; top: -5px; right: -5px; z-index: 3;
+  background: #14121f; border: 1px solid var(--dourado); color: var(--dourado-claro);
+  font-family: var(--fonte-titulo); font-size: 10px; min-width: 18px; height: 18px; border-radius: 9px;
+  display: flex; align-items: center; justify-content: center;
+}
+
+/* Zonas mão / campo */
+.mesa-zona { display: flex; gap: 8px; flex-wrap: wrap; min-height: 30px; align-items: flex-start; }
+.mesa-vazia { color: var(--texto-suave); font-style: italic; font-size: 13px; margin: 4px 0; }
+.mesa-carta-mini { width: 76px; cursor: grab; transition: transform 0.12s, box-shadow 0.12s; touch-action: none; }
+.mesa-carta-mini:hover { transform: translateY(-4px) scale(1.04); }
+.mesa-carta-mini:active { cursor: grabbing; }
+
+/* Seção que aceita soltar carta (campo/mão) — destaca quando um arrasto passa por cima */
+.mesa-secao-solta { border-radius: 8px; transition: background-color 0.15s, box-shadow 0.15s; padding: 4px 4px 2px; margin: -4px -4px 6px; }
+.mesa-secao-solta.zona-alvo { background: rgba(201,168,76,0.1); box-shadow: inset 0 0 0 2px var(--dourado); }
+
+/* Mão em leque (estilo "cartas na mão" de jogos de carta digitais):
+   cada carta posicionada em arco via --dx/--dy/--rot definidos no JS. */
+.mesa-mao-leque {
+  position: relative; display: block;
+  height: 128px; padding-top: 10px; margin-bottom: 4px;
+}
+.mesa-carta-leque {
+  position: absolute; left: 50%; top: 10px; width: 82px;
+  transform: translateX(calc(-50% + var(--dx, 0px))) translateY(var(--dy, 0px)) rotate(var(--rot, 0deg));
+  transition: transform 0.15s ease, z-index 0s;
+}
+.mesa-carta-leque:hover {
+  transform: translateX(calc(-50% + var(--dx, 0px))) translateY(calc(var(--dy, 0px) - 24px)) rotate(0deg) scale(1.12);
+  z-index: 99 !important;
+}
+.mesa-mao-leque .mesa-vazia { position: static; }
+
+/* Carta "fantasma" que segue o dedo/cursor durante o arrasto */
+.mesa-drag-ghost {
+  position: fixed; z-index: 2000; width: 120px; top: 0; left: 0;
+  transform: translate(-50%, -50%) rotate(-4deg);
+  pointer-events: none; filter: drop-shadow(0 12px 22px rgba(0,0,0,0.65));
+}
+.mesa-carta-arrastada { opacity: 0.25; }
+body.arrastando-carta { cursor: grabbing; }
+body.arrastando-carta, body.arrastando-carta * { user-select: none; -webkit-user-select: none; }
+
+/* Overlays (revelação / detalhe) — TELA CHEIA com a carta o maior possível */
+.mesa-overlay { position: fixed; inset: 0; z-index: 950; display: flex; align-items: center; justify-content: center; background: rgba(0,0,0,0.92); }
+.mesa-overlay[hidden] { display: none; }
+.mesa-overlay-fundo { position: absolute; inset: 0; }
+.mesa-overlay-caixa {
+  position: relative; z-index: 1; width: min(96vw, 420px); max-height: 96vh;
+  display: flex; flex-direction: column; align-items: center; gap: 12px;
+  background: transparent; border: none; box-shadow: none; padding: 10px;
+}
+.mesa-overlay-tit { font-family: var(--fonte-titulo); color: var(--dourado-claro); margin: 0; font-size: 16px; }
+.mesa-carta-grande { width: min(90vw, calc(64vh * 63 / 88)); }
+.mesa-overlay-acoes { display: flex; flex-direction: column; gap: 8px; width: min(90vw, 320px); }
+.mesa-overlay-acoes .btn-pedra { width: 100%; padding: 11px 0; }
+#mesa-detalhe-fechar { position: absolute; top: 14px; right: 16px; z-index: 2; }
+
+/* ==========================================================================
    IMPRESSÃO — 9 CARTAS POR A4 (63mm × 88mm), FUNDO BRANCO
    ========================================================================== */
 .area-impressao { display: none; }
@@ -819,6 +1015,8 @@ main { padding: 18px; max-width: 1440px; margin: 0 auto; }
 
 /* Botões que abrem modais */
 .acoes-linha { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.acoes-linha-3 { grid-template-columns: repeat(3, 1fr); }
+.acoes-linha-3 .btn-acao { font-size: 12.5px; padding: 11px 2px; }
 .btn-acao { padding: 11px 0; font-family: var(--fonte-titulo); font-size: 14px; }
 
 /* Modais da ficha (folha deslizante inferior, com rolagem interna) */

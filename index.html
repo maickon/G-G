@@ -37,6 +37,7 @@
       <span class="logo-texto">Grifos <em>&amp;</em> Gárgulas</span>
     </div>
     <div class="menu-acoes">
+      <button id="btn-sala" class="icone-topo" type="button" aria-label="Sala multiplayer" title="Sala (multiplayer)">🌐<span id="sala-badge" class="sala-badge" hidden></span></button>
       <button id="btn-instalar" class="icone-topo" type="button" hidden aria-label="Instalar app" title="Instalar na tela inicial">📲</button>
       <button id="btn-resetar" class="icone-topo" type="button" aria-label="Resetar ficha" title="Resetar ficha (apaga os dados salvos)">↺</button>
     </div>
@@ -164,8 +165,9 @@
         </div>
 
         <!-- ---------- BOTÕES DE MODAIS ---------- -->
-        <div class="acoes-linha">
+        <div class="acoes-linha acoes-linha-3">
           <button id="btn-habilidades" class="btn-pedra btn-acao" type="button">⚔ Habilidades</button>
+          <button id="btn-baralhos" class="btn-pedra btn-acao" type="button">🃏 Baralhos</button>
           <button id="btn-regras" class="btn-pedra btn-acao" type="button">📖 Regras</button>
         </div>
 
@@ -250,6 +252,157 @@
     </div>
   </div>
 
+  <!-- ===================== TELA: MESA / BARALHOS (Fase 1) ===================== -->
+  <div id="modal-mesa" class="tela-mesa" hidden>
+    <div class="mesa-topo">
+      <h2 class="mesa-titulo">🃏 Mesa</h2>
+      <button id="mesa-fechar" class="modal-ficha-x" aria-label="Fechar mesa">✕</button>
+    </div>
+
+    <div class="mesa-barra">
+      <button id="mesa-btn-ficha" class="btn-pedra" type="button">🎭 Ficha</button>
+      <div class="mesa-fichas" title="Fichas de Passagem">
+        <span>🎫</span>
+        <button id="mesa-fichas-menos" class="btn-pedra" type="button">−</button>
+        <span id="mesa-fichas-valor">0</span>
+        <button id="mesa-fichas-mais" class="btn-pedra" type="button">+</button>
+      </div>
+      <button id="mesa-btn-ouro" class="btn-pedra" type="button">💰 Ouro</button>
+      <button id="mesa-reiniciar" class="btn-pedra" type="button" title="Reiniciar a mesa (devolve tudo e reembaralha)">♻</button>
+    </div>
+
+    <div class="mesa-corpo">
+      <section class="mesa-secao">
+        <h3 class="mesa-secao-tit">Baralhos <span class="mesa-dica">— toque para sacar</span></h3>
+        <div id="mesa-baralhos" class="mesa-baralhos"></div>
+      </section>
+
+      <section id="mesa-campo-secao" class="mesa-secao mesa-secao-solta">
+        <h3 class="mesa-secao-tit">Campo <span id="mesa-campo-contador" class="mesa-cont">0/12</span></h3>
+        <div id="mesa-campo-cartas" class="mesa-zona"></div>
+      </section>
+
+      <section id="mesa-mao-secao" class="mesa-secao mesa-secao-solta">
+        <h3 class="mesa-secao-tit">Mão <span id="mesa-mao-contador" class="mesa-cont">0/7</span> <span class="mesa-dica">— arraste para o campo</span></h3>
+        <div id="mesa-mao-cartas" class="mesa-zona mesa-mao-leque"></div>
+      </section>
+    </div>
+
+    <!-- Overlay: carta sacada + destino (o jogador decide livremente) -->
+    <div id="mesa-revelacao" class="mesa-overlay" hidden>
+      <div class="mesa-overlay-caixa">
+        <p class="mesa-overlay-tit">Você sacou:</p>
+        <div id="mesa-revelacao-carta" class="mesa-carta-grande"></div>
+        <div class="mesa-overlay-acoes">
+          <button id="mesa-rev-mao" class="btn-pedra btn-destaque" type="button">✋ Para a mão</button>
+          <button id="mesa-rev-campo" class="btn-pedra" type="button">▶ Para o campo</button>
+          <button id="mesa-rev-devolver" class="btn-pedra" type="button">↩ Devolver ao monte</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Overlay: detalhe da carta + ações de gerência -->
+    <div id="mesa-detalhe" class="mesa-overlay" hidden>
+      <div id="mesa-detalhe-fundo" class="mesa-overlay-fundo"></div>
+      <div class="mesa-overlay-caixa">
+        <button id="mesa-detalhe-fechar" class="modal-ficha-x" aria-label="Fechar">✕</button>
+        <div id="mesa-detalhe-carta" class="mesa-carta-grande"></div>
+        <div id="mesa-detalhe-acoes" class="mesa-overlay-acoes"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== MODAL: SALA (multiplayer) ===================== -->
+  <div id="modal-sala" class="modal-ficha" hidden>
+    <div class="modal-ficha-fundo" data-fechar></div>
+    <div class="modal-ficha-painel" role="dialog" aria-label="Sala multiplayer">
+      <div class="modal-ficha-topo">
+        <h2 class="painel-titulo">Sala 🌐</h2>
+        <button class="modal-ficha-x" data-fechar aria-label="Fechar">✕</button>
+      </div>
+      <div class="modal-ficha-corpo">
+
+        <div id="sala-fora">
+          <div class="sala-bloco">
+            <h3 class="sala-sub">Criar sala</h3>
+            <input id="sala-senha-criar" class="input-pedra" type="text" placeholder="Senha da sala">
+            <button id="sala-btn-criar" class="btn-pedra btn-destaque btn-largo">Criar sala</button>
+          </div>
+          <div class="sala-ou">— ou —</div>
+          <div class="sala-bloco">
+            <h3 class="sala-sub">Entrar numa sala</h3>
+            <input id="sala-codigo" class="input-pedra" type="text" placeholder="Código (ex.: ABCDE)" maxlength="5" style="text-transform:uppercase">
+            <input id="sala-senha-entrar" class="input-pedra" type="text" placeholder="Senha">
+            <button id="sala-btn-entrar" class="btn-pedra btn-largo">Entrar</button>
+          </div>
+          <p id="sala-erro" class="sala-erro" hidden></p>
+          <p class="sala-nota">Modo de teste local: abra o jogo em <b>outra aba</b> para simular outro jogador na mesma sala.</p>
+        </div>
+
+        <div id="sala-dentro" hidden>
+          <div class="sala-codigo-box">
+            <span class="sala-codigo-lbl">Código da sala</span>
+            <span id="sala-codigo-valor" class="sala-codigo-valor">—</span>
+          </div>
+          <h3 class="sala-sub">Jogadores online (<span id="sala-qtd">0</span>)</h3>
+          <div id="sala-roster" class="sala-roster"></div>
+          <h3 class="sala-sub">Registro</h3>
+          <div id="sala-log" class="sala-log"></div>
+          <div class="sala-acoes">
+            <button id="sala-btn-sair" class="btn-pedra">Sair da sala</button>
+            <button id="sala-btn-excluir" class="btn-pedra" hidden>Excluir sala (host)</button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== TELA: MESAS DOS JOGADORES (espectar) ===================== -->
+  <div id="modal-espectar" class="tela-espectar" hidden>
+    <div class="mesa-topo">
+      <h2 class="mesa-titulo">👁 Mesas dos Jogadores</h2>
+      <button id="espectar-fechar" class="modal-ficha-x" aria-label="Fechar">✕</button>
+    </div>
+    <div id="espectar-chips" class="espectar-chips"></div>
+    <div class="espectar-conteudo">
+      <div id="espectar-nome" class="espectar-nome-sel">—</div>
+      <div id="espectar-status" class="espectar-status"></div>
+      <h3 class="mesa-secao-tit">Cartas na mesa <span id="espectar-campo-qtd" class="mesa-cont">0</span></h3>
+      <div id="espectar-campo" class="mesa-zona"></div>
+    </div>
+  </div>
+
+  <!-- Ver uma carta em tela cheia (somente leitura) -->
+  <div id="modal-carta-cheia" class="carta-cheia-overlay" hidden>
+    <div class="carta-cheia-fundo" data-cheia-fechar></div>
+    <button class="modal-ficha-x carta-cheia-x" data-cheia-fechar aria-label="Fechar">✕</button>
+    <div id="carta-cheia-alvo" class="carta-cheia-alvo"></div>
+  </div>
+
+  <!-- ===================== DIÁLOGO DO SISTEMA (confirmar/avisar) ===================== -->
+  <div id="modal-dialogo" class="modal-dialogo" hidden>
+    <div class="modal-dialogo-fundo"></div>
+    <div class="modal-dialogo-caixa" role="alertdialog" aria-live="assertive">
+      <p id="dialogo-msg" class="dialogo-msg"></p>
+      <div class="dialogo-acoes">
+        <button id="dialogo-cancelar" class="btn-pedra">Cancelar</button>
+        <button id="dialogo-ok" class="btn-pedra btn-destaque">OK</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="ui.js"></script>
+  <script src="carta-render.js"></script>
   <script src="ficha.js"></script>
+  <script src="mesa.js"></script>
+
+  <!-- Firebase SDK (compat) — só é usado se firebase-config.js tiver as chaves -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+  <script src="firebase-config.js"></script>
+  <script src="sala.js"></script>
+  <script src="sala-ui.js"></script>
 </body>
 </html>

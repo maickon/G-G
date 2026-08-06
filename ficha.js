@@ -68,9 +68,20 @@ async function iniciar() {
 const CHAVE_SALVAR = 'geg-ficha';
 let promptInstalar = null;   // guarda o evento beforeinstallprompt
 
-/** Salva a ficha atual no aparelho (chamado após cada mudança). */
+/** Salva a ficha atual no aparelho (chamado após cada mudança) e, se em sala, no room. */
 function persistir() {
   try { localStorage.setItem(CHAVE_SALVAR, JSON.stringify(Estado.ficha)); } catch (e) { /* storage cheio/indisponível */ }
+  if (typeof Sala !== 'undefined' && Sala.emSala()) {
+    const f = Estado.ficha;
+    const nome = (f.classe && f.classe !== 'Nenhum') ? f.classe : 'Jogador';
+    Sala.nome = nome;
+    Sala.atualizarEstado({
+      nome, personagem: f.id, classe: f.classe,
+      pv: f.pvAtual, pvMax: f.pvMax, defesa: f.defesa,
+      dadoDano: f.dadoDano, dadoMov: f.dadoMov, danoMod: f.danoMod, movMod: f.movMod,
+      gold: f.gold, fichas: f.fichas, nivel: f.nivel
+    });
+  }
 }
 /** Lê a ficha salva (ou null). */
 function carregarSalvo() {
@@ -138,8 +149,8 @@ function configurarApp() {
 
   // Botão de resetar (apaga os dados salvos e recarrega)
   const btnReset = $('#btn-resetar');
-  if (btnReset) btnReset.addEventListener('click', () => {
-    if (!confirm('Resetar a ficha? Isso apaga os dados salvos neste aparelho.')) return;
+  if (btnReset) btnReset.addEventListener('click', async () => {
+    if (!(await confirmar('Resetar a ficha? Isso apaga os dados salvos neste aparelho.'))) return;
     try { localStorage.removeItem(CHAVE_SALVAR); } catch (e) {}
     location.reload();
   });
